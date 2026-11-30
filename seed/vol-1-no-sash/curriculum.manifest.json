@@ -1,0 +1,106 @@
+{
+  "curriculum_version_id": 1,
+  "track": {
+    "trackId": "VOL_1_NO_SASH",
+    "slug": "no-sash",
+    "title": "Vol 1: No Sash — Scientific Foundations of Hung Gar",
+    "sort_order": 1,
+    "roadmap_summary": "Months 0–6: 36 foundational techniques (NS-01 to NS-36) across 5 Gates, 30 progressive lessons, and 18 Core Blocks engineered on the 7-Phase CNS Fatigue Gradient.",
+    "requires_adult_age": false,
+    "status": "PUBLISHED"
+  },
+  "gates": [
+    {
+      "gate_number": 1,
+      "title": "Gate 1: The Rooted Frame (Weeks 1–4)",
+      "unlock_after_lesson_number": 0,
+      "lesson_range": [1, 5],
+      "verification_check": "Hold 45s Sei Ping Ma with zero knee valgus; execute 10 crisp Sei Ping Ma -> Jee Ng Ma + Ping Choi transitions; perform clean Rear/Side Breakfall + < 3.0s Technical Stand-Up.",
+      "status": "PUBLISHED"
+    },
+    {
+      "gate_number": 2,
+      "title": "Gate 2: The Kinetic Whip (Weeks 5–9)",
+      "unlock_after_lesson_number": 5,
+      "lesson_range": [6, 11],
+      "verification_check": "Hold 2 x 60s Sei Ping Ma; execute Lau Gar Kuen Section 1 + Pad Slice A on focus mitts (<= 0.3s wedge-to-strike); 48 safe Da Sam Sing contacts on muscular bellies; Grab Releases 1–2.",
+      "status": "PUBLISHED"
+    },
+    {
+      "gate_number": 3,
+      "title": "Gate 3: The Angular Tiger (Weeks 10–14)",
+      "unlock_after_lesson_number": 11,
+      "lesson_range": [12, 17],
+      "verification_check": "Execute Lau Gar Kuen Sections 1–2 facing North and 90° East (-50 ms head spot); fire NS-20 Jik Tek & NS-21 Chai Tek with 1s Dok Lap Ma recoil; complete 2 x 60s NS-28/29 Pad Engines; all 5 Grab Releases.",
+      "status": "PUBLISHED"
+    },
+    {
+      "gate_number": 4,
+      "title": "Gate 4: The Complete Blueprint (Weeks 15–20)",
+      "unlock_after_lesson_number": 17,
+      "lesson_range": [18, 24],
+      "verification_check": "Hold 75s Sei Ping Ma; perform complete Lau Gar Kuen (Sections 1–3) across all 4 compass orientations (N/E/S/W, <= 2 in drift) + all 3 Pad Slices (A, B, C) + 60s NS-30 Random 4-Gate + NS-31D Helmet/Sprawl.",
+      "status": "PUBLISHED"
+    },
+    {
+      "gate_number": 5,
+      "title": "Gate 5: Stress Inoculation & Exam Readiness (Weeks 21–24)",
+      "unlock_after_lesson_number": 24,
+      "lesson_range": [25, 30],
+      "verification_check": "Hold 90s exam-standard Sei Ping Ma; execute 95% speed NS-31A–C under elevated HR (145–160 BPM); score >= 80/100 on the 100-Point Exam Scorecard (>= 70% floor per part, 0 Safety Disqualifications) + submit 500–800w Warrior Essay.",
+      "status": "PUBLISHED"
+    }
+  ],
+  "core_blocks": [
+    { "group_id": 1, "name": "Vagal Etiquette & De-Escalation Fence", "cns_phase": 1, "techniques": ["NS-01"] },
+    { "group_id": 2, "name": "4-Gate Combat Guard & Quiet Eye Anchor", "cns_phase": 2, "techniques": ["NS-02"] },
+    { "group_id": 3, "name": "Rooted Horse & Bow Stances", "cns_phase": 2, "techniques": ["NS-03", "NS-04"] },
+    { "group_id": 4, "name": "Unweighted Cat & Single-Leg Crane Stances", "cns_phase": 2, "techniques": ["NS-05", "NS-06"] },
+    { "group_id": 5, "name": "Constant-Ceiling Linear & Crescent Footwork", "cns_phase": 2, "techniques": ["NS-07", "NS-08"] },
+    { "group_id": 6, "name": "Offline Retreat & Hip-Driven Compass Pivots", "cns_phase": 2, "techniques": ["NS-09"] },
+    { "group_id": 7, "name": "Double-Peak Ballistic Fist Strikes", "cns_phase": 3, "techniques": ["NS-10", "NS-11", "NS-12"] },
+    { "group_id": 8, "name": "Carpal Tiger Claw & Hook-to-Pull", "cns_phase": 3, "techniques": ["NS-13"] },
+    { "group_id": 9, "name": "Upper-Gate Deflecting Bridges (Mook, Pak, Ga Kiu)", "cns_phase": 3, "techniques": ["NS-14", "NS-17", "NS-18"] },
+    { "group_id": 10, "name": "Scooping, Slicing & Bilateral Bridges", "cns_phase": 3, "techniques": ["NS-15", "NS-16", "NS-19"] },
+    { "group_id": 11, "name": "Southern Line & Oblique Stopping Kicks", "cns_phase": 3, "techniques": ["NS-20", "NS-21"] },
+    { "group_id": 12, "name": "Synovial CARs & Zero-Stretch-Deficit Prep", "cns_phase": 1, "techniques": ["NS-22"] },
+    { "group_id": 13, "name": "Breakfalls & <2.5s Tripod Technical Stand-Up", "cns_phase": 1, "techniques": ["NS-25", "NS-26"] },
+    { "group_id": 14, "name": "4-Way Sticky Hands & 5 Coordinates", "cns_phase": 4, "techniques": ["NS-27"] },
+    { "group_id": 15, "name": "Pad Engines #1 & #2 + 4-Gate Variable Matrix", "cns_phase": 4, "techniques": ["NS-28", "NS-29", "NS-30"] },
+    { "group_id": 16, "name": "Perceptual Speed Trio, Helmet Cover & Sprawl", "cns_phase": 4, "techniques": ["NS-31"] },
+    { "group_id": 17, "name": "Lau Gar Kuen (Sec 1–3) & Compass Pad Slices", "cns_phase": 5, "techniques": ["NS-32"] },
+    { "group_id": 18, "name": "Osteogenic Da Sam Sing, Heavy Bag, McGill Armor & Vagal Recovery", "cns_phase": 6, "techniques": ["NS-33", "NS-34", "NS-35", "NS-23", "NS-24", "NS-36"] }
+  ],
+  "lessons": [
+    { "lesson_number": 1, "gate_number": 1, "title": "Tripod & Safe Falling", "technique_codes": ["NS-01", "NS-22", "NS-02", "NS-03", "NS-25", "NS-35"], "philosophy_note": "Establish the 3-point foot tripod and ventral vagal calm before loading stances.", "scientist_tribute": "Porges, Spina & Zatsiorsky", "audio_overview_key": "AUDIO_01", "audio_timestamp_hint_sec": 120 },
+    { "lesson_number": 2, "gate_number": 1, "title": "Bow-and-Arrow & Stand-Up", "technique_codes": ["NS-03", "NS-04", "NS-25", "NS-26", "NS-35"], "philosophy_note": "Connect rear-leg ground reaction force to hip-driven stance pivots and safe ground recovery.", "scientist_tribute": "Zatsiorsky & McGill", "audio_overview_key": "AUDIO_02", "audio_timestamp_hint_sec": 180 },
+    { "lesson_number": 3, "gate_number": 1, "title": "Push-Step & Horizontal Fist", "technique_codes": ["NS-07", "NS-10", "NS-35"], "philosophy_note": "Move whole-body mass on a flat ceiling to double punch impulse without vertical bobbing.", "scientist_tribute": "McGill & Baar", "audio_overview_key": "AUDIO_02", "audio_timestamp_hint_sec": 540 },
+    { "lesson_number": 4, "gate_number": 1, "title": "Vertical Fist, Mook & Pak Sau", "technique_codes": ["NS-12", "NS-14", "NS-17", "NS-23"], "philosophy_note": "Defend the Upper Inside and Upper Outside Gates inside a tight 6-inch centerline box.", "scientist_tribute": "Fitts, Hick-Hyman & Sharman", "audio_overview_key": "AUDIO_05", "audio_timestamp_hint_sec": 90 },
+    { "lesson_number": 5, "gate_number": 1, "title": "Gate 1 Audit", "technique_codes": ["NS-25", "NS-35", "NS-03", "NS-04", "NS-10", "NS-26"], "philosophy_note": "Validate 45s zero-valgus Sei Ping Ma, clean transitions, and <3.0s technical stand-up.", "scientist_tribute": "McGill & Vickers", "audio_overview_key": "AUDIO_07", "audio_timestamp_hint_sec": 210 },
+    { "lesson_number": 6, "gate_number": 2, "title": "Cat Stance & 45° C-Step", "technique_codes": ["NS-03", "NS-05", "NS-08"], "philosophy_note": "Unweight the lead leg over the rear hip pocket and step 45° outside the attacker's dead angle.", "scientist_tribute": "Feldman & Endsley", "audio_overview_key": "AUDIO_02", "audio_timestamp_hint_sec": 420 },
+    { "lesson_number": 7, "gate_number": 2, "title": "Rams Fist, Tiger Claw & Chunk 1.1", "technique_codes": ["NS-11", "NS-13", "NS-32", "NS-33"], "philosophy_note": "Deliver rising supine punches and carpal palm-heel strikes without metacarpal fracture risk.", "scientist_tribute": "Baar, Rubin & Miller", "audio_overview_key": "AUDIO_04", "audio_timestamp_hint_sec": 150 },
+    { "lesson_number": 8, "gate_number": 2, "title": "Slicing Bridge, Ga Kiu & Chunk 1.2", "technique_codes": ["NS-16", "NS-18", "NS-32"], "philosophy_note": "Convert overhead flinches into 45° roof trusses and rolling ulnar bridge cuts.", "scientist_tribute": "Graziano & Cowan", "audio_overview_key": "AUDIO_05", "audio_timestamp_hint_sec": 420 },
+    { "lesson_number": 9, "gate_number": 2, "title": "Section 1 & Pad Slice A", "technique_codes": ["NS-32", "NS-19", "NS-13", "NS-10"], "philosophy_note": "Couple classical solo chunks directly to live focus-mitt Pad Slice A.", "scientist_tribute": "Davids & Gray", "audio_overview_key": "AUDIO_06", "audio_timestamp_hint_sec": 240 },
+    { "lesson_number": 10, "gate_number": 2, "title": "Touch-Hands 50% & Full Da Sam Sing", "technique_codes": ["NS-31", "NS-33", "NS-36"], "philosophy_note": "Cap osteogenic forearm conditioning at 2x24 cycles with 90s rest and vagal closing.", "scientist_tribute": "Robling, Turner & Dubois", "audio_overview_key": "AUDIO_04", "audio_timestamp_hint_sec": 480 },
+    { "lesson_number": 11, "gate_number": 2, "title": "Gate 2 Audit", "technique_codes": ["NS-03", "NS-24", "NS-32", "NS-33"], "philosophy_note": "Confirm 2x60s Horse Stance, Lau Gar Kuen Section 1, Pad Slice A, and 48 clean Da Sam Sing contacts.", "scientist_tribute": "Wolff & Sharman", "audio_overview_key": "AUDIO_07", "audio_timestamp_hint_sec": 420 },
+    { "lesson_number": 12, "gate_number": 3, "title": "Dok Lap Ma & Jik Tek", "technique_codes": ["NS-06", "NS-20"], "philosophy_note": "Stabilize single-leg Trendelenburg pelvic alignment before snapping front kicks.", "scientist_tribute": "McGill & Ivry", "audio_overview_key": "AUDIO_02", "audio_timestamp_hint_sec": 780 },
+    { "lesson_number": 13, "gate_number": 3, "title": "Chai Tek & 45° Back-Step", "technique_codes": ["NS-21", "NS-09"], "philosophy_note": "Redirect charging linear mass at 45° and halt forward lunges at shin/kua level.", "scientist_tribute": "Zatsiorsky & Vickers", "audio_overview_key": "AUDIO_02", "audio_timestamp_hint_sec": 920 },
+    { "lesson_number": 14, "gate_number": 3, "title": "Long Sau, Sap Sau & Say Fong Kiu Sau", "technique_codes": ["NS-15", "NS-19", "NS-27"], "philosophy_note": "Upgrade from 180ms visual reaction to 70–90ms continuous forearm bridge haptics.", "scientist_tribute": "Johansson & Flanagan", "audio_overview_key": "AUDIO_05", "audio_timestamp_hint_sec": 600 },
+    { "lesson_number": 15, "gate_number": 3, "title": "Section 2 Chunks 2.1–2.2 & Pad Engine #1", "technique_codes": ["NS-32", "NS-28"], "philosophy_note": "Chain 4-Beat High-Low-Center-Kick sequences while rotating 90° across compass walls.", "scientist_tribute": "Schmidt & Tolman", "audio_overview_key": "AUDIO_06", "audio_timestamp_hint_sec": 540 },
+    { "lesson_number": 16, "gate_number": 3, "title": "Chunk 2.3, Pad Slice B & Pad Engine #2", "technique_codes": ["NS-32", "NS-29"], "philosophy_note": "Pair offline 45° Tiger Claw head disruption with Chai Tek structural leg takedowns.", "scientist_tribute": "Hick-Hyman & Davids", "audio_overview_key": "AUDIO_06", "audio_timestamp_hint_sec": 760 },
+    { "lesson_number": 17, "gate_number": 3, "title": "Gate 3 Audit", "technique_codes": ["NS-27", "NS-32", "NS-20", "NS-21", "NS-28", "NS-29"], "philosophy_note": "Verify Sections 1–2 facing North & 90° East, 1s Dok Lap Ma recoil, and Pad Engines #1 & #2.", "scientist_tribute": "Guadagnoli & Lee", "audio_overview_key": "AUDIO_07", "audio_timestamp_hint_sec": 600 },
+    { "lesson_number": 18, "gate_number": 4, "title": "Section 3 Chunks 3.1–3.2", "technique_codes": ["NS-03", "NS-32"], "philosophy_note": "Extend Sei Ping Ma endurance to 75s while integrating kicks into Lau Gar Kuen Section 3.", "scientist_tribute": "Kraemer & Miller", "audio_overview_key": "AUDIO_06", "audio_timestamp_hint_sec": 920 },
+    { "lesson_number": 19, "gate_number": 4, "title": "Complete Section 3 & Pad Slice C", "technique_codes": ["NS-32", "NS-15", "NS-16", "NS-21"], "philosophy_note": "Connect Section 3 scooping-to-chop transitions directly into live Pad Slice C.", "scientist_tribute": "Davids & Gray", "audio_overview_key": "AUDIO_06", "audio_timestamp_hint_sec": 1080 },
+    { "lesson_number": 20, "gate_number": 4, "title": "4-Gate Variable Matrix", "technique_codes": ["NS-30"], "philosophy_note": "Introduce randomized 4-choice feeds to build contextual interference retention.", "scientist_tribute": "Guadagnoli, Lee & Vickers", "audio_overview_key": "AUDIO_05", "audio_timestamp_hint_sec": 880 },
+    { "lesson_number": 21, "gate_number": 4, "title": "Perceptual Speed Drills", "technique_codes": ["NS-31"], "philosophy_note": "Train 1.2m Maai boundary awareness and rIFG Go/No-Go inhibitory punch control.", "scientist_tribute": "Vickers & Kahneman", "audio_overview_key": "AUDIO_05", "audio_timestamp_hint_sec": 1080 },
+    { "lesson_number": 22, "gate_number": 4, "title": "Helmet/Sprawl & Heavy Bag", "technique_codes": ["NS-31", "NS-34"], "philosophy_note": "Test wrist-to-heel structural alignment under >=45 kg Newton's Third Law bag feedback.", "scientist_tribute": "Graziano & Zatsiorsky", "audio_overview_key": "AUDIO_04", "audio_timestamp_hint_sec": 780 },
+    { "lesson_number": 23, "gate_number": 4, "title": "4-Compass Allocentric Lau Gar Kuen", "technique_codes": ["NS-32"], "philosophy_note": "Perform full form facing N/E/S/W with <=2 inch drift plus random Pad Slices A/B/C.", "scientist_tribute": "Tolman & Merzenich", "audio_overview_key": "AUDIO_06", "audio_timestamp_hint_sec": 1150 },
+    { "lesson_number": 24, "gate_number": 4, "title": "Gate 4 Audit", "technique_codes": ["NS-03", "NS-32", "NS-30", "NS-31"], "philosophy_note": "Audit 75s Horse Stance, 4-compass form, 60s NS-30 & NS-31D, and issue Warrior Essay prompt.", "scientist_tribute": "Porges & Ericsson", "audio_overview_key": "AUDIO_07", "audio_timestamp_hint_sec": 820 },
+    { "lesson_number": 25, "gate_number": 5, "title": "90s Stance Endurance", "technique_codes": ["NS-03", "NS-04", "NS-05", "NS-06"], "philosophy_note": "Achieve exam-standard 90s Sei Ping Ma plus 30s Jee Ng Ma / Ding Ji Ma and 15s Dok Lap Ma.", "scientist_tribute": "Baar & Kraemer", "audio_overview_key": "AUDIO_04", "audio_timestamp_hint_sec": 980 },
+    { "lesson_number": 26, "gate_number": 5, "title": "95% Speed Under HR 145–160 BPM", "technique_codes": ["NS-34", "NS-30", "NS-31"], "philosophy_note": "Inoculate Quiet Eye and 4-Gate decision speed under elevated sympathetic heart rate.", "scientist_tribute": "Vickers & Porges", "audio_overview_key": "AUDIO_05", "audio_timestamp_hint_sec": 1240 },
+    { "lesson_number": 27, "gate_number": 5, "title": "Unscripted Slice Gauntlet", "technique_codes": ["NS-32", "NS-31", "NS-26"], "philosophy_note": "Integrate random Slices A/B/C with ambush sprawl and <2.5s escape recovery.", "scientist_tribute": "Endsley & Davids", "audio_overview_key": "AUDIO_07", "audio_timestamp_hint_sec": 950 },
+    { "lesson_number": 28, "gate_number": 5, "title": "Warrior Essay & Diagnostic Polish", "technique_codes": ["NS-03", "NS-10", "NS-36"], "philosophy_note": "Submit 500–800w Warrior Essay and execute individualized 3-Stage kinetic-leak repairs.", "scientist_tribute": "Lazar & Wulf", "audio_overview_key": "AUDIO_01", "audio_timestamp_hint_sec": 960 },
+    { "lesson_number": 29, "gate_number": 5, "title": "Mock White Sash Exam", "technique_codes": ["NS-01", "NS-03", "NS-32", "NS-33", "NS-36"], "philosophy_note": "Complete full 100-point dress rehearsal targeting >= 80/100 with zero safety disqualifications.", "scientist_tribute": "Ericsson & Schmidt", "audio_overview_key": "AUDIO_07", "audio_timestamp_hint_sec": 1080 },
+    { "lesson_number": 30, "gate_number": 5, "title": "Official White Sash Exam & Conferral", "technique_codes": ["NS-01", "NS-03", "NS-32", "NS-36"], "philosophy_note": "Pass official White Sash evaluation and transition into concurrent No Sash + White Sash spiral.", "scientist_tribute": "Merzenich & Walker", "audio_overview_key": "AUDIO_07", "audio_timestamp_hint_sec": 1180 }
+  ]
+}

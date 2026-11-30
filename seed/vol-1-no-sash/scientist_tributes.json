@@ -1,0 +1,80 @@
+[
+  {
+    "scientist": "Dr. Matthew Walker",
+    "domain": "Sleep Architecture & Motor Consolidation",
+    "qmma_rule": "Walker Sleep Gate (< 6.0h): suppresses high-CNS Phases 5–7 and Da Sam Sing to prevent sloppy motor encoding and injury.",
+    "linked_techniques": ["NS-36"]
+  },
+  {
+    "scientist": "Dr. Clinton Rubin (with Wolff, Frost, Turner & Robling)",
+    "domain": "Mechanobiology & Osteogenic Saturation",
+    "qmma_rule": "Rubin 48-Cycle Cap & 48h Spacing: osteocytes desensitize after ~40–50 cycles; Da Sam Sing is capped at 2 x 24 = 48 cycles with >=48h recovery.",
+    "linked_techniques": ["NS-33"]
+  },
+  {
+    "scientist": "Dr. Keith Baar",
+    "domain": "Tendon & Ligament Remodeling (ERK1/2 -> Scleraxis)",
+    "qmma_rule": "Baar <= 10-Min Isometric Cap: cumulative isometric tendon loading (stances, 2-knuckle planks, Fu Jow crush) is strictly capped at <= 600s per session.",
+    "linked_techniques": ["NS-03", "NS-11", "NS-13", "NS-35"]
+  },
+  {
+    "scientist": "Dr. Stuart McGill",
+    "domain": "Spine Biomechanics & Double-Peak Muscle Activation",
+    "qmma_rule": "McGill Zero-Crunch Rule: 0 dynamic spinal-flexion crunches/sit-ups; replaced by 360° hoop bracing and the McGill Big Three + Dead Bug.",
+    "linked_techniques": ["NS-03", "NS-10", "NS-12", "NS-24", "NS-35"]
+  },
+  {
+    "scientist": "Dr. Michael Merzenich",
+    "domain": "Neuroplasticity & 21-Day Retention Decay",
+    "qmma_rule": "Merzenich 21-Day Spiral: newly wired motor circuits decay after >72h without exposure; workout engine rotates drills across a rolling 21-day spiral.",
+    "linked_techniques": ["NS-05", "NS-06", "NS-22", "NS-27", "NS-32"]
+  },
+  {
+    "scientist": "Dr. Stephen W. Porges",
+    "domain": "Polyvagal Theory & Autonomic Dissociation",
+    "qmma_rule": "Opening Bao Quan Li vagal switch and closing 1:2 Physiological Sigh (4s in / 8s out) keep ventral vagal regulation active under load.",
+    "linked_techniques": ["NS-01", "NS-03", "NS-28", "NS-36"]
+  },
+  {
+    "scientist": "Dr. Gabriele Wulf",
+    "domain": "External Focus of Attention (OPTIMAL Theory)",
+    "qmma_rule": "Every NS-01–NS-36 technique pairs biomechanics with a concise <=10-word external-focus visual/environmental cue.",
+    "linked_techniques": ["NS-01", "NS-04", "NS-10", "NS-32", "NS-36"]
+  },
+  {
+    "scientist": "Dr. Joan N. Vickers",
+    "domain": "Quiet Eye Visuomotor Control",
+    "qmma_rule": "Foveal gaze anchors on the opponent's sternoclavicular notch to eliminate saccadic suppression and read proximal shoulder/hip cues 80–120ms early.",
+    "linked_techniques": ["NS-02", "NS-07", "NS-30", "NS-31"]
+  },
+  {
+    "scientist": "Dr. Vladimir Zatsiorsky",
+    "domain": "Kinetic Chain Summation & Effective Mass",
+    "qmma_rule": "Ground Reaction Force (Jie Di Li) and proximal-to-distal momentum transfer maximize striking impulse while protecting distal joints.",
+    "linked_techniques": ["NS-04", "NS-07", "NS-10", "NS-25", "NS-34"]
+  },
+  {
+    "scientist": "Drs. Roland Johansson & Randall Flanagan",
+    "domain": "Cutaneous Mechanoreception & Tactile Loops",
+    "qmma_rule": "Pre-connected Kiu Sau forearm bridging leverages 70–90ms tactile-motor loops—twice as fast as 180–220ms visual reaction.",
+    "linked_techniques": ["NS-14", "NS-27"]
+  },
+  {
+    "scientist": "Drs. Mark Guadagnoli & Timothy Lee",
+    "domain": "Challenge Point & Contextual Interference",
+    "qmma_rule": "Gates 1–2 use blocked practice, Gate 3 uses serial alternation, and Gates 4–5 use randomized 4-Gate feeds for +35% retention.",
+    "linked_techniques": ["NS-30", "NS-32"]
+  },
+  {
+    "scientist": "Drs. Blaise Dubois & Jean-François Esculier",
+    "domain": "PEACE & LOVE Soft-Tissue Recovery",
+    "qmma_rule": "Avoid ice and COX-2 NSAIDs that blunt osteoblast/tenocyte repair; withhold vigorous Formula A massage for 48h on acute bruises.",
+    "linked_techniques": ["NS-36"]
+  },
+  {
+    "scientist": "Dr. Melanie Sharman et al.",
+    "domain": "PNF CRAC Autogenic & Reciprocal Inhibition",
+    "qmma_rule": "Contract-Relax-Antagonist-Contract (NS-23/24) runs strictly in Phase 7 cooldown once tissue temperature is elevated.",
+    "linked_techniques": ["NS-23", "NS-24"]
+  }
+]

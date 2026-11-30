@@ -1,0 +1,102 @@
+[
+  {
+    "id": "CANT-01",
+    "term": "Bao Quan Li",
+    "hanzi": "抱拳禮",
+    "jyutping": "pou5 kyun4 lai5",
+    "phonetic": "Bow Kuen Lai",
+    "literal_meaning": "Sun-and-Moon Fist-and-Palm Salute",
+    "biomechanical_anchor": "Closed-chain pectoral-serratus triangle 12 inches before sternum; pre-conflict de-escalation fence + Porges vagal switch.",
+    "linked_techniques": ["NS-01"]
+  },
+  {
+    "id": "CANT-02",
+    "term": "Jee Ng Sin",
+    "hanzi": "子午線",
+    "jyutping": "zi2 ng5 sin3",
+    "phonetic": "Jee Ng Seen",
+    "literal_meaning": "Meridian Centerline",
+    "biomechanical_anchor": "Vertical axis bisecting nose, throat, sternum, solar plexus, and groin; anchors the 4-Quadrant Gate guard.",
+    "linked_techniques": ["NS-02", "NS-10", "NS-12", "NS-17"]
+  },
+  {
+    "id": "CANT-03",
+    "term": "Sei Ping Ma",
+    "hanzi": "四平馬",
+    "jyutping": "sei3 ping4 maa5",
+    "phonetic": "Say Ping Mah",
+    "literal_meaning": "Four-Point Level Horse Stance",
+    "biomechanical_anchor": "1.5–2.0x shoulder-width symmetric stance using 3-point foot tripod and external femoral torque to eliminate ACL knee valgus.",
+    "linked_techniques": ["NS-03", "NS-32", "NS-34"]
+  },
+  {
+    "id": "CANT-04",
+    "term": "Jee Ng Ma",
+    "hanzi": "子午馬",
+    "jyutping": "zi2 ng5 maa5",
+    "phonetic": "Jee Ng Mah",
+    "literal_meaning": "Meridian Bow-and-Arrow Stance",
+    "biomechanical_anchor": "60/40 asymmetric propulsion stance on railroad-track corridor generating 45° rear-leg Ground Reaction Force (Jie Di Li).",
+    "linked_techniques": ["NS-04", "NS-07", "NS-10", "NS-28"]
+  },
+  {
+    "id": "CANT-05",
+    "term": "Ding Ji Ma",
+    "hanzi": "丁字馬",
+    "jyutping": "ding1 zi6 maa5",
+    "phonetic": "Ding Jee Mah",
+    "literal_meaning": "T-Stance / Hanging Cat Stance",
+    "biomechanical_anchor": "85–90% rear-hip weight shift enabling <60ms lead-leg unweighting for Jik Tek or sweep defense without spinal lean.",
+    "linked_techniques": ["NS-05", "NS-20"]
+  },
+  {
+    "id": "CANT-06",
+    "term": "Dok Lap Ma",
+    "hanzi": "獨立馬",
+    "jyutping": "duk6 laap6 maa5",
+    "phonetic": "Dok Laap Mah",
+    "literal_meaning": "Single-Leg Golden Rooster Stance",
+    "biomechanical_anchor": "Frontal-plane Trendelenburg gluteus-medius pelvic lock and tibial shield uniting elbow and raised knee.",
+    "linked_techniques": ["NS-06", "NS-20", "NS-21"]
+  },
+  {
+    "id": "CANT-07",
+    "term": "Kiu Sau",
+    "hanzi": "橋手",
+    "jyutping": "kiu4 sau2",
+    "phonetic": "Kiu Sow",
+    "literal_meaning": "Bridge Hand / Forearm Bridge",
+    "biomechanical_anchor": "Tactile forearm contact point reading 70–90ms Ruffini/Meissner directional vectors across all 6 Hung Gar bridges.",
+    "linked_techniques": ["NS-14", "NS-15", "NS-16", "NS-17", "NS-18", "NS-19", "NS-27"]
+  },
+  {
+    "id": "CANT-08",
+    "term": "Fu Jow",
+    "hanzi": "虎爪",
+    "jyutping": "fu2 zaau2",
+    "phonetic": "Foo Jow",
+    "literal_meaning": "Tiger Claw",
+    "biomechanical_anchor": "75°–80° dorsiflexed carpal palm-heel strike transferring load straight into radius/ulna with zero metacarpal fracture risk.",
+    "linked_techniques": ["NS-13", "NS-29", "NS-35"]
+  },
+  {
+    "id": "CANT-09",
+    "term": "Chau Sau",
+    "hanzi": "抽手",
+    "jyutping": "cau1 sau2",
+    "phonetic": "Chow Sow",
+    "literal_meaning": "Reciprocating Chamber Pullback",
+    "biomechanical_anchor": "High-speed latissimus/rhomboid pullback to floating ribs creating a thoracic rotational force couple and grab-to-strike pull.",
+    "linked_techniques": ["NS-10", "NS-11", "NS-13"]
+  },
+  {
+    "id": "CANT-10",
+    "term": "Da Sam Sing",
+    "hanzi": "打三星",
+    "jyutping": "daa2 saam1 sing1",
+    "phonetic": "Dah Sahm Sing",
+    "literal_meaning": "Striking Three Stars Forearm Conditioning",
+    "biomechanical_anchor": "Clustered 2 x 24 cycles (48 total, >=48h spacing) mid-diaphysis forearm conditioning maximizing Wnt/beta-catenin osteogenesis.",
+    "linked_techniques": ["NS-33"]
+  }
+]

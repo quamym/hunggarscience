@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-xuan: #F7F4EC;
+  --bg-card: #FFFDF8;
+  --text-sumi: #1A1918;
+  --text-muted: #5C5852;
+  --accent-cinnabar: #B22222;
+  --accent-brass: #C59B27;
+  --accent-jade: #2D6A4F;
+}
+
+html,
+body {
+  background-color: var(--bg-xuan);
+  color: var(--text-sumi);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer utilities {
+  .qmma-card {
+    @apply rounded-xl border border-inkborder bg-xuan-card shadow-sm;
+  }
+  .qmma-btn-primary {
+    @apply inline-flex min-h-[48px] items-center justify-center rounded-lg bg-cinnabar px-5 py-3 text-sm font-semibold text-xuan-card transition hover:bg-cinnabar-dark disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .qmma-btn-secondary {
+    @apply inline-flex min-h-[48px] items-center justify-center rounded-lg border border-inkborder bg-xuan-card px-5 py-3 text-sm font-semibold text-sumi transition hover:bg-xuan disabled:cursor-not-allowed disabled:opacity-50;
+  }
+}
