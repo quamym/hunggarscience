@@ -78,6 +78,7 @@ export async function PATCH(
     };
 
     if (parsed.data.action === 'swap') {
+      const { targetBlockId } = parsed.data;
       if (session.credit_status !== 'IN_PROGRESS') {
         return NextResponse.json({ error: 'Cannot swap drill after workout completion' }, { status: 400 });
       }
@@ -108,7 +109,7 @@ export async function PATCH(
 
       const replacement = resolveDrillSwap(
         storedPayload,
-        parsed.data.targetBlockId,
+        targetBlockId,
         swapReq,
         catalog,
         new Date().toISOString()
@@ -122,7 +123,7 @@ export async function PATCH(
       }
 
       const updatedBlocks = storedPayload.blocks.map((b) =>
-        b.blockId === parsed.data.targetBlockId ? replacement : b
+        b.blockId === targetBlockId ? replacement : b
       );
       const updatedWorkout: GeneratedWorkout = { ...storedPayload, blocks: updatedBlocks };
 
