@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { auditLog, calculateAgeFromDob, requireShifu } from '@/lib/guards';
+import { auditLog, requireShifu } from '@/lib/guards';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
+import { validateShifuAge18Unlock } from '@/lib/compliance/age18';
 
 const verifySchema = z.discriminatedUnion('action', [
   z.object({
@@ -101,11 +102,20 @@ export async function POST(
       return NextResponse.json({ ok: true, action: 'GUARDIAN_OVERRIDE' });
     }
 
-    // CONFIRM_AGE_18_UNLOCK
-    if (!student.date_of_birth || calculateAgeFromDob(student.date_of_birth) < 18) {
+    // CONFIRM_AGE_18_UNLOCK (Step 2 of Dual Confirmation)
+    const unlockCheck = validateShifuAge18Unlock(
+      {
+        date_of_birth: student.date_of_birth,
+        is_minor: student.is_minor,
+        age_18_student_confirmed_at: student.age_18_student_confirmed_at,
+      },
+      new Date(nowIso)
+    );
+
+    if (!unlockCheck.ok) {
       return NextResponse.json(
-        { error: 'Student DOB has not yet reached age 18' },
-        { status: 400 }
+        { error: unlockCheck.error, code: unlockCheck.code },
+        { status: unlockCheck.status }
       );
     }
 
@@ -125,7 +135,11 @@ export async function POST(
       action: 'AGE_18_SHIFU_UNLOCK_CONFIRMED',
       targetTable: 'users',
       targetId: student.id,
-      metadata: { note: parsed.data.note ?? null },
+      metadata: {
+        note: parsed.data.note ?? null,
+        student_confirmed_at: unlockCheck.studentConfirmedAt,
+        verified_age: unlockCheck.age,
+      },
     });
 
     return NextResponse.json({ ok: true, action: 'CONFIRM_AGE_18_UNLOCK' });

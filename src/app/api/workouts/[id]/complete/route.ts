@@ -5,6 +5,11 @@ import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { loadPublishedCatalog } from '@/lib/catalog';
 import { resolveDrillSwap } from '@/engine/workoutBuilder';
 import { getLocalWeekStartIso, isSessionStreakEligible } from '@/engine/streakRules';
+import {
+  buildTechniqueProgressUpserts,
+  trackIdToSlug,
+  type ExistingTechniqueProgress,
+} from '@/lib/workouts/technique-progress';
 import type {
   GeneratedWorkout,
   GearItem,
@@ -134,14 +139,13 @@ export async function PATCH(
       return NextResponse.json({ ok: true, replacement, workout: updatedWorkout });
     }
 
-    // Complete workout flow
-    if (session.credit_status !== 'IN_PROGRESS') {
+    // Complete workout flow (idempotent guard against double-counting)
+    if (session.credit_status !== 'IN_PROGRESS' || session.completed_at !== null) {
       return NextResponse.json({ error: 'Workout already logged' }, { status: 409 });
     }
 
-    const scheduledPhases = Array.from(
-      new Set((storedPayload.blocks ?? []).map((b) => b.phaseIndex))
-    );
+    const blocks = storedPayload.blocks ?? [];
+    const scheduledPhases = Array.from(new Set(blocks.map((b) => b.phaseIndex)));
     const totalPhasesCount = Math.max(1, scheduledPhases.length);
     const completedSet = new Set(parsed.data.completedPhaseIndices);
     const completedPhasesCount = scheduledPhases.filter((p) => completedSet.has(p)).length;
@@ -152,13 +156,26 @@ export async function PATCH(
     const nowIso = new Date().toISOString();
     const weekStartLocal = getLocalWeekStartIso(nowIso, user.timezone_iana);
 
-    await admin
+    // Atomic transition ensures concurrent duplicate completion requests cannot double-count
+    const { data: claimedSession, error: claimErr } = await admin
       .from('workout_sessions')
       .update({
         credit_status: creditStatus,
         completed_at: nowIso,
       })
-      .eq('id', sessionId);
+      .eq('id', sessionId)
+      .eq('user_id', user.id)
+      .eq('credit_status', 'IN_PROGRESS')
+      .is('completed_at', null)
+      .select('id')
+      .maybeSingle();
+
+    if (claimErr) {
+      return NextResponse.json({ error: claimErr.message }, { status: 500 });
+    }
+    if (!claimedSession) {
+      return NextResponse.json({ error: 'Workout already logged' }, { status: 409 });
+    }
 
     await admin.from('workout_logs').insert({
       session_id: sessionId,
@@ -171,9 +188,11 @@ export async function PATCH(
       actual_duration_seconds: parsed.data.actualDurationSeconds,
       safety_override_logged: parsed.data.safetyOverrideLogged,
       safety_override_reason: parsed.data.safetyOverrideReason ?? null,
-      technique_snapshot_json: storedPayload.blocks ?? [],
+      technique_snapshot_json: blocks,
       logged_at: nowIso,
     });
+
+    let techniquesUpdated = 0;
 
     if (streakEligible) {
       const userUpdates: Record<string, unknown> = {
@@ -183,6 +202,53 @@ export async function PATCH(
         userUpdates.last_da_sam_sing_at = nowIso;
       }
       await admin.from('users').update(userUpdates).eq('id', user.id);
+
+      // Upsert Merzenich 21-day spiral state in public.student_technique_progress
+      const neededSlugs = Array.from(
+        new Set(['no-sash', ...blocks.map((b) => trackIdToSlug(b.trackId))])
+      );
+      const candidateCodes = Array.from(
+        new Set(blocks.map((b) => b.techniqueId.trim()).filter(Boolean))
+      );
+
+      if (candidateCodes.length > 0) {
+        const [{ data: trackRows }, { data: existingProgressRows }] = await Promise.all([
+          admin.from('sash_tracks').select('id, slug').in('slug', neededSlugs),
+          admin
+            .from('student_technique_progress')
+            .select('technique_code, track_id, last_practiced_at, exposures_21d, mastery_tier')
+            .eq('user_id', user.id)
+            .in('technique_code', candidateCodes),
+        ]);
+
+        const trackIdBySlug: Record<string, string> = {};
+        for (const row of trackRows ?? []) {
+          trackIdBySlug[row.slug] = row.id;
+        }
+
+        const existingByCode: Record<string, ExistingTechniqueProgress> = {};
+        for (const row of existingProgressRows ?? []) {
+          existingByCode[row.technique_code] = row as ExistingTechniqueProgress;
+        }
+
+        const progressUpserts = buildTechniqueProgressUpserts({
+          userId: user.id,
+          blocks,
+          completedPhaseIndices: parsed.data.completedPhaseIndices,
+          trackIdBySlug,
+          existingByCode,
+          completedAtIso: nowIso,
+          sessionCompletedAt: session.completed_at,
+          streakEligible,
+        });
+
+        if (progressUpserts.length > 0) {
+          await admin
+            .from('student_technique_progress')
+            .upsert(progressUpserts, { onConflict: 'user_id,technique_code' });
+          techniquesUpdated = progressUpserts.length;
+        }
+      }
 
       // Auto-advance within-Gate lesson pointer if not yet at Gate boundary
       const { data: enrollment } = await admin
@@ -227,6 +293,7 @@ export async function PATCH(
       streakEligible,
       completionPct,
       weekStartLocal,
+      techniquesUpdated,
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Unexpected server error';

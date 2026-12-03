@@ -21,6 +21,7 @@ A 100% personally owned, external-facing web learning center for **Quam Mixed Ma
 2. In the **Supabase SQL Editor**, run migrations strictly in order:
    1. `supabase/migrations/001_schema.sql`
    2. `supabase/migrations/002_rls_policies.sql`
+   3. `supabase/migrations/003_ask_tabletop.sql`
 3. Under **Authentication -> Providers**:
    - Enable **Email** (with email confirmation enabled).
    - Enable **Google** using a personal Google Cloud OAuth Client ID (User Type: **External**; redirect URI: `https://<your-ref>.supabase.co/auth/v1/callback`).
@@ -41,7 +42,7 @@ A 100% personally owned, external-facing web learning center for **Quam Mixed Ma
      }
    ]
    ```
-3. Upload the 7 NotebookLM Audio Overviews to `audio/no-sash/` in `qmma-media-prod` matching the keys in `seed/`.
+3. Upload the 7 NotebookLM Audio Overviews to `audio/vol-1/` in `qmma-media-prod` matching the keys in `seed/`.
 
 ## 4. Seed Day-1 Curriculum (`Vol 1: No Sash`) & Bootstrap Shifu Admin
 ```bash

@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { CURRENT_WAIVER_VERSION } from '@/lib/waivers';
+export { calculateAgeFromDob } from '@/lib/compliance/age18';
 
 export type AccountStatus =
   | 'INVITED'
@@ -25,6 +26,9 @@ export interface UserProfile {
   challenge_mode_allowed: boolean;
   default_upload_visibility: 'PRIVATE_1_TO_1' | 'SHARED_COHORT';
   signed_waiver_version: string | null;
+  age_18_transition_notified_at?: string | null;
+  age_18_student_confirmed_at?: string | null;
+  age_18_shifu_confirmed_at?: string | null;
   timezone_iana: string;
   preferred_workout_mode: 'MODE_A' | 'MODE_B';
   weekly_target_sessions: number;
@@ -43,30 +47,6 @@ export function sha256Hex(value: string): string {
 export function hashClientIp(ip: string): string {
   const salt = process.env.WAIVER_IP_SALT || 'qmma-default-salt';
   return sha256Hex(`${salt}:${ip}`);
-}
-
-/**
- * Deterministic UTC calendar-date age calculation (handles leap years cleanly).
- */
-export function calculateAgeFromDob(dobIso: string, referenceDate: Date = new Date()): number {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dobIso);
-  if (!match) {
-    throw new Error('Invalid date_of_birth format; expected YYYY-MM-DD');
-  }
-
-  const birthYear = Number(match[1]);
-  const birthMonth = Number(match[2]);
-  const birthDay = Number(match[3]);
-
-  const refYear = referenceDate.getUTCFullYear();
-  const refMonth = referenceDate.getUTCMonth() + 1;
-  const refDay = referenceDate.getUTCDate();
-
-  let age = refYear - birthYear;
-  if (refMonth < birthMonth || (refMonth === birthMonth && refDay < birthDay)) {
-    age -= 1;
-  }
-  return age;
 }
 
 export async function getAuthenticatedProfile(): Promise<{
