@@ -1,4 +1,8 @@
 import { Resend } from 'resend';
+import {
+  buildAskTabletopEmailPayload,
+  type BuildAskTabletopEmailInput,
+} from '@/lib/askTabletop';
 
 function getResendClient(): { resend: Resend; from: string; appUrl: string } {
   const apiKey = process.env.RESEND_API_KEY;
@@ -189,4 +193,33 @@ export async function sendAge18TransitionAlertEmail(params: {
       </div>
     `,
   });
+}
+
+export async function sendAskTabletopEmail(params: BuildAskTabletopEmailInput): Promise<void> {
+  const { resend } = getResendClient();
+  const from =
+    process.env.RESEND_ASK_TABLETOP_FROM ||
+    'QMMA Ask the Tabletop <tabletop@hunggarscience.com>';
+  const to = process.env.SHIFU_ALERT_EMAIL?.trim();
+  if (!to) {
+    throw new Error('Missing SHIFU_ALERT_EMAIL');
+  }
+  const payload = buildAskTabletopEmailPayload(params);
+
+  const result = await resend.emails.send({
+    from,
+    to,
+    replyTo: params.studentEmail,
+    subject: payload.subject,
+    text: payload.text,
+    html: payload.html,
+  });
+
+  if (result && typeof result === 'object' && 'error' in result && result.error) {
+    const errMsg =
+      typeof result.error === 'object' && result.error !== null && 'message' in result.error
+        ? String((result.error as { message?: unknown }).message ?? 'Resend send failed')
+        : 'Resend send failed';
+    throw new Error(errMsg);
+  }
 }

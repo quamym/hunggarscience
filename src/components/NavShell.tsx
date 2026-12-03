@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { BookOpen, Dumbbell, LogOut, ShieldCheck, Users, Video } from 'lucide-react';
+import { BookOpen, Dumbbell, LogOut, MessageSquare, ShieldCheck, Users, Video } from 'lucide-react';
 import { createSupabaseBrowserClient } from '@/lib/supabase/client';
 import AudioMiniPlayer from '@/components/AudioMiniPlayer';
 
@@ -31,6 +31,7 @@ export default function NavShell({
   const studentLinks = [
     { href: '/app/today', label: 'Today', icon: Dumbbell },
     { href: '/app/curriculum', label: 'Curriculum', icon: BookOpen },
+    { href: '/app/ask', label: 'Ask Shifu', icon: MessageSquare },
   ];
 
   const adminLinks = [

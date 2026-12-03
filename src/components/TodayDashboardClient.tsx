@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Flame, Play, ClipboardList, Video, Lock, CheckCircle2, AlertTriangle } from 'lucide-react';
+import { Flame, Play, ClipboardList, Video, Lock, CheckCircle2, AlertTriangle, MessageSquare } from 'lucide-react';
 import type { DurationMinutes, InjuryZone, SpaceTier, TrackMode } from '@/engine/types';
 
 interface TodayDashboardProps {
@@ -400,6 +400,24 @@ export default function TodayDashboardClient(props: TodayDashboardProps) {
           )}
         </div>
         {goalStatus && <p className="mt-2 text-xs text-jade">{goalStatus}</p>}
+      </section>
+
+      {/* Subtle Ask Shifu / Ask the Tabletop Link */}
+      <section className="qmma-card border-brass/30 px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="font-serif text-sm font-bold text-sumi">
+              Have a form, soreness, or Gate question?
+            </p>
+            <p className="text-xs text-sumi-muted">
+              Send a private 1-on-1 question directly to Shifu anytime.
+            </p>
+          </div>
+          <Link href="/app/ask" className="qmma-btn-secondary !min-h-[40px] gap-2 !px-4 !py-2 text-xs">
+            <MessageSquare className="h-3.5 w-3.5 text-cinnabar" />
+            <span>Ask Shifu</span>
+          </Link>
+        </div>
       </section>
     </div>
   );
