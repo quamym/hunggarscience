@@ -6,6 +6,8 @@ import { getAuthenticatedProfile } from '@/lib/guards';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { CURRENT_WAIVER_VERSION } from '@/lib/waivers';
 
+export const dynamic = 'force-dynamic';
+
 export default async function AskTabletopPage() {
   const { user, authId } = await getAuthenticatedProfile();
   if (!authId || !user) {

@@ -4,6 +4,8 @@ import AdminUsersClient from '@/components/AdminUsersClient';
 import { calculateAgeFromDob, getAuthenticatedProfile } from '@/lib/guards';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 
+export const dynamic = 'force-dynamic';
+
 export default async function AdminUsersPage() {
   const { user, authId } = await getAuthenticatedProfile();
   if (!authId || !user) redirect('/login?next=/admin/users');

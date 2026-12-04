@@ -5,6 +5,8 @@ import NavShell from '@/components/NavShell';
 import { getAuthenticatedProfile } from '@/lib/guards';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 
+export const dynamic = 'force-dynamic';
+
 export default async function CurriculumPage() {
   const { user, authId } = await getAuthenticatedProfile();
   if (!authId || !user) redirect('/login?next=/app/curriculum');

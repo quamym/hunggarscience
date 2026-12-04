@@ -4,6 +4,8 @@ import GateUploadClient from '@/components/GateUploadClient';
 import { getAuthenticatedProfile } from '@/lib/guards';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 
+export const dynamic = 'force-dynamic';
+
 export default async function GatePage({
   params,
 }: {

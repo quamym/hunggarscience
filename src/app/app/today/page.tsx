@@ -6,6 +6,8 @@ import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { CURRENT_WAIVER_VERSION } from '@/lib/waivers';
 import { getLocalWeekStartIso } from '@/engine/streakRules';
 
+export const dynamic = 'force-dynamic';
+
 export default async function TodayPage() {
   const { user, authId } = await getAuthenticatedProfile();
   if (!authId || !user) {

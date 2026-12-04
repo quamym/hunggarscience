@@ -4,6 +4,8 @@ import AdminQueueClient from '@/components/AdminQueueClient';
 import { getAuthenticatedProfile } from '@/lib/guards';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 
+export const dynamic = 'force-dynamic';
+
 export default async function AdminQueuePage() {
   const { user, authId } = await getAuthenticatedProfile();
   if (!authId || !user) redirect('/login?next=/admin/queue');

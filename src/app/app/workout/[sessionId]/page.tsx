@@ -5,6 +5,8 @@ import { getAuthenticatedProfile } from '@/lib/guards';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import type { GeneratedWorkout } from '@/engine/types';
 
+export const dynamic = 'force-dynamic';
+
 export default async function WorkoutSessionPage({
   params,
 }: {

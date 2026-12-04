@@ -3,6 +3,8 @@ import { redirect } from 'next/navigation';
 import { ShieldCheck, Flame, Lock, Headphones } from 'lucide-react';
 import { getAuthenticatedProfile } from '@/lib/guards';
 
+export const dynamic = 'force-dynamic';
+
 export default async function HomePage() {
   const { user } = await getAuthenticatedProfile();
 
