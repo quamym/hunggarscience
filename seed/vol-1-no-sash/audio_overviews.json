@@ -1,15 +1,15 @@
 {
   "track_id": "VOL_1_NO_SASH",
-  "total_duration_seconds": 9543,
-  "total_duration_formatted": "2h 39m 03s",
+  "total_duration_seconds": 13130,
+  "total_duration_formatted": "3h 38m 50s",
   "overviews": [
     {
       "overview_id": "AUDIO_01",
       "chapter_number": 1,
       "title": "Ch. 1: Kwoon Philosophy, Bao Quan Li & Polyvagal Foundations",
       "r2_object_key": "audio/vol-1/ep01-ch1-foundations.mp3",
-      "duration_seconds": 1248,
-      "duration_formatted": "20m 48s",
+      "duration_seconds": 1405,
+      "duration_formatted": "23m 25s",
       "linked_techniques": ["NS-01", "NS-02"],
       "key_timestamps": [
         { "sec": 0, "topic": "Why Scientific Hung Gar Eliminates Traditional Fluff" },
@@ -23,8 +23,8 @@
       "chapter_number": 2,
       "title": "Ch. 2: Rooted Stances, Constant-Ceiling Footwork, Strikes & Kicks",
       "r2_object_key": "audio/vol-1/ep02-ch2-stances-strikes.mp3",
-      "duration_seconds": 1562,
-      "duration_formatted": "26m 02s",
+      "duration_seconds": 1552,
+      "duration_formatted": "25m 52s",
       "linked_techniques": ["NS-03", "NS-04", "NS-05", "NS-06", "NS-07", "NS-08", "NS-09", "NS-10", "NS-11", "NS-12", "NS-13", "NS-20", "NS-21"],
       "key_timestamps": [
         { "sec": 0, "topic": "3-Point Foot Tripod & Sei Ping Ma Anti-Valgus Torque" },
@@ -38,8 +38,8 @@
       "chapter_number": 3,
       "title": "Ch. 3: Articular CARs, PNF CRAC & 4-Direction Breakfalls",
       "r2_object_key": "audio/vol-1/ep03-ch3-mobility-ukemi.mp3",
-      "duration_seconds": 1325,
-      "duration_formatted": "22m 05s",
+      "duration_seconds": 1384,
+      "duration_formatted": "23m 04s",
       "linked_techniques": ["NS-22", "NS-23", "NS-24", "NS-25", "NS-26"],
       "key_timestamps": [
         { "sec": 0, "topic": "Why Cold Static Stretching Drops Force Output (Behm & Chaouachi)" },
@@ -53,8 +53,8 @@
       "chapter_number": 4,
       "title": "Ch. 4: Osteogenic Da Sam Sing, Tendon Isometric Caps & McGill Core Armor",
       "r2_object_key": "audio/vol-1/ep04-ch4-conditioning-core.mp3",
-      "duration_seconds": 1480,
-      "duration_formatted": "24m 40s",
+      "duration_seconds": 1387,
+      "duration_formatted": "23m 07s",
       "linked_techniques": ["NS-33", "NS-34", "NS-35", "NS-36"],
       "key_timestamps": [
         { "sec": 0, "topic": "Wolff's Law & Robling-Turner 48-Cycle Osteocyte Saturation" },
@@ -68,8 +68,8 @@
       "chapter_number": 5,
       "title": "Ch. 5: The 6 Forearm Bridges, Sticky Hands & Perceptual Speed",
       "r2_object_key": "audio/vol-1/ep05-ch5-bridges-haptics.mp3",
-      "duration_seconds": 1410,
-      "duration_formatted": "23m 30s",
+      "duration_seconds": 1530,
+      "duration_formatted": "25m 30s",
       "linked_techniques": ["NS-14", "NS-15", "NS-16", "NS-17", "NS-18", "NS-19", "NS-27", "NS-28", "NS-29", "NS-30", "NS-31"],
       "key_timestamps": [
         { "sec": 0, "topic": "4-Quadrant Gate Bridges & Fitts's Law 6-Inch Boundary" },
@@ -83,8 +83,8 @@
       "chapter_number": 6,
       "title": "Ch. 6: Lau Gar Kuen (Sections 1–3), Compass Turns & Pad Slices",
       "r2_object_key": "audio/vol-1/ep06-ch6-lau-gar-kuen.mp3",
-      "duration_seconds": 1268,
-      "duration_formatted": "21m 08s",
+      "duration_seconds": 1378,
+      "duration_formatted": "22m 58s",
       "linked_techniques": ["NS-32"],
       "key_timestamps": [
         { "sec": 0, "topic": "Miller/Cowan 4±1 Working-Memory Chunking for Taolu" },
@@ -98,14 +98,29 @@
       "chapter_number": 7,
       "title": "Ch. 7: 7-Phase CNS Fatigue Gradient, 30-Lesson Ladder & Merzenich Spiral",
       "r2_object_key": "audio/vol-1/ep07-ch7-cns-clock-roadmap.mp3",
-      "duration_seconds": 1250,
-      "duration_formatted": "20m 50s",
+      "duration_seconds": 907,
+      "duration_formatted": "15m 07s",
       "linked_techniques": ["NS-01", "NS-22", "NS-32", "NS-33", "NS-36"],
       "key_timestamps": [
         { "sec": 0, "topic": "Why Exhausting Students at Minute 1 Destroys Motor Encoding" },
         { "sec": 300, "topic": "3-Engine Pairing & Merzenich 21-Day Neuroplastic Spiral" },
         { "sec": 600, "topic": "Gates 1–5 Objective Pass Thresholds & Safety Disqualifications" },
-        { "sec": 950, "topic": "Walker Sleep Consolidation & White Sash Exam Preparation" }
+        { "sec": 780, "topic": "Walker Sleep Consolidation & White Sash Exam Preparation" }
+      ]
+    },
+    {
+      "overview_id": "AUDIO_08",
+      "chapter_number": 8,
+      "title": "Ch. 8: Sports Science Audits Traditional Kung Fu (Legacy Retired & Replaced)",
+      "r2_object_key": "audio/vol-1/ep08-ch8-legacy-retired-replaced.mp3",
+      "duration_seconds": 3587,
+      "duration_formatted": "59m 47s",
+      "linked_techniques": ["NS-03", "NS-22", "NS-33", "NS-34", "NS-35", "NS-36"],
+      "key_timestamps": [
+        { "sec": 0, "topic": "Empirical Audit of Traditional Myths vs. Biomechanical Reality" },
+        { "sec": 900, "topic": "Retiring Spinal-Flexion Crunches, Cold Ballistic Splits & Excessive Conditioning" },
+        { "sec": 1800, "topic": "Evidence-Based Replacements: McGill Core Armor, Baar 10-Min Cap & Wolff 48-Cycle Rule" },
+        { "sec": 2700, "topic": "Safe Dit Da Jow Phytopharmacology (0% Asarum/Aconite) & PEACE & LOVE Protocol" }
       ]
     }
   ]

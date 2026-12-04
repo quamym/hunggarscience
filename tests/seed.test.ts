@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { loadVol1SeedBundle } from '../src/lib/seedLoader.ts';
 import { runSeedCurriculum } from '../scripts/seedCurriculum.ts';
 
-test('Vol 1 seed bundle has exact 5 Gates, 30 Lessons, 18 Core Blocks, 36 Techniques, 10 Cantonese cues, and 7 Audio Overviews (2h 39m 03s)', () => {
+test('Vol 1 seed bundle has exact 5 Gates, 30 Lessons, 18 Core Blocks, 36 Techniques, 10 Cantonese cues, 28 Scientist Tributes, and 8 Audio Overviews (3h 38m 50s)', () => {
   const bundle = loadVol1SeedBundle();
 
   assert.equal(bundle.manifest.track.trackId, 'VOL_1_NO_SASH');
@@ -12,12 +12,50 @@ test('Vol 1 seed bundle has exact 5 Gates, 30 Lessons, 18 Core Blocks, 36 Techni
   assert.equal(bundle.manifest.core_blocks.length, 18);
   assert.equal(bundle.techniques.length, 36);
   assert.equal(bundle.cantoneseGlossary.length, 10);
-  assert.ok(bundle.scientistTributes.length >= 8);
+  assert.equal(bundle.scientistTributes.length, 28);
 
   // Verify exact sequential NS-01..NS-36 coverage
   const expectedIds = Array.from({ length: 36 }, (_, i) => `NS-${String(i + 1).padStart(2, '0')}`);
   const actualIds = bundle.techniques.map((t) => t.techniqueId);
   assert.deepEqual(actualIds, expectedIds);
+
+  // Verify strict 28-scientist tribute schema, uniqueness, and NS-01..NS-36 referential integrity
+  const validTechniqueIds = new Set(expectedIds);
+  const seenScientists = new Set<string>();
+  const expectedTributeKeys = ['domain', 'linked_techniques', 'qmma_rule', 'scientist'];
+  for (const [idx, tribute] of bundle.scientistTributes.entries()) {
+    assert.deepEqual(
+      Object.keys(tribute).sort(),
+      expectedTributeKeys,
+      `Tribute[${idx}] must match exact 4-key ScientistTributeEntry schema`,
+    );
+    assert.equal(typeof tribute.scientist, 'string');
+    assert.ok(tribute.scientist.trim().length > 0, `Tribute[${idx}] scientist must be non-empty`);
+    assert.ok(!seenScientists.has(tribute.scientist), `Duplicate scientist tribute: ${tribute.scientist}`);
+    seenScientists.add(tribute.scientist);
+
+    assert.equal(typeof tribute.domain, 'string');
+    assert.ok(tribute.domain.trim().length > 0, `${tribute.scientist} domain must be non-empty`);
+    assert.equal(typeof tribute.qmma_rule, 'string');
+    assert.ok(tribute.qmma_rule.trim().length > 0, `${tribute.scientist} qmma_rule must be non-empty`);
+
+    assert.ok(
+      Array.isArray(tribute.linked_techniques) && tribute.linked_techniques.length > 0,
+      `${tribute.scientist} linked_techniques must be a non-empty array`,
+    );
+    const seenTechs = new Set<string>();
+    for (const code of tribute.linked_techniques) {
+      assert.ok(
+        validTechniqueIds.has(code),
+        `${tribute.scientist} references invalid technique code: ${code}`,
+      );
+      assert.ok(
+        !seenTechs.has(code),
+        `${tribute.scientist} has duplicate linked_technique: ${code}`,
+      );
+      seenTechs.add(code);
+    }
+  }
 
   // Verify McGill 0-crunch & Rubin Da Sam Sing invariants in seed data
   for (const tech of bundle.techniques) {
@@ -33,14 +71,14 @@ test('Vol 1 seed bundle has exact 5 Gates, 30 Lessons, 18 Core Blocks, 36 Techni
     }
   }
 
-  // Verify 7 NotebookLM Audio Overviews totaling 2h 39m 03s (9543s)
-  assert.equal(bundle.audioOverviews.overviews.length, 7);
+  // Verify 8 NotebookLM Audio Overviews totaling 3h 38m 50s (13130s)
+  assert.equal(bundle.audioOverviews.overviews.length, 8);
   const sumSec = bundle.audioOverviews.overviews.reduce(
     (sum, o) => sum + o.duration_seconds,
     0,
   );
-  assert.equal(sumSec, 9543);
-  assert.equal(bundle.audioOverviews.total_duration_seconds, 9543);
+  assert.equal(sumSec, 13130);
+  assert.equal(bundle.audioOverviews.total_duration_seconds, 13130);
 });
 
 test('seedCurriculum dry-run executes cleanly without DB credentials', async () => {

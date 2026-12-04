@@ -76,5 +76,95 @@
     "domain": "PNF CRAC Autogenic & Reciprocal Inhibition",
     "qmma_rule": "Contract-Relax-Antagonist-Contract (NS-23/24) runs strictly in Phase 7 cooldown once tissue temperature is elevated.",
     "linked_techniques": ["NS-23", "NS-24"]
+  },
+  {
+    "scientist": "Dr. Yuri Verkhoshansky",
+    "domain": "Stretch-Shortening Cycle (SSC), Amortization & Rate of Force Development",
+    "qmma_rule": "Verkhoshansky <0.15s Amortization & Elastic Recoil: rapid stance-to-strike transitions, snap kicks, and pad engines exploit eccentric-to-concentric elastic coupling without sluggish wind-up.",
+    "linked_techniques": ["NS-04", "NS-07", "NS-10", "NS-16", "NS-20", "NS-28"]
+  },
+  {
+    "scientist": "Dr. Richard B. Ivry",
+    "domain": "Bimanual Coordination & Simultaneous Defense-Offense (Lian Chiu)",
+    "qmma_rule": "Ivry Single-Clap Coupling (<30–50ms): Pak-Da and Fan Sau Gin Sau fuse trapping and striking into one interhemispheric bimanual action, eliminating sequential block-then-counter latency.",
+    "linked_techniques": ["NS-16", "NS-17", "NS-28"]
+  },
+  {
+    "scientist": "Thomas Myers",
+    "domain": "Anatomy Trains Myofascial Meridians & Biotensegrity",
+    "qmma_rule": "Myers Continuous Fascial Lines: rooted stances, corkscrew punches, and CARs load the Superficial Back, Front, Spiral, and Arm Lines as one continuous biotensegrity sling—followed by oscillatory fascial rehydration.",
+    "linked_techniques": ["NS-03", "NS-10", "NS-12", "NS-15", "NS-22", "NS-24"]
+  },
+  {
+    "scientist": "Sir Charles Scott Sherrington & Dr. Anthony J. Blazevich",
+    "domain": "Ia/Ib Neural Inhibition & Eccentric Sarcomerogenesis",
+    "qmma_rule": "Sherrington-Blazevich Active Mobility Rule: replace ballistic bouncing and cold passive stretching with 2 x 6s CRAC PNF (60–80% MVC) and 4s eccentric end-range lowering to add sarcomeres in series while preserving joint capsule integrity.",
+    "linked_techniques": ["NS-05", "NS-06", "NS-20", "NS-22", "NS-23", "NS-24"]
+  },
+  {
+    "scientist": "Dr. Timothy D. Noakes",
+    "domain": "Tri-Phasic Bioenergetics, Thirst Hydration & Central Governor",
+    "qmma_rule": "Noakes Metabolic Pacing & Thirst Rule: build ATP-CP and glycolytic capacity through 30–60s pad and heavy-bag rounds fueled by complex carbs and thirst-driven hydration, overriding Central Governor fatigue safely.",
+    "linked_techniques": ["NS-28", "NS-29", "NS-34"]
+  },
+  {
+    "scientist": "Dr. Joseph E. LeDoux & Lt. Col. Dave Grossman",
+    "domain": "Dual-Stream Amygdala Threat Processing & Combat Heart-Rate Capping",
+    "qmma_rule": "LeDoux-Grossman Threat Gate (115–145 BPM): convert the 12ms subcortical flinch into structural bridges and Helmet/Sprawl frames, never hold breath above 150 BPM, and run 5-min post-drill reconsolidation (90s 1:2 sigh + 3 victorious reps) within 6h.",
+    "linked_techniques": ["NS-01", "NS-26", "NS-30", "NS-31"]
+  },
+  {
+    "scientist": "Dr. Gregory W. Terman",
+    "domain": "PAG Opioid & Endocannabinoid Stress-Induced Analgesia (SIA)",
+    "qmma_rule": "Terman Progressive Nociceptive Habituation: controlled, intermittent 3-Star Da Sam Sing (2 x 24 cycles) and heavy-bag contact condition descending PAG pain-gating without violating Rubin's osteogenic cap or causing acute tissue injury.",
+    "linked_techniques": ["NS-33", "NS-34"]
+  },
+  {
+    "scientist": "Dr. Donald Meichenbaum",
+    "domain": "Three-Phase Stress Inoculation Training (SIT) & Anti-Freeze Reappraisal",
+    "qmma_rule": "Meichenbaum SIT Phase 1–3 Progression: pair overt tactical self-talk ('Root, Exhale, Frame') with progressive pad/flinch drills and randomized 4-Gate feeds to overwrite tonic immobility (freeze traps) under elevated heart rate.",
+    "linked_techniques": ["NS-26", "NS-30", "NS-31"]
+  },
+  {
+    "scientist": "Dr. Mica R. Endsley",
+    "domain": "Three-Tier Situational Awareness (SA L1–L3) & SAGAT Freeze-Probes",
+    "qmma_rule": "Endsley SA & SAGAT Micro-Freezes: track the 3 Range Gates, attacker weight distribution, and 45° blind-spot angles during guard, C-Step, and Technical Stand-Up drills, audited with 'FREEZE — Eyes Shut!' spatial recall probes.",
+    "linked_techniques": ["NS-02", "NS-08", "NS-26", "NS-30", "NS-32"]
+  },
+  {
+    "scientist": "Dr. John J. Ratey",
+    "domain": "Exercise-Induced BDNF/ANP/GABA Neuro-Priming & Open-Skill Plasticity",
+    "qmma_rule": "Ratey 10–12 Min Neuro-Primer (65–78% HRmax): dynamic CARs, footwork, and pad movement prime BDNF, dopamine, and anti-panic ANP/GABA right before complex Lau Gar Kuen encoding and unscripted open-skill partner feeds.",
+    "linked_techniques": ["NS-22", "NS-28", "NS-30", "NS-32"]
+  },
+  {
+    "scientist": "Dr. Kevin Spelman",
+    "domain": "8-Pathway Phytochemistry & Po Chi Lam Dit Da Jow Toxicology",
+    "qmma_rule": "Spelman Po Chi Lam Safety Lock (0% Asarum / 0% Raw Aconite): apply Formula A only on intact skin with 2–3 min centripetal Tui Fa after Da Sam Sing, enforce 48h PEACE & LOVE (zero warming Jow/friction) on acute Heat-Bi hematomas, and ban nephrotoxic Asarum and raw Aconite.",
+    "linked_techniques": ["NS-33", "NS-36"]
+  },
+  {
+    "scientist": "Dr. Wendy A. Suzuki",
+    "domain": "Hippocampal Associative Encoding, 'Changing Cells' & Dentate Gyrus Neurogenesis",
+    "qmma_rule": "Suzuki 4-Compass & Sequence Hacks: train Lau Gar Kuen across 90° N/E/S/W compass rotations, bilateral mirror runs, and randomized section callouts to prevent wall-mirror dependency and drive hippocampal BDNF neurogenesis.",
+    "linked_techniques": ["NS-09", "NS-32"]
+  },
+  {
+    "scientist": "Drs. Keith Davids & Rob Gray",
+    "domain": "Ecological Dynamics, Constraints-Led Approach (CLA) & Slice Sparring",
+    "qmma_rule": "Davids-Gray 3-Stage Ecological Funnel: never divorce Taolu from live resistance—extract Lau Gar Kuen slices through Solo Calibration -> Partner Task Constraint -> 60s Live Pad Slices A/B/C for direct perception-action transfer.",
+    "linked_techniques": ["NS-29", "NS-30", "NS-32"]
+  },
+  {
+    "scientist": "Dr. Sara W. Lazar",
+    "domain": "Contemplative Neuroplasticity, Insula/PFC Cortical Thickening & DMN Quieting",
+    "qmma_rule": "Lazar Interoceptive Zuo Chan Protocol: embed insular body-scanning during Bao Quan Li and Sei Ping Ma plus 3–5 min closing Zuo Chan to downregulate right-amygdala reactivity and thicken BA 9/10 prefrontal cortex.",
+    "linked_techniques": ["NS-01", "NS-03", "NS-36"]
+  },
+  {
+    "scientist": "Dr. Richard J. Davidson",
+    "domain": "Affective Neuroscience, 6 Emotional Styles & Prosocial Wu De Circuitry",
+    "qmma_rule": "Davidson Emotional Resilience & Wu De Ethos: cultivate left-prefrontal amygdala regulation, contextual force-dialing with partners, secular Bao Quan Li restraint, and annual out-of-class 24-item ESQ tracking across all 6 Emotional Styles.",
+    "linked_techniques": ["NS-01", "NS-27", "NS-36"]
   }
 ]

@@ -148,7 +148,8 @@ export async function runSeedCurriculum(argv: string[] = process.argv.slice(2)):
     console.log(
       `[DRY-RUN] Verified Vol 1 seed: track=${bundle.manifest.track.slug}, ` +
         `gates=${bundle.manifest.gates.length}, lessons=${bundle.manifest.lessons.length}, ` +
-        `techniques=${bundle.techniques.length}, audio=${bundle.audioOverviews.overviews.length} ` +
+        `techniques=${bundle.techniques.length}, tributes=${bundle.scientistTributes.length}, ` +
+        `audio=${bundle.audioOverviews.overviews.length} ` +
         `(${bundle.audioOverviews.total_duration_formatted})`,
     );
     return;
