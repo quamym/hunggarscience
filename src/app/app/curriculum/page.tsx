@@ -4,6 +4,7 @@ import { Lock, CheckCircle2, ShieldAlert, Video } from 'lucide-react';
 import NavShell from '@/components/NavShell';
 import { getAuthenticatedProfile } from '@/lib/guards';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
+import audioOverviewsSeed from '../../../../seed/vol-1-no-sash/audio_overviews.json';
 
 export const dynamic = 'force-dynamic';
 
@@ -73,8 +74,9 @@ export default async function CurriculumPage() {
         <div>
           <h1 className="font-serif text-3xl font-bold text-sumi">Hung Gar Curriculum</h1>
           <p className="mt-1 text-sm text-sumi-muted">
-            Day-1 training launches on text lessons + 7 NotebookLM Audio Overviews (zero filmed
-            videos required). Higher sashes stay locked until cleared by Shifu.
+            Day-1 training launches on text lessons + {audioOverviewsSeed.overviews.length}{' '}
+            NotebookLM Audio Overviews (zero filmed videos required). Higher sashes stay locked
+            until cleared by Shifu.
           </p>
         </div>
 

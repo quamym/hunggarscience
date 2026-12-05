@@ -255,11 +255,8 @@ export function buildStackedSafeRecovery(
         },
   );
 
-  const closingPhase: PhaseIndex =
-    req.dailyCheckIn.sleepHours < 6.0 || req.dailyCheckIn.readinessTier === 'RED' ? 1 : 7;
-
   blocks.push(
-    recoveryItem && closingPhase === 7
+    recoveryItem
       ? toWorkoutBlock(
           recoveryItem,
           makeDeterministicId('blk', `${req.studentId}-rec-3`),
@@ -270,7 +267,7 @@ export function buildStackedSafeRecovery(
         )
       : {
           blockId: makeDeterministicId('blk', `${req.studentId}-rec-3`),
-          phaseIndex: closingPhase,
+          phaseIndex: 7,
           trackId: 'VOL_1_NO_SASH',
           techniqueId: 'NS-36',
           title: 'Porges 1:2 Physiological Sigh & Lazar Body Scan',
@@ -316,7 +313,7 @@ export function buildStackedSafeRecovery(
 }
 
 interface SafetyCeilings {
-  maxAllowedPhase: PhaseIndex;
+  suppressedPhases: Set<PhaseIndex>;
   allowDaSamSing: boolean;
   conditioningScale: number;
   sleepCapped: boolean;
@@ -326,7 +323,7 @@ interface SafetyCeilings {
 
 function resolveSafetyCeilings(req: WorkoutRequest, nowMs: number): SafetyCeilings {
   const safetyBanners: string[] = [];
-  let maxAllowedPhase: PhaseIndex = 7;
+  const suppressedPhases = new Set<PhaseIndex>();
   let allowDaSamSing = true;
   let conditioningScale = 1.0;
   let sleepCapped = false;
@@ -345,21 +342,23 @@ function resolveSafetyCeilings(req: WorkoutRequest, nowMs: number): SafetyCeilin
   }
 
   if (req.dailyCheckIn.sleepHours < 6.0) {
-    maxAllowedPhase = 4;
+    suppressedPhases.add(5);
+    suppressedPhases.add(6);
     allowDaSamSing = false;
     sleepCapped = true;
     safetyBanners.push(
-      `Walker sleep gate active (${req.dailyCheckIn.sleepHours.toFixed(1)}h < 6.0h): high-CNS phases (5–7) and Da Sam Sing suppressed.`,
+      `Walker sleep gate active (${req.dailyCheckIn.sleepHours.toFixed(1)}h < 6.0h): high-CNS phases (5–6) and Da Sam Sing suppressed; Phase 7 vagal recovery preserved.`,
     );
   } else if (req.dailyCheckIn.readinessTier === 'RED') {
-    maxAllowedPhase = 4;
+    suppressedPhases.add(5);
+    suppressedPhases.add(6);
     allowDaSamSing = false;
     sleepCapped = true;
     safetyBanners.push(
-      'Readiness RED: high-CNS phases (5–7) and Da Sam Sing suppressed for recovery.',
+      'Readiness RED: high-CNS phases (5–6) and Da Sam Sing suppressed; Phase 7 vagal recovery preserved.',
     );
   } else if (req.dailyCheckIn.readinessTier === 'AMBER') {
-    maxAllowedPhase = 5;
+    suppressedPhases.add(6);
     allowDaSamSing = false;
     conditioningScale = 0.7;
     safetyBanners.push(
@@ -368,7 +367,7 @@ function resolveSafetyCeilings(req: WorkoutRequest, nowMs: number): SafetyCeilin
   }
 
   return {
-    maxAllowedPhase,
+    suppressedPhases,
     allowDaSamSing,
     conditioningScale,
     sleepCapped,
@@ -393,7 +392,7 @@ function filterEligibleCatalog(
     if (!unlockedSet.has(item.trackId)) {
       return false;
     }
-    if (item.phaseIndex > ceilings.maxAllowedPhase) {
+    if (ceilings.suppressedPhases.has(item.phaseIndex)) {
       return false;
     }
     if (item.isDaSamSing && !ceilings.allowDaSamSing) {
@@ -453,7 +452,7 @@ function selectTrackBlocks(params: {
   let lastEngine: EngineType | null = null;
   let stepIdx = 0;
 
-  // First pass: ensure phase diversity across available CNS phases (1..maxAllowedPhase)
+  // First pass: ensure phase diversity across available CNS phases (preserving Phase 7 vagal recovery)
   const availablePhases = Array.from(new Set(pool.map((p) => p.phaseIndex))).sort((a, b) => a - b);
 
   const pickBestFromList = (list: DrillCatalogItem[]): DrillCatalogItem | null => {
@@ -533,7 +532,11 @@ function selectTrackBlocks(params: {
       break;
     }
     const phaseCandidates = pool.filter((p) => p.phaseIndex === phase);
-    const picked = pickBestFromList(phaseCandidates);
+    const prioritizedVagal =
+      phase === 7 && ceilings.sleepCapped
+        ? phaseCandidates.find((p) => p.techniqueId === 'NS-36' && !usedIds.has(p.techniqueId))
+        : undefined;
+    const picked = prioritizedVagal ?? pickBestFromList(phaseCandidates);
     if (picked) {
       addPickedItem(picked);
     }

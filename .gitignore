@@ -8,3 +8,5 @@ dist/
 coverage/
 *.tsbuildinfo
 .DS_Store
+# Personal student invite roster — keep strictly untracked (PII / SOP-08 airgap hygiene)
+scripts/preauthorizeStudents.mjs

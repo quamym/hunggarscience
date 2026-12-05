@@ -267,8 +267,8 @@ test('Invariant 4: McGill 0-crunch hard blocklist', () => {
   );
 });
 
-test('Invariant 5: Walker <6.0h sleep gate caps maxPhase <= 4 and blocks Da Sam Sing', () => {
-  const wkt = buildWorkout(
+test('Invariant 5: Walker <6.0h sleep gate and RED readiness suppress Phases 5–6 & Da Sam Sing while preserving Phase 7 (NS-36) vagal recovery', () => {
+  const sleepWkt = buildWorkout(
     makeBaseRequest({
       durationMinutes: 60,
       dailyCheckIn: {
@@ -280,10 +280,55 @@ test('Invariant 5: Walker <6.0h sleep gate caps maxPhase <= 4 and blocks Da Sam 
     VOL1_CATALOG,
     '2026-11-30T12:00:00Z',
   );
-  assert.equal(wkt.fallbackMode, 'SLEEP_CAP');
-  assert.equal(wkt.totalDaSamSingCycles, 0);
-  const maxPhase = Math.max(...wkt.blocks.map((b) => b.phaseIndex));
-  assert.ok(maxPhase <= 4, `Expected maxPhase <= 4 under Walker sleep cap, got ${maxPhase}`);
+  assert.equal(sleepWkt.fallbackMode, 'SLEEP_CAP');
+  assert.equal(sleepWkt.totalDaSamSingCycles, 0);
+  assert.equal(
+    sleepWkt.blocks.some((b) => b.phaseIndex === 5 || b.phaseIndex === 6),
+    false,
+    'Expected high-CNS phases 5–6 to be suppressed under Walker <6.0h sleep cap',
+  );
+  assert.equal(
+    sleepWkt.blocks.some((b) => b.phaseIndex === 7 && b.techniqueId === 'NS-36'),
+    true,
+    'Expected Phase 7 NS-36 vagal recovery to be preserved under Walker <6.0h sleep cap',
+  );
+  assert.ok(
+    sleepWkt.safetyBanners.some((banner) =>
+      banner.includes('high-CNS phases (5–6) and Da Sam Sing suppressed; Phase 7 vagal recovery preserved'),
+    ),
+    `Unexpected Walker sleep banner: ${sleepWkt.safetyBanners.join(' | ')}`,
+  );
+
+  const redWkt = buildWorkout(
+    makeBaseRequest({
+      durationMinutes: 60,
+      dailyCheckIn: {
+        sleepHours: 7.5,
+        activeInjuries: [],
+        readinessTier: 'RED',
+      },
+    }),
+    VOL1_CATALOG,
+    '2026-11-30T12:00:00Z',
+  );
+  assert.equal(redWkt.fallbackMode, 'SLEEP_CAP');
+  assert.equal(redWkt.totalDaSamSingCycles, 0);
+  assert.equal(
+    redWkt.blocks.some((b) => b.phaseIndex === 5 || b.phaseIndex === 6),
+    false,
+    'Expected high-CNS phases 5–6 to be suppressed under RED readiness',
+  );
+  assert.equal(
+    redWkt.blocks.some((b) => b.phaseIndex === 7 && b.techniqueId === 'NS-36'),
+    true,
+    'Expected Phase 7 NS-36 vagal recovery to be preserved under RED readiness',
+  );
+  assert.ok(
+    redWkt.safetyBanners.some((banner) =>
+      banner.includes('high-CNS phases (5–6) and Da Sam Sing suppressed; Phase 7 vagal recovery preserved'),
+    ),
+    `Unexpected RED readiness banner: ${redWkt.safetyBanners.join(' | ')}`,
+  );
 });
 
 test('Invariant 6: Stacked-cap extreme exclusions trigger STACKED_SAFE_RECOVERY for 30/60/90m', () => {

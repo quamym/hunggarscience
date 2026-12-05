@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Headphones, Pause, Play, RotateCcw, RotateCw } from 'lucide-react';
+import audioOverviewsSeed from '../../seed/vol-1-no-sash/audio_overviews.json';
 
 export interface NotebookLmTrack {
   key: string;
@@ -9,15 +10,11 @@ export interface NotebookLmTrack {
   durationLabel: string;
 }
 
-export const NOTEBOOKLM_AUDIO_TRACKS: NotebookLmTrack[] = [
-  { key: 'AUDIO_01', title: 'Ch. 1: Kwoon Philosophy, Bao Quan Li & Polyvagal Foundations', durationLabel: '20m 48s' },
-  { key: 'AUDIO_02', title: 'Ch. 2: Rooted Stances, Footwork, Strikes & Kicks', durationLabel: '26m 02s' },
-  { key: 'AUDIO_03', title: 'Ch. 3: Articular CARs, PNF CRAC & Breakfalls', durationLabel: '22m 05s' },
-  { key: 'AUDIO_04', title: 'Ch. 4: Osteogenic Da Sam Sing & McGill Core Armor', durationLabel: '24m 40s' },
-  { key: 'AUDIO_05', title: 'Ch. 5: The 6 Forearm Bridges & Sticky Hands', durationLabel: '23m 30s' },
-  { key: 'AUDIO_06', title: 'Ch. 6: Lau Gar Kuen (Sections 1–3) & Pad Slices', durationLabel: '21m 08s' },
-  { key: 'AUDIO_07', title: 'Ch. 7: 7-Phase CNS Clock, 30-Lesson Ladder & Spiral', durationLabel: '20m 50s' },
-];
+export const NOTEBOOKLM_AUDIO_TRACKS: NotebookLmTrack[] = audioOverviewsSeed.overviews.map((o) => ({
+  key: o.overview_id,
+  title: o.title,
+  durationLabel: o.duration_formatted,
+}));
 
 const STORAGE_PREFIX = 'qmma_audio_pos_';
 
@@ -33,6 +30,49 @@ export default function AudioMiniPlayer() {
 
   const activeTrack = NOTEBOOKLM_AUDIO_TRACKS[trackIndex];
 
+  const loadAndPlayTrack = useCallback(
+    async (idx: number, overrideStartSec?: number) => {
+      const target = NOTEBOOKLM_AUDIO_TRACKS[idx];
+      if (!target || !audioRef.current) return;
+      setTrackIndex(idx);
+      setErrorMsg(null);
+      setLoadingUrl(true);
+
+      try {
+        const res = await fetch(`/api/curriculum/audio/${encodeURIComponent(target.key)}`);
+        const data = (await res.json()) as { signedUrl?: string; error?: string };
+        if (!res.ok || !data.signedUrl) {
+          setErrorMsg(data.error || 'Audio track unavailable yet');
+          setPlaying(false);
+          return;
+        }
+
+        const audio = audioRef.current;
+        audio.src = data.signedUrl;
+        audio.playbackRate = speed;
+
+        const saved =
+          overrideStartSec ??
+          Number(window.localStorage.getItem(`${STORAGE_PREFIX}${target.key}`) || '0');
+        audio.onloadedmetadata = () => {
+          if (saved > 0 && saved < audio.duration) {
+            audio.currentTime = saved;
+          }
+          setDuration(audio.duration || 0);
+        };
+
+        await audio.play();
+        setPlaying(true);
+      } catch {
+        setErrorMsg('Unable to stream audio overview');
+        setPlaying(false);
+      } finally {
+        setLoadingUrl(false);
+      }
+    },
+    [speed]
+  );
+
   useEffect(() => {
     const handler = (ev: Event) => {
       const detail = (ev as CustomEvent<{ trackKey?: string; startSec?: number }>).detail;
@@ -44,7 +84,7 @@ export default function AudioMiniPlayer() {
     };
     window.addEventListener('qmma:play-audio', handler);
     return () => window.removeEventListener('qmma:play-audio', handler);
-  });
+  }, [loadAndPlayTrack]);
 
   useEffect(() => {
     if (!('mediaSession' in navigator) || !activeTrack) return;
@@ -59,46 +99,6 @@ export default function AudioMiniPlayer() {
     navigator.mediaSession.setActionHandler('seekbackward', () => skipBy(-15));
     navigator.mediaSession.setActionHandler('seekforward', () => skipBy(15));
   }, [activeTrack]);
-
-  async function loadAndPlayTrack(idx: number, overrideStartSec?: number) {
-    const target = NOTEBOOKLM_AUDIO_TRACKS[idx];
-    if (!target || !audioRef.current) return;
-    setTrackIndex(idx);
-    setErrorMsg(null);
-    setLoadingUrl(true);
-
-    try {
-      const res = await fetch(`/api/curriculum/audio/${encodeURIComponent(target.key)}`);
-      const data = (await res.json()) as { signedUrl?: string; error?: string };
-      if (!res.ok || !data.signedUrl) {
-        setErrorMsg(data.error || 'Audio track unavailable yet');
-        setPlaying(false);
-        return;
-      }
-
-      const audio = audioRef.current;
-      audio.src = data.signedUrl;
-      audio.playbackRate = speed;
-
-      const saved =
-        overrideStartSec ??
-        Number(window.localStorage.getItem(`${STORAGE_PREFIX}${target.key}`) || '0');
-      audio.onloadedmetadata = () => {
-        if (saved > 0 && saved < audio.duration) {
-          audio.currentTime = saved;
-        }
-        setDuration(audio.duration || 0);
-      };
-
-      await audio.play();
-      setPlaying(true);
-    } catch {
-      setErrorMsg('Unable to stream audio overview');
-      setPlaying(false);
-    } finally {
-      setLoadingUrl(false);
-    }
-  }
 
   async function togglePlay(forcePlay?: boolean) {
     const audio = audioRef.current;
