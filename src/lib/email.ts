@@ -3,6 +3,15 @@ import {
   buildAskTabletopEmailPayload,
   type BuildAskTabletopEmailInput,
 } from '@/lib/askTabletop';
+import {
+  buildInviteEmailPayload,
+  buildWelcomeVideoLinkEmailPayload,
+  buildWelcomeVideoUrl,
+  escapeEmailHtml,
+  normalizeAppUrl,
+} from '@/lib/emailTemplates';
+
+export { buildInviteEmailPayload, buildWelcomeVideoLinkEmailPayload, buildWelcomeVideoUrl };
 
 function getResendClient(): { resend: Resend; from: string; appUrl: string } {
   const apiKey = process.env.RESEND_API_KEY;
@@ -10,16 +19,22 @@ function getResendClient(): { resend: Resend; from: string; appUrl: string } {
     throw new Error('Missing RESEND_API_KEY');
   }
   const from = process.env.RESEND_FROM_EMAIL || 'QMMA Learning Center <noreply@hunggarscience.com>';
-  const appUrl = (process.env.NEXT_PUBLIC_APP_URL || 'https://hunggarscience.com').replace(/\/$/, '');
+  const appUrl = normalizeAppUrl(process.env.NEXT_PUBLIC_APP_URL);
   return { resend: new Resend(apiKey), from, appUrl };
 }
 
 function escapeHtml(text: string): string {
-  return text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+  return escapeEmailHtml(text);
+}
+
+function assertResendSuccess(result: unknown): void {
+  if (result && typeof result === 'object' && 'error' in result && result.error) {
+    const errMsg =
+      typeof result.error === 'object' && result.error !== null && 'message' in result.error
+        ? String((result.error as { message?: unknown }).message ?? 'Resend send failed')
+        : 'Resend send failed';
+    throw new Error(errMsg);
+  }
 }
 
 export async function sendInviteEmail(params: {
@@ -28,30 +43,40 @@ export async function sendInviteEmail(params: {
   inviteUrl: string;
   expiresAtIso: string;
 }): Promise<void> {
-  const { resend, from } = getResendClient();
-  const greeting = params.displayName ? `Hi ${escapeHtml(params.displayName)},` : 'Welcome,';
+  const { resend, from, appUrl } = getResendClient();
+  const payload = buildInviteEmailPayload({
+    displayName: params.displayName,
+    inviteUrl: params.inviteUrl,
+    expiresAtIso: params.expiresAtIso,
+    appUrl,
+  });
 
-  await resend.emails.send({
+  const result = await resend.emails.send({
     from,
     to: params.to,
-    subject: 'Your Invite to QMMA Hung Gar Learning Center',
-    html: `
-      <div style="font-family: Georgia, serif; color: #1A1918; max-width: 560px; line-height: 1.6;">
-        <h2 style="color: #B22222; margin-bottom: 8px;">Quam Mixed Martial Arts (QMMA)</h2>
-        <p>${greeting}</p>
-        <p>Shifu Michael Quam has invited you to join the <strong>QMMA Interactive Hung Gar Learning Center</strong> (<code>hunggarscience.com</code>).</p>
-        <p style="margin: 24px 0;">
-          <a href="${escapeHtml(params.inviteUrl)}" style="background:#B22222;color:#FFFDF8;padding:12px 20px;text-decoration:none;border-radius:6px;font-weight:bold;">
-            Accept Invite &amp; Begin Onboarding
-          </a>
-        </p>
-        <p style="font-size: 13px; color: #5C5852;">
-          This personal invite link expires on ${escapeHtml(new Date(params.expiresAtIso).toUTCString())}.<br/>
-          Zero corporate accounts required—sign in with your personal Google account or email/password.
-        </p>
-      </div>
-    `,
+    subject: payload.subject,
+    html: payload.html,
   });
+  assertResendSuccess(result);
+}
+
+export async function sendWelcomeVideoLinkEmail(params: {
+  to: string;
+  displayName?: string | null;
+}): Promise<void> {
+  const { resend, from, appUrl } = getResendClient();
+  const payload = buildWelcomeVideoLinkEmailPayload({
+    displayName: params.displayName,
+    appUrl,
+  });
+
+  const result = await resend.emails.send({
+    from,
+    to: params.to,
+    subject: payload.subject,
+    html: payload.html,
+  });
+  assertResendSuccess(result);
 }
 
 export async function sendGuardianConsentEmail(params: {
@@ -215,11 +240,5 @@ export async function sendAskTabletopEmail(params: BuildAskTabletopEmailInput): 
     html: payload.html,
   });
 
-  if (result && typeof result === 'object' && 'error' in result && result.error) {
-    const errMsg =
-      typeof result.error === 'object' && result.error !== null && 'message' in result.error
-        ? String((result.error as { message?: unknown }).message ?? 'Resend send failed')
-        : 'Resend send failed';
-    throw new Error(errMsg);
-  }
+  assertResendSuccess(result);
 }

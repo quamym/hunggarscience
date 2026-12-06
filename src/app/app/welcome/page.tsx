@@ -16,7 +16,8 @@ export default async function WelcomePage({
   const sp = await searchParams;
   const { user, authId } = await getAuthenticatedProfile();
   if (!authId || !user) {
-    redirect('/login?next=/app/welcome');
+    const nextTarget = sp.replay === '1' ? '/app/welcome?replay=1' : '/app/welcome';
+    redirect('/login?next=' + encodeURIComponent(nextTarget));
   }
 
   if (user.account_status === 'ONBOARDING_PENDING' || user.account_status === 'GUARDIAN_PENDING') {

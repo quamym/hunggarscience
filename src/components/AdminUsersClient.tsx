@@ -1,8 +1,21 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { MailPlus, ShieldAlert, ShieldCheck, ArrowUpRight } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowUpRight,
+  CheckCircle2,
+  MailPlus,
+  PlayCircle,
+  ShieldAlert,
+  ShieldCheck,
+} from 'lucide-react';
+import {
+  selectActiveStudentsForWelcome,
+  selectDeduplicatedPendingInvites,
+  type BatchDispatchResultItem,
+} from '@/lib/inviteBatchCore';
 
 interface AdminUserRow {
   id: string;
@@ -26,6 +39,7 @@ interface InviteRow {
   expires_at: string;
   accepted_at: string | null;
   revoked_at: string | null;
+  created_at?: string;
 }
 
 export default function AdminUsersClient({
@@ -43,6 +57,113 @@ export default function AdminUsersClient({
   const [generatedUrl, setGeneratedUrl] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [batchBusy, setBatchBusy] = useState(false);
+  const [batchResults, setBatchResults] = useState<BatchDispatchResultItem[]>([]);
+
+  useEffect(() => {
+    setInvites(initialInvites);
+  }, [initialInvites]);
+
+  const existingActiveOrPausedEmails = useMemo(
+    () =>
+      new Set(
+        users
+          .filter((u) => u.accountStatus === 'ACTIVE' || u.accountStatus === 'PAUSED')
+          .map((u) => u.email.trim().toLowerCase())
+      ),
+    [users]
+  );
+
+  const pendingInviteTargets = useMemo(
+    () =>
+      selectDeduplicatedPendingInvites(invites, {
+        existingActiveOrPausedEmails,
+      }),
+    [invites, existingActiveOrPausedEmails]
+  );
+
+  const activeStudentTargets = useMemo(() => selectActiveStudentsForWelcome(users), [users]);
+
+  const [selectedInviteEmails, setSelectedInviteEmails] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(pendingInviteTargets.map((item) => [item.email, item.defaultChecked]))
+  );
+  const [selectedActiveEmails, setSelectedActiveEmails] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(activeStudentTargets.map((item) => [item.email, item.defaultChecked]))
+  );
+
+  useEffect(() => {
+    setSelectedInviteEmails((prev) => {
+      const next: Record<string, boolean> = {};
+      for (const item of pendingInviteTargets) {
+        next[item.email] = item.email in prev ? prev[item.email] : item.defaultChecked;
+      }
+      return next;
+    });
+  }, [pendingInviteTargets]);
+
+  useEffect(() => {
+    setSelectedActiveEmails((prev) => {
+      const next: Record<string, boolean> = {};
+      for (const item of activeStudentTargets) {
+        next[item.email] = item.email in prev ? prev[item.email] : item.defaultChecked;
+      }
+      return next;
+    });
+  }, [activeStudentTargets]);
+
+  const chosenInviteEmails = useMemo(
+    () => pendingInviteTargets.filter((item) => selectedInviteEmails[item.email]).map((i) => i.email),
+    [pendingInviteTargets, selectedInviteEmails]
+  );
+
+  const chosenActiveEmails = useMemo(
+    () => activeStudentTargets.filter((item) => selectedActiveEmails[item.email]).map((i) => i.email),
+    [activeStudentTargets, selectedActiveEmails]
+  );
+
+  const totalSelectedCount = chosenInviteEmails.length + chosenActiveEmails.length;
+
+  async function handleBatchDispatch() {
+    if (totalSelectedCount === 0) return;
+    setFeedback(null);
+    setBatchResults([]);
+    setBatchBusy(true);
+    try {
+      const res = await fetch('/api/admin/invites/batch', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          inviteEmails: chosenInviteEmails,
+          activeStudentEmails: chosenActiveEmails,
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        results?: BatchDispatchResultItem[];
+        error?: string;
+      };
+      if (!res.ok || !data.ok) {
+        setFeedback(data.error || 'Batch dispatch failed');
+        return;
+      }
+      const results = data.results ?? [];
+      setBatchResults(results);
+      const sentCount = results.filter((r) => r.status === 'SENT').length;
+      const failedCount = results.filter((r) => r.status === 'FAILED').length;
+      setFeedback(
+        failedCount > 0
+          ? `Cohort dispatch finished: ${sentCount} sent, ${failedCount} failed (see per-recipient status below).`
+          : `Cohort dispatch complete: ${sentCount} email${sentCount === 1 ? '' : 's'} sent with Shifu's Welcome Video link.`
+      );
+      if (results.some((r) => r.kind === 'invite' && r.status === 'SENT')) {
+        router.refresh();
+      }
+    } catch (err) {
+      setFeedback(err instanceof Error ? err.message : 'Network error during batch dispatch');
+    } finally {
+      setBatchBusy(false);
+    }
+  }
 
   async function handleInvite(e: React.FormEvent) {
     e.preventDefault();
@@ -166,6 +287,204 @@ export default function AdminUsersClient({
           {feedback}
         </div>
       )}
+
+      {/* 1-Click Cohort Invite & Welcome Video Dispatch */}
+      <section className="qmma-card border-cinnabar/30 p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="flex items-center gap-2 font-serif text-lg font-bold text-sumi">
+              <PlayCircle className="h-5 w-5 text-cinnabar" />
+              <span>1-Click Cohort Invite &amp; Welcome Video Dispatch</span>
+            </h2>
+            <p className="mt-1 text-xs text-sumi-muted">
+              Re-issues fresh 14-day invites (including Shifu&apos;s Welcome Video link) to pending
+              invitees and emails the Welcome Video tour link directly to active students via Resend.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedInviteEmails(
+                  Object.fromEntries(pendingInviteTargets.map((i) => [i.email, i.defaultChecked]))
+                );
+                setSelectedActiveEmails(
+                  Object.fromEntries(activeStudentTargets.map((i) => [i.email, i.defaultChecked]))
+                );
+              }}
+              className="rounded border border-inkborder bg-white px-2.5 py-1 text-xs font-medium hover:bg-xuan"
+            >
+              Reset Defaults
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedInviteEmails(
+                  Object.fromEntries(pendingInviteTargets.map((i) => [i.email, false]))
+                );
+                setSelectedActiveEmails(
+                  Object.fromEntries(activeStudentTargets.map((i) => [i.email, false]))
+                );
+              }}
+              className="rounded border border-inkborder bg-white px-2.5 py-1 text-xs font-medium hover:bg-xuan"
+            >
+              Clear All
+            </button>
+            <button
+              type="button"
+              disabled={batchBusy || totalSelectedCount === 0}
+              onClick={() => void handleBatchDispatch()}
+              className="qmma-btn-primary gap-2 disabled:opacity-50"
+            >
+              <MailPlus className="h-4 w-4" />
+              <span>
+                {batchBusy
+                  ? 'Sending Cohort Emails...'
+                  : `Send Selected Invites & Welcome Links (${totalSelectedCount})`}
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          {/* Pending Invitees */}
+          <div className="rounded-lg border border-inkborder bg-xuan/60 p-3.5">
+            <h3 className="text-xs font-bold uppercase tracking-wide text-sumi">
+              Pending Invitees ({pendingInviteTargets.length})
+            </h3>
+            <p className="mt-0.5 text-[11px] text-sumi-muted">
+              Revokes old token, mints fresh 14-day invite + Welcome Video CTA.
+            </p>
+            <div className="mt-2.5 space-y-2">
+              {pendingInviteTargets.length === 0 ? (
+                <p className="text-xs text-sumi-muted">No pending unaccepted invites.</p>
+              ) : (
+                pendingInviteTargets.map((item) => (
+                  <label
+                    key={item.email}
+                    className="flex cursor-pointer items-start gap-2.5 rounded border border-inkborder bg-white px-3 py-2 text-xs"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={Boolean(selectedInviteEmails[item.email])}
+                      onChange={(e) =>
+                        setSelectedInviteEmails((prev) => ({
+                          ...prev,
+                          [item.email]: e.target.checked,
+                        }))
+                      }
+                      className="mt-0.5 accent-cinnabar"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="font-semibold text-sumi">
+                          {item.displayName || item.email}
+                        </span>
+                        {item.isCorporateEmail && (
+                          <span className="rounded bg-brass/20 px-1.5 py-0.5 text-[10px] font-semibold text-sumi">
+                            Corporate email — check to include or replace with personal email
+                          </span>
+                        )}
+                      </div>
+                      <p className="truncate text-[11px] text-sumi-muted">
+                        {item.email} • expires {new Date(item.expiresAt).toLocaleDateString()}
+                      </p>
+                    </div>
+                  </label>
+                ))
+              )}
+            </div>
+          </div>
+
+          {/* Active Students */}
+          <div className="rounded-lg border border-inkborder bg-xuan/60 p-3.5">
+            <h3 className="text-xs font-bold uppercase tracking-wide text-sumi">
+              Active Students — Welcome Video Link ({activeStudentTargets.length})
+            </h3>
+            <p className="mt-0.5 text-[11px] text-sumi-muted">
+              Sends direct link to Watch Shifu&apos;s Welcome Video &amp; Open Today&apos;s Workout.
+            </p>
+            <div className="mt-2.5 space-y-2">
+              {activeStudentTargets.length === 0 ? (
+                <p className="text-xs text-sumi-muted">No active students yet.</p>
+              ) : (
+                activeStudentTargets.map((student) => (
+                  <label
+                    key={student.id}
+                    className="flex cursor-pointer items-start gap-2.5 rounded border border-inkborder bg-white px-3 py-2 text-xs"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={Boolean(selectedActiveEmails[student.email])}
+                      onChange={(e) =>
+                        setSelectedActiveEmails((prev) => ({
+                          ...prev,
+                          [student.email]: e.target.checked,
+                        }))
+                      }
+                      className="mt-0.5 accent-cinnabar"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="font-semibold text-sumi">{student.displayName}</span>
+                        {student.isCorporateEmail && (
+                          <span className="rounded bg-brass/20 px-1.5 py-0.5 text-[10px] font-semibold text-sumi">
+                            Corporate email — check to include or replace with personal email
+                          </span>
+                        )}
+                      </div>
+                      <p className="truncate text-[11px] text-sumi-muted">
+                        {student.email}
+                        {student.tracks.length > 0 ? ` • ${student.tracks.join(', ')}` : ''}
+                      </p>
+                    </div>
+                  </label>
+                ))
+              )}
+            </div>
+          </div>
+        </div>
+
+        {batchResults.length > 0 && (
+          <div className="mt-4 rounded-lg border border-inkborder bg-white p-3">
+            <h3 className="text-xs font-bold uppercase tracking-wide text-sumi">
+              Dispatch Results ({batchResults.length})
+            </h3>
+            <div className="mt-2 space-y-1.5 text-xs">
+              {batchResults.map((res) => (
+                <div
+                  key={`${res.kind}:${res.email}`}
+                  className="flex flex-wrap items-center justify-between gap-2 rounded border border-inkborder/70 px-2.5 py-1.5"
+                >
+                  <span className="font-medium text-sumi">
+                    {res.email}{' '}
+                    <span className="text-[11px] text-sumi-muted">
+                      ({res.kind === 'invite' ? 'Invite + Welcome' : 'Welcome Link'})
+                    </span>
+                  </span>
+                  {res.status === 'SENT' ? (
+                    <span className="inline-flex items-center gap-1 font-semibold text-jade">
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      Sent
+                    </span>
+                  ) : res.status === 'FAILED' ? (
+                    <span className="inline-flex items-center gap-1 font-semibold text-cinnabar">
+                      <AlertTriangle className="h-3.5 w-3.5" />
+                      Failed{res.error ? `: ${res.error}` : ''}
+                    </span>
+                  ) : (
+                    <span className="text-sumi-muted">
+                      {res.status === 'SKIPPED_ALREADY_USER'
+                        ? 'Skipped (already active user)'
+                        : 'Skipped (not an active student)'}
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
 
       {/* Create Invite */}
       <section className="qmma-card p-5">
