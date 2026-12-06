@@ -1,7 +1,9 @@
 'use client';
 
-import { BookOpen, Headphones, Play } from 'lucide-react';
+import { BookOpen, Headphones, Play, Sparkles } from 'lucide-react';
 import Link from 'next/link';
+import VisualAidFigure from '@/components/VisualAidFigure';
+import { PHASE_VISUALS } from '@/lib/techniqueVisuals';
 import audioOverviewsSeed from '../../seed/vol-1-no-sash/audio_overviews.json';
 
 export default function CurriculumMediaBar() {
@@ -97,6 +99,38 @@ export default function CurriculumMediaBar() {
               </span>
             </button>
           ))}
+        </div>
+      </div>
+
+      {/* 7-Phase Lam Sai Wing Visual Atlas */}
+      <div className="qmma-card p-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Sparkles className="h-4 w-4 text-cinnabar" />
+            <h2 className="font-serif text-lg font-bold text-sumi">
+              7-Phase Lam Sai Wing Training Plates (Click Any Plate to Zoom)
+            </h2>
+          </div>
+          <span className="font-mono text-[11px] text-sumi-muted">
+            Embedded inside every daily workout
+          </span>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {([1, 2, 3, 4, 5, 6, 7] as const).map((idx) => {
+            const p = PHASE_VISUALS[idx];
+            return (
+              <VisualAidFigure
+                key={idx}
+                src={p.imageSrc}
+                alt={p.title}
+                caption={p.title}
+                badge={`Phase ${idx}`}
+                bookTabId={p.bookTabId}
+                compact
+              />
+            );
+          })}
         </div>
       </div>
     </section>

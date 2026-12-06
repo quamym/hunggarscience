@@ -14,7 +14,11 @@ import {
   SkipForward,
   Wind,
 } from 'lucide-react';
+import HelpBubble from '@/components/HelpBubble';
 import TechniqueBiomechButton from '@/components/TechniqueBiomechButton';
+import VisualAidFigure from '@/components/VisualAidFigure';
+import { getPhaseVisual, getTechniqueVisual } from '@/lib/techniqueVisuals';
+import { HELP_BUBBLES } from '@/lib/tutorialCopy';
 import type { GeneratedWorkout, WorkoutBlock } from '@/engine/types';
 
 interface WorkoutPlayerProps {
@@ -77,6 +81,8 @@ export default function WorkoutPlayerClient({
 
   const blocks = workout.blocks ?? [];
   const currentBlock: WorkoutBlock | undefined = blocks[activeIndex];
+  const currentTechVisual = currentBlock ? getTechniqueVisual(currentBlock.techniqueId) : null;
+  const currentPhaseVisual = currentBlock ? getPhaseVisual(currentBlock.phaseIndex) : null;
   const totalScheduledMinutes = Math.round(
     blocks.reduce((sum, blk) => sum + blk.targetSeconds, 0) / 60
   );
@@ -451,6 +457,34 @@ export default function WorkoutPlayerClient({
               </div>
             </div>
 
+            {/* Inline Lam Sai Wing Visual Aids for Active Phase + Active Drill */}
+            {(currentTechVisual || currentPhaseVisual) && (
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {currentTechVisual && (
+                  <VisualAidFigure
+                    src={currentTechVisual.imageSrc}
+                    alt={`${currentBlock.techniqueId} ${currentBlock.title} sketch`}
+                    caption={`${currentBlock.techniqueId}: ${currentTechVisual.caption}`}
+                    badge="Drill Visual Aid"
+                    bookTabId={currentTechVisual.bookTabId}
+                    compact
+                    darkSurface
+                  />
+                )}
+                {currentPhaseVisual && (
+                  <VisualAidFigure
+                    src={currentPhaseVisual.imageSrc}
+                    alt={currentPhaseVisual.title}
+                    caption={currentPhaseVisual.subtitle}
+                    badge={`Phase ${currentBlock.phaseIndex} Ink Plate`}
+                    bookTabId={currentPhaseVisual.bookTabId}
+                    compact
+                    darkSurface
+                  />
+                )}
+              </div>
+            )}
+
             {/* 1:2 Breathing Pacer */}
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-black/25 px-4 py-3">
               <div className="flex items-center gap-2">
@@ -589,6 +623,7 @@ export default function WorkoutPlayerClient({
         <div className="space-y-4">
           {blocksByPhase.map((grp) => {
             const done = checkedPhases.includes(grp.phaseIndex);
+            const phaseVisual = getPhaseVisual(grp.phaseIndex);
             return (
               <section key={grp.phaseIndex} className="qmma-card p-4">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-inkborder pb-2.5">
@@ -608,61 +643,87 @@ export default function WorkoutPlayerClient({
                   </span>
                 </div>
 
+                {phaseVisual && (
+                  <div className="mb-3">
+                    <VisualAidFigure
+                      src={phaseVisual.imageSrc}
+                      alt={phaseVisual.title}
+                      caption={phaseVisual.subtitle}
+                      badge={`Phase ${grp.phaseIndex} Lam Sai Wing Visual Guide`}
+                      bookTabId={phaseVisual.bookTabId}
+                    />
+                  </div>
+                )}
+
                 <div className="space-y-3">
-                  {grp.items.map((block) => (
+                  {grp.items.map((block) => {
+                    const techVisual = getTechniqueVisual(block.techniqueId);
+                    return (
                     <div key={block.blockId} className="rounded-lg border border-inkborder bg-white p-3.5">
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <p className="font-mono text-xs font-semibold text-cinnabar">
-                            {block.techniqueId} • {Math.max(1, Math.round(block.targetSeconds / 60))}m
-                          </p>
-                          <h3 className="font-serif text-lg font-bold text-sumi">
-                            {block.title}
-                          </h3>
-                          <p className="text-xs text-sumi-muted">{block.prescription.cadenceNote}</p>
-                          <ul className="mt-2 list-disc space-y-0.5 pl-4 text-xs text-sumi-muted">
-                            {block.cueSummary.map((cue, idx) => (
-                              <li key={idx}>{cue}</li>
-                            ))}
-                          </ul>
+                      <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_220px] md:items-start">
+                        <div className="flex items-start justify-between gap-3">
+                          <div>
+                            <p className="font-mono text-xs font-semibold text-cinnabar">
+                              {block.techniqueId} • {Math.max(1, Math.round(block.targetSeconds / 60))}m
+                            </p>
+                            <h3 className="font-serif text-lg font-bold text-sumi">
+                              {block.title}
+                            </h3>
+                            <p className="text-xs text-sumi-muted">{block.prescription.cadenceNote}</p>
+                            <ul className="mt-2 list-disc space-y-0.5 pl-4 text-xs text-sumi-muted">
+                              {block.cueSummary.map((cue, idx) => (
+                                <li key={idx}>{cue}</li>
+                              ))}
+                            </ul>
+                          </div>
+
+                          <div className="flex shrink-0 flex-col items-end gap-2">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                playAudioCue(block.fallbackAudioRef.overviewId, block.fallbackAudioRef.startSec)
+                              }
+                              className="inline-flex items-center gap-1 rounded border border-inkborder px-2.5 py-1 text-xs font-medium hover:bg-xuan"
+                            >
+                              <Headphones className="h-3 w-3 text-brass" />
+                              <span>Audio</span>
+                            </button>
+
+                            <TechniqueBiomechButton code={block.techniqueId} title={block.title} />
+
+                            {block.swapEligible && (
+                              <div className="inline-flex items-center gap-0.5">
+                                <button
+                                  type="button"
+                                  disabled={swappingBlockId === block.blockId}
+                                  onClick={() => void handleSwapDrill(block.blockId)}
+                                  className="inline-flex items-center gap-1 rounded border border-inkborder px-2.5 py-1 text-xs font-medium text-sumi-muted hover:bg-xuan"
+                                >
+                                  <RefreshCw className="h-3 w-3" />
+                                  <span>Swap</span>
+                                </button>
+                                <HelpBubble
+                                  title="Swap Drill"
+                                  text={HELP_BUBBLES.workoutSession.swapDrill}
+                                  align="right"
+                                />
+                              </div>
+                            )}
+                          </div>
                         </div>
 
-                        <div className="flex shrink-0 flex-col items-end gap-2">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              playAudioCue(block.fallbackAudioRef.overviewId, block.fallbackAudioRef.startSec)
-                            }
-                            className="inline-flex items-center gap-1 rounded border border-inkborder px-2.5 py-1 text-xs font-medium hover:bg-xuan"
-                          >
-                            <Headphones className="h-3 w-3 text-brass" />
-                            <span>Audio</span>
-                          </button>
-
-                          <TechniqueBiomechButton code={block.techniqueId} title={block.title} />
-
-                          {block.swapEligible && (
-                            <div className="inline-flex items-center gap-0.5">
-                              <button
-                                type="button"
-                                disabled={swappingBlockId === block.blockId}
-                                onClick={() => void handleSwapDrill(block.blockId)}
-                                className="inline-flex items-center gap-1 rounded border border-inkborder px-2.5 py-1 text-xs font-medium text-sumi-muted hover:bg-xuan"
-                              >
-                                <RefreshCw className="h-3 w-3" />
-                                <span>Swap</span>
-                              </button>
-                              <HelpBubble
-                                title="Swap Drill"
-                                text={HELP_BUBBLES.workoutSession.swapDrill}
-                                align="right"
-                              />
-                            </div>
-                          )}
-                        </div>
+                        {techVisual && (
+                          <VisualAidFigure
+                            src={techVisual.imageSrc}
+                            alt={`${block.techniqueId} ${block.title}`}
+                            caption={techVisual.caption}
+                            bookTabId={techVisual.bookTabId}
+                            compact
+                          />
+                        )}
                       </div>
                     </div>
-                  ))}
+                  );})}
                 </div>
               </section>
             );

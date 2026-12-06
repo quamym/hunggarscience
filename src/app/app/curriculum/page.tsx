@@ -4,6 +4,7 @@ import { Lock, CheckCircle2, ShieldAlert, Video } from 'lucide-react';
 import HelpBubble from '@/components/HelpBubble';
 import NavShell from '@/components/NavShell';
 import TechniqueBiomechButton from '@/components/TechniqueBiomechButton';
+import TechniqueVisualAidButton from '@/components/TechniqueVisualAidButton';
 import CurriculumMediaBar from '@/components/CurriculumMediaBar';
 import { getAuthenticatedProfile } from '@/lib/guards';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
@@ -195,7 +196,10 @@ export default async function CurriculumPage() {
                                       — {t.title}
                                       {t.cantonese_phonetic ? ` (${t.cantonese_phonetic})` : ''}
                                     </span>
-                                    <TechniqueBiomechButton code={t.code} title={t.title} />
+                                    <span className="inline-flex flex-wrap items-center gap-1">
+                                      <TechniqueVisualAidButton code={t.code} title={t.title} />
+                                      <TechniqueBiomechButton code={t.code} title={t.title} />
+                                    </span>
                                   </li>
                                 ))}
                               </ul>
