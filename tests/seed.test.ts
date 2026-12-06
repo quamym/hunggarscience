@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { loadVol1SeedBundle } from '../src/lib/seedLoader.ts';
 import { runSeedCurriculum } from '../scripts/seedCurriculum.ts';
 
-test('Vol 1 seed bundle has exact 5 Gates, 30 Lessons, 18 Core Blocks, 36 Techniques, 10 Cantonese cues, 28 Scientist Tributes, and 8 Audio Overviews (3h 38m 50s)', () => {
+test('Vol 1 seed bundle has exact 5 Gates, 30 Lessons, 18 Core Blocks, 36 Techniques, 10 Cantonese cues, 28 Scientist Tributes, and 9 Audio Overviews (4h 02m 08s)', () => {
   const bundle = loadVol1SeedBundle();
 
   assert.equal(bundle.manifest.track.trackId, 'VOL_1_NO_SASH');
@@ -71,14 +71,19 @@ test('Vol 1 seed bundle has exact 5 Gates, 30 Lessons, 18 Core Blocks, 36 Techni
     }
   }
 
-  // Verify 8 NotebookLM Audio Overviews totaling 3h 38m 50s (13130s)
-  assert.equal(bundle.audioOverviews.overviews.length, 8);
+  // Verify 9 NotebookLM Audio Overviews totaling 4h 02m 08s (14528s)
+  assert.equal(bundle.audioOverviews.overviews.length, 9);
+  const expectedOverviewIds = Array.from({ length: 9 }, (_, i) => `AUDIO_${String(i + 1).padStart(2, '0')}`);
+  assert.deepEqual(
+    bundle.audioOverviews.overviews.map((o) => o.overview_id),
+    expectedOverviewIds,
+  );
   const sumSec = bundle.audioOverviews.overviews.reduce(
     (sum, o) => sum + o.duration_seconds,
     0,
   );
-  assert.equal(sumSec, 13130);
-  assert.equal(bundle.audioOverviews.total_duration_seconds, 13130);
+  assert.equal(sumSec, 14528);
+  assert.equal(bundle.audioOverviews.total_duration_seconds, 14528);
 });
 
 test('seedCurriculum dry-run executes cleanly without DB credentials', async () => {

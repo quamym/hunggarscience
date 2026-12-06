@@ -460,3 +460,48 @@ test('Invariant 9: Merzenich 21-day spiral prioritizes stale drills & advances l
   assert.ok(wkt.nextNoSashLoopCursor !== 10 || wkt.blocks.length > 0);
 });
 
+test('Invariant 10: Full 7-phase workout structure across 30/60/90m solo and full-gear configs', () => {
+  const configs: Array<{ duration: DurationMinutes; gear: GearItem[] }> = [
+    { duration: 30, gear: ['NONE'] },
+    { duration: 60, gear: ['NONE'] },
+    { duration: 90, gear: ['NONE'] },
+    { duration: 30, gear: ['NONE', 'PARTNER', 'HEAVY_BAG'] },
+    { duration: 60, gear: ['NONE', 'PARTNER', 'HEAVY_BAG'] },
+    { duration: 90, gear: ['NONE', 'PARTNER', 'HEAVY_BAG'] },
+  ];
+
+  for (const cfg of configs) {
+    const wkt = buildWorkout(
+      makeBaseRequest({
+        durationMinutes: cfg.duration,
+        environment: {
+          spaceTier: 'STANDARD',
+          availableGear: cfg.gear,
+          audioOnly: false,
+        },
+      }),
+      VOL1_CATALOG,
+      '2026-12-06T12:00:00Z',
+    );
+    const presentPhases = new Set(wkt.blocks.map((b) => b.phaseIndex));
+    for (const p of [1, 2, 3, 4, 5, 6, 7] as const) {
+      assert.ok(
+        presentPhases.has(p),
+        `${cfg.duration}m (${cfg.gear.join(',')}) missing Phase ${p}`,
+      );
+    }
+    assert.ok(wkt.blocks.some((b) => b.techniqueId === 'NS-01'), `${cfg.duration}m missing NS-01`);
+    assert.ok(wkt.blocks.some((b) => b.techniqueId === 'NS-22'), `${cfg.duration}m missing NS-22`);
+    assert.ok(wkt.blocks.some((b) => b.techniqueId === 'NS-32'), `${cfg.duration}m missing NS-32`);
+    assert.ok(wkt.blocks.some((b) => b.techniqueId === 'NS-36'), `${cfg.duration}m missing NS-36`);
+    assert.ok(
+      wkt.blocks.some((b) => b.phaseIndex === 7 && b.techniqueId !== 'NS-36'),
+      `${cfg.duration}m missing Phase 7 mobility/PNF drill`,
+    );
+    assert.equal(
+      wkt.blocks.reduce((sum, b) => sum + b.targetSeconds, 0),
+      cfg.duration * 60,
+    );
+  }
+});
+

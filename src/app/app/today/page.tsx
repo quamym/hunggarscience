@@ -4,6 +4,7 @@ import TodayDashboardClient from '@/components/TodayDashboardClient';
 import { getAuthenticatedProfile } from '@/lib/guards';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { CURRENT_WAIVER_VERSION } from '@/lib/waivers';
+import { shouldRedirectToWelcome } from '@/lib/welcomeRouting';
 import { getLocalWeekStartIso } from '@/engine/streakRules';
 
 export const dynamic = 'force-dynamic';
@@ -20,6 +21,10 @@ export default async function TodayPage() {
 
   if (user.signed_waiver_version !== CURRENT_WAIVER_VERSION) {
     redirect('/onboarding/waivers');
+  }
+
+  if (shouldRedirectToWelcome(user)) {
+    redirect('/app/welcome');
   }
 
   const admin = getSupabaseAdmin();

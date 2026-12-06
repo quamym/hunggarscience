@@ -128,6 +128,10 @@ function allocateDurationsProportionally(
   if (blocks.length === 0) {
     return;
   }
+  const minBlockFloor = Math.max(
+    15,
+    Math.min(60, Math.floor(targetTotalSeconds / blocks.length)),
+  );
   const currentSum = blocks.reduce((acc, b) => acc + b.targetSeconds, 0);
   if (currentSum <= 0) {
     const even = Math.floor(targetTotalSeconds / blocks.length);
@@ -142,10 +146,10 @@ function allocateDurationsProportionally(
   let assigned = 0;
   for (let i = 0; i < blocks.length; i += 1) {
     if (i === blocks.length - 1) {
-      blocks[i].targetSeconds = Math.max(60, targetTotalSeconds - assigned);
+      blocks[i].targetSeconds = Math.max(minBlockFloor, targetTotalSeconds - assigned);
     } else {
       const scaled = Math.max(
-        60,
+        minBlockFloor,
         Math.round((blocks[i].targetSeconds / currentSum) * targetTotalSeconds),
       );
       blocks[i].targetSeconds = scaled;
@@ -153,12 +157,20 @@ function allocateDurationsProportionally(
     }
   }
 
-  // Clamp exact total if rounding pushed the last block over/under
-  const finalSum = blocks.reduce((acc, b) => acc + b.targetSeconds, 0);
-  const delta = targetTotalSeconds - finalSum;
-  if (delta !== 0) {
-    const idx = blocks.length - 1;
-    blocks[idx].targetSeconds = Math.max(30, blocks[idx].targetSeconds + delta);
+  // Clamp exact total cleanly without collapsing any block under 15s
+  let delta = targetTotalSeconds - blocks.reduce((acc, b) => acc + b.targetSeconds, 0);
+  for (let i = blocks.length - 1; i >= 0 && delta !== 0; i -= 1) {
+    const cur = blocks[i].targetSeconds;
+    const minKeep = Math.min(minBlockFloor, Math.max(15, cur));
+    if (delta > 0) {
+      blocks[i].targetSeconds = cur + delta;
+      delta = 0;
+    } else {
+      const reducible = Math.max(0, cur - minKeep);
+      const take = Math.min(reducible, -delta);
+      blocks[i].targetSeconds = cur - take;
+      delta += take;
+    }
   }
 }
 
@@ -526,29 +538,153 @@ function selectTrackBlocks(params: {
     stepIdx += 1;
   };
 
-  // Phase coverage sweep
-  for (const phase of availablePhases) {
-    if (accumulatedSec >= targetSeconds && chosen.length >= 2) {
-      break;
+  const PHASE_TARGET_SHARE: Record<PhaseIndex, number> = {
+    1: 0.13,
+    2: 0.2,
+    3: 0.23,
+    4: 0.15,
+    5: 0.11,
+    6: 0.11,
+    7: 0.07,
+  };
+
+  const phaseQuota = (phase: PhaseIndex): number => {
+    if (targetSeconds >= 4500) {
+      return ({ 1: 3, 2: 3, 3: 4, 4: 2, 5: 1, 6: 2, 7: 2 } as const)[phase];
     }
-    const phaseCandidates = pool.filter((p) => p.phaseIndex === phase);
-    const prioritizedVagal =
-      phase === 7 && ceilings.sleepCapped
-        ? phaseCandidates.find((p) => p.techniqueId === 'NS-36' && !usedIds.has(p.techniqueId))
-        : undefined;
-    const picked = prioritizedVagal ?? pickBestFromList(phaseCandidates);
+    if (targetSeconds >= 2400) {
+      return ({ 1: 2, 2: 3, 3: 3, 4: 2, 5: 1, 6: 2, 7: 2 } as const)[phase];
+    }
+    if (targetSeconds >= 1200) {
+      return ({ 1: 2, 2: 2, 3: 2, 4: 1, 5: 1, 6: 1, 7: 2 } as const)[phase];
+    }
+    return 1;
+  };
+
+  // Pass 1: Structured 7-Phase Full-Workout Skeleton (role & functional diversity per phase)
+  const chosenPhaseCounts: Record<number, number> = {};
+  const chosenPhaseSec: Record<number, number> = {};
+  const chosenGroupsByPhase: Record<number, Set<number>> = {};
+  const phase2HasTendon: Set<number> = new Set();
+  const phase2HasNeural: Set<number> = new Set();
+
+  const pickStructuredForPhase = (phase: PhaseIndex): DrillCatalogItem | null => {
+    const phaseCandidates = pool.filter((p) => p.phaseIndex === phase && !usedIds.has(p.techniqueId));
+    if (phaseCandidates.length === 0) return null;
+
+    if (phase === 1) {
+      // Always start classes with Salute (NS-01) and Joint CARs (NS-22) before Ukemi extras
+      if (!usedIds.has('NS-01')) {
+        const sal = phaseCandidates.find((p) => p.techniqueId === 'NS-01');
+        if (sal) return sal;
+      }
+      if (!usedIds.has('NS-22')) {
+        const cars = phaseCandidates.find((p) => p.techniqueId === 'NS-22');
+        if (cars) return cars;
+      }
+    }
+
+    if (phase === 7) {
+      // Never omit Pores 1:2 Vagal Sigh closing ritual (NS-36)
+      if (!usedIds.has('NS-36')) {
+        const sigh = phaseCandidates.find((p) => p.techniqueId === 'NS-36');
+        if (sigh) return sigh;
+      }
+    }
+
+    if (phase === 2) {
+      if (!phase2HasTendon.has(1)) {
+        const stances = phaseCandidates.filter((p) => p.primaryEngine === 'STRUCTURAL_TENDON');
+        const pickedStance = pickBestFromList(stances);
+        if (pickedStance) {
+          phase2HasTendon.add(1);
+          return pickedStance;
+        }
+      }
+      if (!phase2HasNeural.has(1)) {
+        const footwork = phaseCandidates.filter((p) => p.primaryEngine === 'NEURAL_SKILL');
+        const pickedFootwork = pickBestFromList(footwork);
+        if (pickedFootwork) {
+          phase2HasNeural.add(1);
+          return pickedFootwork;
+        }
+      }
+    }
+
+    const usedGroups = chosenGroupsByPhase[phase] ?? new Set<number>();
+    const unusedGroupPool = phaseCandidates.filter((p) => !usedGroups.has(p.coreEngineGroup));
+    const preferredPool = unusedGroupPool.length > 0 ? unusedGroupPool : phaseCandidates;
+    return pickBestFromList(preferredPool);
+  };
+
+  const maxAffordableBlocks = Math.max(2, Math.floor(targetSeconds / 75));
+
+  const usedGroupsGlobal = new Set<number>();
+  const recordPickedMeta = (picked: DrillCatalogItem) => {
+    usedGroupsGlobal.add(picked.coreEngineGroup);
+    chosenPhaseCounts[picked.phaseIndex] = (chosenPhaseCounts[picked.phaseIndex] ?? 0) + 1;
+    const lastBlk = chosen[chosen.length - 1];
+    chosenPhaseSec[picked.phaseIndex] =
+      (chosenPhaseSec[picked.phaseIndex] ?? 0) + lastBlk.targetSeconds;
+    if (!chosenGroupsByPhase[picked.phaseIndex]) chosenGroupsByPhase[picked.phaseIndex] = new Set();
+    chosenGroupsByPhase[picked.phaseIndex].add(picked.coreEngineGroup);
+  };
+
+  // Pass 1A: Ensure 1 anchor block across every available CNS phase in monotonic order
+  for (const phase of availablePhases) {
+    if (chosen.length >= maxAffordableBlocks) break;
+    const picked = pickStructuredForPhase(phase);
     if (picked) {
       addPickedItem(picked);
+      recordPickedMeta(picked);
     }
   }
 
-  // Fill remaining time budget by highest spiral + 3-engine score
-  while (accumulatedSec < targetSeconds) {
-    const picked = pickBestFromList(pool);
-    if (!picked) {
-      break;
+  // Pass 1B: Fill phase quotas so Warmup (Salute + CARs), Stances + Footwork,
+  // Strikes + Bridges + Kicks, Phase 4 Combos, Core/Bag/Bone, and PNF CRAC + Vagal Sigh are complete.
+  for (const phase of availablePhases) {
+    const quota = phaseQuota(phase);
+    while ((chosenPhaseCounts[phase] ?? 0) < quota && chosen.length < maxAffordableBlocks) {
+      const picked = pickStructuredForPhase(phase);
+      if (!picked) break;
+      addPickedItem(picked);
+      recordPickedMeta(picked);
     }
+  }
+
+  // Pass 2: Top up remaining time budget proportionally across underrepresented phases & functional groups
+  while (accumulatedSec < targetSeconds && chosen.length < maxAffordableBlocks) {
+    const remainingPool = pool.filter(
+      (p) =>
+        !usedIds.has(p.techniqueId) &&
+        !(p.isometricSeconds > 0 && remainingIsoHeadroom() <= 0) &&
+        !(p.isDaSamSing && remainingDssHeadroom() <= 0),
+    );
+    if (remainingPool.length === 0) break;
+
+    let bestGap = -Infinity;
+    let targetPhase: PhaseIndex | null = null;
+    for (const p of availablePhases) {
+      const hasMore = remainingPool.some((item) => item.phaseIndex === p);
+      if (!hasMore) continue;
+      const currentShare = (chosenPhaseSec[p] ?? 0) / Math.max(1, targetSeconds);
+      const gap = PHASE_TARGET_SHARE[p] - currentShare;
+      if (gap > bestGap) {
+        bestGap = gap;
+        targetPhase = p;
+      }
+    }
+
+    const phasePool =
+      targetPhase !== null
+        ? remainingPool.filter((item) => item.phaseIndex === targetPhase)
+        : remainingPool;
+    const unusedPhaseGroups = phasePool.filter((item) => !usedGroupsGlobal.has(item.coreEngineGroup));
+    const preferredPhasePool = unusedPhaseGroups.length > 0 ? unusedPhaseGroups : phasePool;
+    const picked = pickBestFromList(preferredPhasePool) ?? pickBestFromList(remainingPool);
+    if (!picked) break;
     addPickedItem(picked);
+    recordPickedMeta(picked);
   }
 
   allocateDurationsProportionally(chosen, targetSeconds);

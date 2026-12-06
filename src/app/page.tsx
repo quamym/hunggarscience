@@ -2,6 +2,9 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { ShieldCheck, Flame, Lock, Headphones } from 'lucide-react';
 import { getAuthenticatedProfile } from '@/lib/guards';
+import { AUDIO_OVERVIEW_COUNT } from '@/lib/tutorialCopy';
+import { CURRENT_WAIVER_VERSION } from '@/lib/waivers';
+import { shouldRedirectToWelcome } from '@/lib/welcomeRouting';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,20 +13,32 @@ export default async function HomePage() {
 
   if (user) {
     if (user.role === 'ADMIN_SHIFU') redirect('/admin/queue');
-    if (user.account_status === 'ACTIVE') redirect('/app/today');
-    if (user.account_status === 'ONBOARDING_PENDING' || user.account_status === 'GUARDIAN_PENDING') {
+    if (
+      user.account_status === 'ONBOARDING_PENDING' ||
+      user.account_status === 'GUARDIAN_PENDING' ||
+      user.signed_waiver_version !== CURRENT_WAIVER_VERSION
+    ) {
       redirect('/onboarding/waivers');
     }
+    if (shouldRedirectToWelcome(user)) redirect('/app/welcome');
+    if (user.account_status === 'ACTIVE') redirect('/app/today');
   }
 
   return (
     <div className="min-h-screen bg-xuan text-sumi">
       <div className="mx-auto flex max-w-4xl flex-col items-center px-6 py-16 text-center">
-        <img
-          src="/brand/hung-gar-crest.png"
-          alt="QMMA Hung Gar Crest"
-          className="mb-6 h-36 w-36 rounded-2xl border border-inkborder bg-xuan-card p-2 shadow-md object-contain"
-        />
+        <div className="mb-6 flex items-center justify-center gap-4">
+          <img
+            src="/brand/hung-gar-crest.png"
+            alt="QMMA Hung Gar Crest"
+            className="h-32 w-32 rounded-2xl border border-inkborder bg-xuan-card p-2 shadow-md object-contain sm:h-36 sm:w-36"
+          />
+          <img
+            src="/brand/shifu-portrait.jpg"
+            alt="Shifu Michael S. Quam"
+            className="h-32 w-32 rounded-2xl border border-brass/50 bg-xuan-card shadow-md object-cover object-[center_18%] sm:h-36 sm:w-36"
+          />
+        </div>
 
         <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-brass/50 bg-xuan-card px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-sumi-muted">
           <Lock className="h-3.5 w-3.5 text-cinnabar" />
@@ -56,9 +71,9 @@ export default async function HomePage() {
           </div>
           <div className="qmma-card p-5">
             <Headphones className="mb-2 h-6 w-6 text-brass" />
-            <h2 className="font-serif text-lg font-bold">Day-1 Text + Audio</h2>
+            <h2 className="font-serif text-lg font-bold">Full Book + Audio + Atlas</h2>
             <p className="mt-1 text-sm text-sumi-muted">
-              No Sash (Vol 1) lessons paired with 7 lock-screen NotebookLM Audio Overviews.
+              Complete illustrated Vol 1 manual paired with {AUDIO_OVERVIEW_COUNT} lock-screen Audio Overviews and interactive NS-01–NS-36 diagrams.
             </p>
           </div>
           <div className="qmma-card p-5">

@@ -10,6 +10,8 @@ const AUDIO_TRACK_ALLOWLIST: Record<string, string> = {
   AUDIO_05: 'audio/vol-1/ep05-ch5-bridges-haptics.mp3',
   AUDIO_06: 'audio/vol-1/ep06-ch6-lau-gar-kuen.mp3',
   AUDIO_07: 'audio/vol-1/ep07-ch7-cns-clock-roadmap.mp3',
+  AUDIO_08: 'audio/vol-1/ep08-ch8-legacy-retired-replaced.mp3',
+  AUDIO_09: 'audio/vol-1/ep09-ch9-off-mat-health-sleep-brain.mp3',
 };
 
 export async function GET(

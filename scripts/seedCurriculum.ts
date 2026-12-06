@@ -247,6 +247,7 @@ export async function runSeedCurriculum(argv: string[] = process.argv.slice(2)):
         is_da_sam_sing: t.isDaSamSing,
         da_sam_sing_cycles: t.defaultDaSamSingCycles,
         isometric_seconds_cap: t.isometricSeconds,
+        base_duration_seconds: t.baseDurationSeconds,
         has_spinal_flexion_crunch: t.spinalFlexionCrunch,
         requires_gear: t.requiredGear,
         min_space_tier: t.minSpaceTier,
@@ -254,6 +255,7 @@ export async function runSeedCurriculum(argv: string[] = process.argv.slice(2)):
         cantonese_term: t.cantoneseTerm ?? null,
         cantonese_phonetic: t.cantonesePhonetic ?? null,
         hanzi: t.hanzi ?? null,
+        authorities: t.authorities ?? [],
         step_by_step_cues: t.cueSummary,
         script_status: t.assetStatus,
         reference_video_key: t.videoUrl,
@@ -271,6 +273,17 @@ export async function runSeedCurriculum(argv: string[] = process.argv.slice(2)):
     const status = await uploadR2IfPresent(env, overview.r2_object_key, localPath, 'audio/mpeg');
     console.log(`R2 [${overview.overview_id}] ${overview.r2_object_key}: ${status}`);
   }
+
+  // 6. Sync local Welcome Tour video (if present) to Cloudflare R2
+  const videoDir = resolve(scriptDir, '../seed/vol-1-no-sash/video-files');
+  const welcomeVideoPath = resolve(videoDir, 'qmma-welcome-intro.mp4');
+  const welcomeVideoStatus = await uploadR2IfPresent(
+    env,
+    'video/vol-1/qmma-welcome-intro.mp4',
+    welcomeVideoPath,
+    'video/mp4',
+  );
+  console.log(`R2 [WELCOME_VIDEO] video/vol-1/qmma-welcome-intro.mp4: ${welcomeVideoStatus}`);
 
   console.log('Seed sync completed cleanly.');
 }

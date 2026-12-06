@@ -20,21 +20,33 @@ export default async function WorkoutSessionPage({
   const { sessionId } = await params;
   const admin = getSupabaseAdmin();
 
-  const { data: session } = await admin
-    .from('workout_sessions')
-    .select('*')
-    .eq('id', sessionId)
-    .eq('user_id', user.id)
-    .maybeSingle();
+  const [{ data: session }, { data: enrollments }] = await Promise.all([
+    admin
+      .from('workout_sessions')
+      .select('*')
+      .eq('id', sessionId)
+      .eq('user_id', user.id)
+      .maybeSingle(),
+    admin
+      .from('student_track_enrollments')
+      .select('track_role, sash_tracks!inner(title)')
+      .eq('user_id', user.id),
+  ]);
 
   if (!session) {
     notFound();
   }
 
+  const primaryEnrollment =
+    (enrollments ?? []).find((e) => e.track_role === 'PRIMARY_ADVANCE') ?? enrollments?.[0];
+  const primarySashTitle =
+    (primaryEnrollment as unknown as { sash_tracks?: { title?: string } })?.sash_tracks?.title ??
+    'No Sash';
+
   const workout = session.generated_blocks_json as GeneratedWorkout;
 
   return (
-    <NavShell displayName={user.display_name} role={user.role}>
+    <NavShell displayName={user.display_name} role={user.role} sashLabel={primarySashTitle}>
       <WorkoutPlayerClient
         sessionId={session.id}
         initialMode={session.chosen_mode}

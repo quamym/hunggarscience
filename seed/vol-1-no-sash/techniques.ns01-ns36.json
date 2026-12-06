@@ -874,7 +874,7 @@
     "engineRole": "haptic_reaction",
     "coreEngineGroup": 15,
     "minSpaceTier": "STANDARD",
-    "requiredGear": ["PARTNER"],
+    "requiredGear": ["NONE"],
     "contraindicatedInjuries": ["SHOULDER", "KNEE"],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
@@ -889,7 +889,7 @@
     "hanzi": "四連環打",
     "authorities": ["Zatsiorsky", "Ivry", "Verkhoshansky", "Porges", "Schmidt"],
     "cueSummary": [
-      "Execute Ping Choi (head) -> Chong Kuen (body) -> Yat Ji Kuen (center) -> Jik Tek (kick) in <1.4s wave.",
+      "Execute Ping Choi (head) -> Chong Kuen (body) -> Yat Ji Kuen (center) -> Jik Tek (kick) in <1.4s wave on focus mitts or solo shadow.",
       "Advance base with NS-07 Push-Step on Beat 1 so spine remains vertical for Beat 4 rear-leg Jik Tek.",
       "Cycle McGill Double-Peak tension-relax-tension across all 4 beats and recoil cleanly to 4-Gate Guard.",
       "Wulf Cue: Crack four consecutive drumbeats—High, Low, Center, Kick—with one continuous wave from the floor."
@@ -906,7 +906,7 @@
     "engineRole": "haptic_reaction",
     "coreEngineGroup": 15,
     "minSpaceTier": "STANDARD",
-    "requiredGear": ["PARTNER"],
+    "requiredGear": ["NONE"],
     "contraindicatedInjuries": ["WRIST", "KNEE"],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
@@ -921,7 +921,7 @@
     "hanzi": "斜步虎爪踩踢",
     "authorities": ["Zatsiorsky", "Hick & Hyman", "Davids"],
     "cueSummary": [
-      "As feeder lunges straight on 0° rail, C-Step 45° outside while hooking wrist and firing 80° dorsiflexed Fu Jow to chin.",
+      "Against a straight lunge (partner pad or shadow marker), C-Step 45° outside while hooking wrist and firing 80° dorsiflexed Fu Jow to chin.",
       "Immediately follow with 45° downward Chai Tek stomp into lead thigh/shin pad (never locked partner patella).",
       "Land plant foot squarely into Jee Ng Ma 45° behind their punching shoulder.",
       "Wulf Cue: Step off the railroad tracks, palm-jack their chin back, and stomp through their front post."
@@ -938,7 +938,7 @@
     "engineRole": "haptic_reaction",
     "coreEngineGroup": 15,
     "minSpaceTier": "STANDARD",
-    "requiredGear": ["PARTNER"],
+    "requiredGear": ["NONE"],
     "contraindicatedInjuries": ["SHOULDER"],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
@@ -953,7 +953,7 @@
     "hanzi": "四門橋手",
     "authorities": ["Vickers", "Hick & Hyman", "LeDoux", "Guadagnoli & Lee"],
     "cueSummary": [
-      "Anchor Quiet Eye on partner's sternoclavicular notch; respond to unscripted feeds across all 4 Gates (<250ms).",
+      "Anchor Quiet Eye on partner's sternoclavicular notch (or mirror/audio call-outs Q1–Q4 solo); respond cleanly across all 4 Gates (<250ms).",
       "Q1 Upper-In -> Pak + Chong Kuen; Q2 Upper-Out -> Mook + Ping Choi; Q3 Overhead -> Ga Kiu + Low Chong; Q4 Low -> Long + Yat Ji.",
       "Randomize feeds at 50%–60% speed to harness Contextual Interference (+35% retention).",
       "Wulf Cue: Anchor your eyes on their breastbone and let the matching gate wedge snap shut with an automatic counter."
@@ -970,7 +970,7 @@
     "engineRole": "haptic_reaction",
     "coreEngineGroup": 16,
     "minSpaceTier": "STANDARD",
-    "requiredGear": ["PARTNER"],
+    "requiredGear": ["NONE"],
     "contraindicatedInjuries": ["LOWER_BACK", "SHOULDER"],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
@@ -985,7 +985,7 @@
     "hanzi": "感知截擊訓練",
     "authorities": ["Vickers", "McGill", "LeDoux", "Graziano", "Kahneman"],
     "cueSummary": [
-      "Run Touch-Hands (<200ms non-telegraphed), 1.2m Maai Mirror stop-hits, and Go/No-Go Pendulum Target Flash.",
+      "Run Touch-Hands / 1.2m Maai Mirror footwork / Go-No-Go shadow cues without telegraphing.",
       "Convert close ambush startle into 3-Point Ga Kiu Helmet Wedge and drive forward into clinch control.",
       "On tackle level-change, frame forearms on shooter's clavicles/neck (Short-Stop) and sprawl hips 1.0m back.",
       "Wulf Cue: Guard the 1.2-meter invisible tripwire; fire when open, frame-and-sprawl the instant their head drops."

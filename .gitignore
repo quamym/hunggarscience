@@ -10,3 +10,6 @@ coverage/
 .DS_Store
 # Personal student invite roster — keep strictly untracked (PII / SOP-08 airgap hygiene)
 scripts/preauthorizeStudents.mjs
+# Local staged NotebookLM audio & welcome video binaries synced to Cloudflare R2
+seed/**/audio-files/
+seed/**/video-files/

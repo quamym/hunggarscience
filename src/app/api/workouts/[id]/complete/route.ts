@@ -125,7 +125,20 @@ export async function PATCH(
       const updatedBlocks = storedPayload.blocks.map((b) =>
         b.blockId === targetBlockId ? replacement : b
       );
-      const updatedWorkout: GeneratedWorkout = { ...storedPayload, blocks: updatedBlocks };
+      const updatedIso = updatedBlocks.reduce(
+        (sum, b) => sum + (b.prescription.isometricHoldSec ?? 0),
+        0
+      );
+      const updatedDss = updatedBlocks.reduce(
+        (sum, b) => sum + (b.prescription.daSamSingCycles ?? 0),
+        0
+      );
+      const updatedWorkout: GeneratedWorkout = {
+        ...storedPayload,
+        blocks: updatedBlocks,
+        totalIsometricSeconds: updatedIso,
+        totalDaSamSingCycles: updatedDss,
+      };
 
       await admin
         .from('workout_sessions')
@@ -134,6 +147,8 @@ export async function PATCH(
             ...updatedWorkout,
             requestContext: storedPayload.requestContext,
           },
+          total_isometric_seconds: updatedIso,
+          total_da_sam_sing_cycles: updatedDss,
         })
         .eq('id', sessionId);
 

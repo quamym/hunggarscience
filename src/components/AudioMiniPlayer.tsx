@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Headphones, Pause, Play, RotateCcw, RotateCw } from 'lucide-react';
+import HelpBubble from '@/components/HelpBubble';
+import { HELP_BUBBLES } from '@/lib/tutorialCopy';
 import audioOverviewsSeed from '../../seed/vol-1-no-sash/audio_overviews.json';
 
 export interface NotebookLmTrack {
@@ -30,6 +32,8 @@ export default function AudioMiniPlayer() {
 
   const activeTrack = NOTEBOOKLM_AUDIO_TRACKS[trackIndex];
 
+  const togglePlayRef = useRef<(forcePlay?: boolean) => Promise<void>>(async () => {});
+
   const loadAndPlayTrack = useCallback(
     async (idx: number, overrideStartSec?: number) => {
       const target = NOTEBOOKLM_AUDIO_TRACKS[idx];
@@ -48,23 +52,45 @@ export default function AudioMiniPlayer() {
         }
 
         const audio = audioRef.current;
+        audio.pause();
         audio.src = data.signedUrl;
         audio.playbackRate = speed;
 
+        const rawSaved = Number(window.localStorage.getItem(`${STORAGE_PREFIX}${target.key}`) || '0');
         const saved =
-          overrideStartSec ??
-          Number(window.localStorage.getItem(`${STORAGE_PREFIX}${target.key}`) || '0');
-        audio.onloadedmetadata = () => {
-          if (saved > 0 && saved < audio.duration) {
-            audio.currentTime = saved;
-          }
-          setDuration(audio.duration || 0);
-        };
+          overrideStartSec !== undefined
+            ? Math.max(0, overrideStartSec)
+            : Number.isFinite(rawSaved) && rawSaved > 0
+            ? rawSaved
+            : 0;
+
+        await new Promise<void>((resolve, reject) => {
+          const onMeta = () => {
+            cleanup();
+            if (saved > 0 && Number.isFinite(audio.duration) && saved < audio.duration) {
+              audio.currentTime = saved;
+            }
+            setDuration(audio.duration || 0);
+            resolve();
+          };
+          const onErr = () => {
+            cleanup();
+            reject(new Error('Audio stream not uploaded to R2 yet'));
+          };
+          const cleanup = () => {
+            audio.removeEventListener('loadedmetadata', onMeta);
+            audio.removeEventListener('error', onErr);
+          };
+          audio.addEventListener('loadedmetadata', onMeta, { once: true });
+          audio.addEventListener('error', onErr, { once: true });
+          audio.load();
+        });
 
         await audio.play();
         setPlaying(true);
-      } catch {
-        setErrorMsg('Unable to stream audio overview');
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Unable to stream audio overview';
+        setErrorMsg(msg.includes('uploaded to R2') ? msg : 'Unable to stream audio overview');
         setPlaying(false);
       } finally {
         setLoadingUrl(false);
@@ -87,6 +113,10 @@ export default function AudioMiniPlayer() {
   }, [loadAndPlayTrack]);
 
   useEffect(() => {
+    togglePlayRef.current = togglePlay;
+  });
+
+  useEffect(() => {
     if (!('mediaSession' in navigator) || !activeTrack) return;
     navigator.mediaSession.metadata = new MediaMetadata({
       title: activeTrack.title,
@@ -94,8 +124,8 @@ export default function AudioMiniPlayer() {
       album: 'Vol 1: No Sash Audio Overviews',
       artwork: [{ src: '/brand/tiger-crane-seal.png', sizes: '192x192', type: 'image/png' }],
     });
-    navigator.mediaSession.setActionHandler('play', () => void togglePlay(true));
-    navigator.mediaSession.setActionHandler('pause', () => void togglePlay(false));
+    navigator.mediaSession.setActionHandler('play', () => void togglePlayRef.current(true));
+    navigator.mediaSession.setActionHandler('pause', () => void togglePlayRef.current(false));
     navigator.mediaSession.setActionHandler('seekbackward', () => skipBy(-15));
     navigator.mediaSession.setActionHandler('seekforward', () => skipBy(15));
   }, [activeTrack]);
@@ -217,6 +247,14 @@ export default function AudioMiniPlayer() {
           >
             {speed}x
           </button>
+
+          <HelpBubble
+            title="Chapter Audio Player"
+            text={HELP_BUBBLES.navShell.audioMiniPlayer}
+            placement="top"
+            align="right"
+            variant="dark"
+          />
         </div>
       </div>
     </div>

@@ -1,10 +1,13 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { Lock, CheckCircle2, ShieldAlert, Video } from 'lucide-react';
+import HelpBubble from '@/components/HelpBubble';
 import NavShell from '@/components/NavShell';
+import TechniqueBiomechButton from '@/components/TechniqueBiomechButton';
+import CurriculumMediaBar from '@/components/CurriculumMediaBar';
 import { getAuthenticatedProfile } from '@/lib/guards';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
-import audioOverviewsSeed from '../../../../seed/vol-1-no-sash/audio_overviews.json';
+import { AUDIO_OVERVIEW_COUNT, HELP_BUBBLES } from '@/lib/tutorialCopy';
 
 export const dynamic = 'force-dynamic';
 
@@ -68,17 +71,30 @@ export default async function CurriculumPage() {
     }
   }
 
+  const primaryEnrollment =
+    (enrollments ?? []).find((e) => e.track_role === 'PRIMARY_ADVANCE') ?? enrollments?.[0];
+  const primarySashTitle =
+    activeTracks.find((t) => t.id === primaryEnrollment?.track_id)?.title ?? 'No Sash';
+
   return (
-    <NavShell displayName={user.display_name} role={user.role}>
+    <NavShell displayName={user.display_name} role={user.role} sashLabel={primarySashTitle}>
       <div className="space-y-8">
         <div>
-          <h1 className="font-serif text-3xl font-bold text-sumi">Hung Gar Curriculum</h1>
+          <div className="flex items-center gap-1">
+            <h1 className="font-serif text-3xl font-bold text-sumi">Hung Gar Curriculum</h1>
+            <HelpBubble
+              title="Curriculum & Atlases"
+              text={HELP_BUBBLES.curriculum.pageHeaderAtlases}
+            />
+          </div>
           <p className="mt-1 text-sm text-sumi-muted">
-            Day-1 training launches on text lessons + {audioOverviewsSeed.overviews.length}{' '}
-            NotebookLM Audio Overviews (zero filmed videos required). Higher sashes stay locked
-            until cleared by Shifu.
+            Day-1 training launches on text lessons + {AUDIO_OVERVIEW_COUNT}{' '}
+            NotebookLM Audio Overviews + interactive biomechanics diagrams + the illustrated Vol 1 book.
+            Higher sashes stay locked until cleared by Shifu.
           </p>
         </div>
+
+        <CurriculumMediaBar />
 
         {/* Active Tracks */}
         {activeTracks.map((track) => {
@@ -89,11 +105,17 @@ export default async function CurriculumPage() {
             <section key={track.id} className="space-y-4">
               <div className="qmma-card flex flex-wrap items-center justify-between gap-3 p-5">
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-jade">
-                    {enrollment?.track_role === 'SPIRAL_LOOP'
-                      ? `Concurrent Spiral Loop #${enrollment.loop_count}`
-                      : 'Primary Active Track'}
-                  </span>
+                  <div className="flex items-center gap-1">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-jade">
+                      {enrollment?.track_role === 'SPIRAL_LOOP'
+                        ? `Concurrent Spiral Loop #${enrollment.loop_count}`
+                        : 'Primary Active Track'}
+                    </span>
+                    <HelpBubble
+                      title="Active Track"
+                      text={HELP_BUBBLES.curriculum.activeTrackCard}
+                    />
+                  </div>
                   <h2 className="font-serif text-2xl font-bold text-sumi">{track.title}</h2>
                   <p className="text-sm text-sumi-muted">{track.roadmap_summary}</p>
                 </div>
@@ -114,12 +136,18 @@ export default async function CurriculumPage() {
                     <div key={gate.id} className="qmma-card p-5">
                       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-inkborder pb-3">
                         <div>
-                          <p className="text-xs font-semibold uppercase text-cinnabar">
-                            Gate {gate.gate_number} • Lessons{' '}
-                            {gateLessons.length > 0
-                              ? `${gateLessons[0].lesson_number}–${gateLessons[gateLessons.length - 1].lesson_number}`
-                              : `${gate.unlock_after_lesson_number + 1}+`}
-                          </p>
+                          <div className="flex items-center gap-1">
+                            <p className="text-xs font-semibold uppercase text-cinnabar">
+                              Gate {gate.gate_number} • Lessons{' '}
+                              {gateLessons.length > 0
+                                ? `${gateLessons[0].lesson_number}–${gateLessons[gateLessons.length - 1].lesson_number}`
+                                : `${gate.unlock_after_lesson_number + 1}+`}
+                            </p>
+                            <HelpBubble
+                              title="Gate Checkpoints & Biomechanics"
+                              text={HELP_BUBBLES.curriculum.gateCardBiomechanics}
+                            />
+                          </div>
                           <h3 className="font-serif text-lg font-bold">{gate.title}</h3>
                         </div>
 
@@ -157,14 +185,17 @@ export default async function CurriculumPage() {
                               <p className="font-serif text-sm font-bold text-sumi">
                                 {lesson.title}
                               </p>
-                              <ul className="mt-2 space-y-1 text-xs text-sumi-muted">
+                              <ul className="mt-2 space-y-1.5 text-xs text-sumi-muted">
                                 {lessonTechs.map((t) => (
-                                  <li key={t.id}>
-                                    <span className="font-mono font-semibold text-sumi">
-                                      {t.code}
-                                    </span>{' '}
-                                    — {t.title}
-                                    {t.cantonese_phonetic ? ` (${t.cantonese_phonetic})` : ''}
+                                  <li key={t.id} className="flex flex-wrap items-center justify-between gap-1">
+                                    <span>
+                                      <span className="font-mono font-semibold text-sumi">
+                                        {t.code}
+                                      </span>{' '}
+                                      — {t.title}
+                                      {t.cantonese_phonetic ? ` (${t.cantonese_phonetic})` : ''}
+                                    </span>
+                                    <TechniqueBiomechButton code={t.code} title={t.title} />
                                   </li>
                                 ))}
                               </ul>
@@ -182,7 +213,13 @@ export default async function CurriculumPage() {
 
         {/* Locked Higher-Sash Roadmap */}
         <section className="space-y-3">
-          <h2 className="font-serif text-xl font-bold text-sumi">Higher-Sash Roadmap (Locked)</h2>
+          <div className="flex items-center gap-1">
+            <h2 className="font-serif text-xl font-bold text-sumi">Higher-Sash Roadmap (Locked)</h2>
+            <HelpBubble
+              title="Higher-Sash Roadmap"
+              text={HELP_BUBBLES.curriculum.higherSashRoadmap(user.is_minor)}
+            />
+          </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {lockedRoadmapTracks.map((track) => (
               <div key={track.id} className="qmma-card flex items-start gap-3 p-4 opacity-80">

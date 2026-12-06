@@ -1,0 +1,2389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QMMA Interactive Hung Gar Biomechanics Expansion (NS-07 to NS-16)</title>
+  <style>
+    :root {
+      --bg-xuan: #F7F4EC;
+      --bg-card: #FFFDF8;
+      --bg-inset: #F1ECE0;
+      --text-sumi: #1A1918;
+      --text-ebony: #141312;
+      --text-muted: #5C5852;
+      --accent-cinnabar: #B22222;
+      --accent-cinnabar-dark: #8E1919;
+      --accent-brass: #C59B27;
+      --accent-brass-soft: #F9F2DC;
+      --accent-jade: #2D6A4F;
+      --accent-jade-soft: #E9F3EE;
+      --border-ink: #E2DDD2;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Newsreader', 'Georgia', 'Palatino Linotype', 'Book Antiqua', serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-xuan);
+      color: var(--text-sumi);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+    }
+
+    .shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+    }
+
+    /* Masthead */
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-ink);
+      border-radius: 13px;
+      padding: 9px 16px;
+      box-shadow: 0 2px 10px rgba(26, 25, 24, 0.04);
+      margin-bottom: 10px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .chop-seal {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+
+    .brand-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent-cinnabar);
+      font-weight: 700;
+      margin: 0 0 1px 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 18.5px;
+      font-weight: 700;
+      color: var(--text-ebony);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .guardrail-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pill-guard {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      border: 1px solid var(--border-ink);
+      background: var(--bg-xuan);
+      color: var(--text-sumi);
+    }
+
+    .pill-guard.jade {
+      background: var(--accent-jade-soft);
+      border-color: rgba(45, 106, 79, 0.35);
+      color: var(--accent-jade);
+    }
+
+    .pill-guard.cinnabar {
+      background: rgba(178, 34, 34, 0.08);
+      border-color: rgba(178, 34, 34, 0.3);
+      color: var(--accent-cinnabar);
+    }
+
+    .pill-guard.brass {
+      background: var(--accent-brass-soft);
+      border-color: rgba(197, 155, 39, 0.45);
+      color: #7D5808;
+    }
+
+    /* Search & Filter Toolbar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 420px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 7px 11px 7px 30px;
+      border-radius: 9px;
+      border: 1px solid var(--border-ink);
+      background: var(--bg-card);
+      color: var(--text-sumi);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-cinnabar);
+      box-shadow: 0 0 0 2px rgba(178, 34, 34, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .cat-chip {
+      appearance: none;
+      border: 1px solid var(--border-ink);
+      background: var(--bg-card);
+      color: var(--text-sumi);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .cat-chip:hover {
+      border-color: var(--accent-brass);
+    }
+
+    .cat-chip.active {
+      background: var(--text-sumi);
+      color: var(--bg-card);
+      border-color: var(--text-sumi);
+    }
+
+    /* 10-Technique Selector Grid (5x2 on desktop) */
+    .tech-selector {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 960px) {
+      .tech-selector { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .tech-selector { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .tech-btn {
+      appearance: none;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border-ink);
+      border-radius: 9px;
+      padding: 6px 9px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      position: relative;
+    }
+
+    .tech-btn.hidden {
+      display: none;
+    }
+
+    .tech-btn:hover {
+      border-color: var(--accent-brass);
+      transform: translateY(-1px);
+    }
+
+    .tech-btn.active {
+      border-color: var(--accent-cinnabar);
+      background: linear-gradient(180deg, #FFFDF8 0%, #FDF4F2 100%);
+      box-shadow: 0 3px 10px rgba(178, 34, 34, 0.14);
+    }
+
+    .tech-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 0;
+      height: 3px;
+      background: var(--accent-cinnabar);
+      border-radius: 3px 3px 0 0;
+    }
+
+    .tech-btn-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .tech-code {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent-cinnabar);
+    }
+
+    .tech-hanzi {
+      font-family: var(--font-serif);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .tech-name {
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-ebony);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tech-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .empty-search-note {
+      display: none;
+      padding: 10px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px dashed var(--border-ink);
+      border-radius: 9px;
+      margin-bottom: 10px;
+    }
+
+    /* Main Split Stage */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 520px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    @media (max-width: 1020px) {
+      .stage-grid { grid-template-columns: 1fr; }
+    }
+
+    .card-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-ink);
+      border-radius: 13px;
+      box-shadow: 0 2px 12px rgba(26, 25, 24, 0.05);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      background: radial-gradient(circle at 46% 44%, #FFFDF8 0%, #F7F4EC 68%, #EFE9DA 100%);
+      border-bottom: 1px solid var(--border-ink);
+      padding: 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    canvas#biomechCanvas {
+      width: 100%;
+      max-width: 508px;
+      height: auto;
+      aspect-ratio: 520 / 500;
+      display: block;
+      border-radius: 9px;
+    }
+
+    .canvas-controls {
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--bg-card);
+    }
+
+    .ctrl-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      border: 1px solid var(--border-ink);
+      background: var(--bg-xuan);
+      color: var(--text-sumi);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .ctrl-btn:hover { border-color: var(--accent-brass); }
+
+    .ctrl-btn.on {
+      background: var(--text-sumi);
+      color: var(--bg-card);
+      border-color: var(--text-sumi);
+    }
+
+    .ctrl-btn.primary {
+      background: var(--accent-cinnabar);
+      color: #FFFDF8;
+      border-color: var(--accent-cinnabar);
+    }
+
+    .ctrl-btn.primary:hover { background: var(--accent-cinnabar-dark); }
+
+    /* Right Panel */
+    .detail-header {
+      padding: 11px 16px 9px;
+      border-bottom: 1px solid var(--border-ink);
+      background: linear-gradient(180deg, #FFFDF8 0%, #FAF6EC 100%);
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 5px;
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--border-ink);
+      background: var(--bg-card);
+      color: var(--text-muted);
+    }
+
+    .badge.gate {
+      color: var(--accent-cinnabar);
+      border-color: rgba(178, 34, 34, 0.3);
+      background: rgba(178, 34, 34, 0.06);
+    }
+
+    .badge.engine {
+      color: var(--accent-jade);
+      border-color: rgba(45, 106, 79, 0.3);
+      background: var(--accent-jade-soft);
+    }
+
+    .badge.warn {
+      color: #8A5A00;
+      border-color: rgba(197, 155, 39, 0.45);
+      background: var(--accent-brass-soft);
+    }
+
+    .tech-title-main {
+      font-family: var(--font-serif);
+      font-size: 18.5px;
+      font-weight: 700;
+      color: var(--text-ebony);
+      margin: 0;
+      line-height: 1.22;
+    }
+
+    .cantonese-line {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin: 3px 0 7px 0;
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .telemetry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .tele-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-ink);
+      border-radius: 7px;
+      padding: 5px 8px;
+    }
+
+    .tele-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .tele-val {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-ebony);
+      margin-top: 1px;
+    }
+
+    /* Safety Callout Strip (Knee / Hip / Spine) */
+    .safety-strip {
+      margin: 8px 16px 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    @media (max-width: 680px) {
+      .safety-strip { grid-template-columns: 1fr; }
+    }
+
+    .safety-card {
+      background: var(--bg-xuan);
+      border: 1px solid var(--border-ink);
+      border-left: 3px solid var(--accent-jade);
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 11px;
+      line-height: 1.32;
+    }
+
+    .safety-card.joint-alert {
+      border-left-color: var(--accent-cinnabar);
+    }
+
+    .safety-card-head {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-jade);
+      margin-bottom: 2px;
+    }
+
+    .safety-card.joint-alert .safety-card-head {
+      color: var(--accent-cinnabar);
+    }
+
+    /* Wulf Banner */
+    .wulf-banner {
+      margin: 8px 16px 0;
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: var(--accent-brass-soft);
+      border: 1px solid rgba(197, 155, 39, 0.55);
+      border-left: 4px solid var(--accent-brass);
+    }
+
+    .wulf-label {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #7D5808;
+      margin-bottom: 1px;
+    }
+
+    .wulf-text {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--text-ebony);
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    /* Drawer Header & Tabs (6 Parts + Ask-the-Tabletop) */
+    .drawer-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px 5px;
+    }
+
+    .drawer-heading {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .loop-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+      padding: 0 16px 8px;
+    }
+
+    @media (max-width: 600px) {
+      .loop-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .loop-tab {
+      appearance: none;
+      background: var(--bg-xuan);
+      border: 1px solid var(--border-ink);
+      border-radius: 7px;
+      padding: 5px 6px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-sumi);
+      transition: all 0.14s ease;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .loop-tab:hover { border-color: var(--accent-brass); }
+
+    .loop-tab.active {
+      background: var(--text-sumi);
+      color: var(--bg-card);
+      border-color: var(--text-sumi);
+    }
+
+    .loop-tab.ask-tab {
+      border-color: rgba(178, 34, 34, 0.35);
+      background: rgba(178, 34, 34, 0.05);
+      color: var(--accent-cinnabar);
+    }
+
+    .loop-tab.ask-tab.active {
+      background: var(--accent-cinnabar);
+      color: #FFFDF8;
+      border-color: var(--accent-cinnabar);
+    }
+
+    .loop-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      background: rgba(178, 34, 34, 0.12);
+      color: var(--accent-cinnabar);
+      flex-shrink: 0;
+    }
+
+    .loop-tab.active .loop-num {
+      background: var(--accent-cinnabar);
+      color: #FFFDF8;
+    }
+
+    .loop-tab.ask-tab.active .loop-num {
+      background: #FFFDF8;
+      color: var(--accent-cinnabar);
+    }
+
+    .drawer-body {
+      padding: 0 16px 10px;
+      flex: 1;
+    }
+
+    .loop-section {
+      display: none;
+      background: var(--bg-xuan);
+      border: 1px solid var(--border-ink);
+      border-radius: 9px;
+      padding: 10px 12px;
+      animation: fadeSlide 0.16s ease;
+    }
+
+    .loop-section.active,
+    .drawer-body.show-all .loop-section {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sec-title {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-cinnabar);
+      margin: 0 0 6px 0;
+    }
+
+    .sec-list {
+      margin: 0;
+      padding-left: 17px;
+      font-size: 12px;
+      line-height: 1.42;
+      color: var(--text-sumi);
+    }
+
+    .sec-list li { margin-bottom: 4px; }
+    .sec-list li:last-child { margin-bottom: 0; }
+
+    .scientist-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 7px;
+    }
+
+    .sci-chip {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--bg-card);
+      border: 1px solid rgba(45, 106, 79, 0.35);
+      color: var(--accent-jade);
+    }
+
+    .tribute-box {
+      margin-top: 7px;
+      padding: 7px 9px;
+      border-radius: 7px;
+      background: var(--bg-card);
+      border: 1px dashed var(--accent-brass);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .tribute-box strong { color: var(--text-ebony); }
+
+    .ask-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-ink);
+      border-radius: 8px;
+      padding: 9px 11px;
+      margin-bottom: 7px;
+    }
+
+    .ask-q {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-ebony);
+      margin: 0 0 5px 0;
+    }
+
+    .ask-a {
+      font-size: 12px;
+      color: var(--text-sumi);
+      margin: 0;
+    }
+
+    .ask-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .audio-footer {
+      padding: 7px 16px;
+      border-top: 1px solid var(--border-ink);
+      background: var(--bg-inset);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .audio-footer strong { color: var(--text-sumi); }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Top Masthead -->
+    <header class="masthead">
+      <div class="brand-left">
+        <svg class="chop-seal" viewBox="0 0 64 64" aria-label="QMMA Scientific Hung Gar Seal">
+          <rect x="3" y="3" width="58" height="58" rx="10" fill="#B22222" />
+          <rect x="6.5" y="6.5" width="51" height="51" rx="7" fill="none" stroke="#FFFDF8" stroke-width="1.6" stroke-opacity="0.85" />
+          <text x="32" y="29" text-anchor="middle" fill="#FFFDF8" font-family="Georgia, serif" font-weight="700" font-size="18">洪拳</text>
+          <text x="32" y="48" text-anchor="middle" fill="#F9F2DC" font-family="monospace" font-weight="700" font-size="10" letter-spacing="1">QMMA</text>
+        </svg>
+        <div>
+          <p class="brand-kicker">hunggarscience.com • Vol 1 No Sash • Biomechanics Expansion (NS-07 to NS-16)</p>
+          <h1 class="brand-title">Footwork, Core Strikes &amp; Forearm Bridges Studio</h1>
+        </div>
+      </div>
+      <div class="guardrail-strip">
+        <span class="pill-guard jade">Baar Cap ≤ 600s Iso/Session</span>
+        <span class="pill-guard cinnabar">0° Lumbar Twist · 1mm Heel Pivot</span>
+        <span class="pill-guard brass">Soft Jaw, Loose Brow, Iron Bridge</span>
+      </div>
+    </header>
+
+    <!-- Search & Filter Bar -->
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="techSearch" class="search-input" type="search" placeholder="Search NS-07..16, Cantonese, scientist, or joint..." aria-label="Filter techniques" />
+      </div>
+      <div class="cat-chips" role="group" aria-label="Category filter">
+        <button class="cat-chip active" data-cat="ALL" type="button">All (10)</button>
+        <button class="cat-chip" data-cat="FOOTWORK" type="button">Footwork (NS-07–09)</button>
+        <button class="cat-chip" data-cat="STRIKES" type="button">Core Strikes (NS-10–13)</button>
+        <button class="cat-chip" data-cat="BRIDGES" type="button">Forearm Bridges (NS-14–16)</button>
+      </div>
+    </div>
+
+    <!-- 10-Technique Selector -->
+    <nav class="tech-selector" id="techSelector" aria-label="NS-07 through NS-16 selector"></nav>
+    <div id="emptySearchNote" class="empty-search-note">No matching techniques found. Clear search or choose All (10).</div>
+
+    <!-- Main Split Stage -->
+    <main class="stage-grid">
+      <!-- Left: Dual-Plane Animated Sagittal + Frontal/Plan Canvas -->
+      <section class="card-panel" aria-label="Dual-Plane Biomechanical Force-Vector Canvas">
+        <div class="canvas-wrap">
+          <canvas id="biomechCanvas" width="520" height="500"></canvas>
+        </div>
+        <div class="canvas-controls">
+          <div class="ctrl-group">
+            <button id="btnPlayPause" class="ctrl-btn primary" type="button">Pause</button>
+            <button id="btnLayerSagittal" class="ctrl-btn on" type="button">Sagittal</button>
+            <button id="btnLayerFrontal" class="ctrl-btn on" type="button">Frontal/Plan</button>
+            <button id="btnLayerSafety" class="ctrl-btn on" type="button">Safety Cues</button>
+          </div>
+          <div class="ctrl-group">
+            <button id="btnCadence34" class="ctrl-btn" type="button">3s:4s Vagal</button>
+            <button id="btnCadence46" class="ctrl-btn on" type="button">4s:6s Coher.</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Technique Details, Joint Safety Callouts, 6-Part Loop & Ask-the-Tabletop -->
+      <section class="card-panel" aria-label="Technical Blueprint and Safety Drawer">
+        <div class="detail-header">
+          <div class="meta-badges" id="metaBadges"></div>
+          <h2 class="tech-title-main" id="techTitle"></h2>
+          <p class="cantonese-line" id="cantoneseLine"></p>
+          <div class="telemetry-grid" id="telemetryGrid"></div>
+        </div>
+
+        <!-- Explicit Knee / Hip / Spine Safety Callouts -->
+        <div class="safety-strip" id="safetyStrip"></div>
+
+        <!-- Wulf External Focus Cue -->
+        <div class="wulf-banner">
+          <div class="wulf-label">Dr. Gabriele Wulf — External Focus Cue (OPTIMAL Theory)</div>
+          <p class="wulf-text" id="wulfCueText"></p>
+        </div>
+
+        <div class="drawer-header-bar">
+          <span class="drawer-heading">6-Part Scientific Loop &amp; Ask-the-Tabletop Quick Ref</span>
+          <button id="btnExpandAll" class="ctrl-btn" type="button">Show All Sections</button>
+        </div>
+
+        <div class="loop-tabs" role="tablist" aria-label="Technique Sections">
+          <button class="loop-tab active" data-part="1" type="button"><span class="loop-num">1</span>How to Do It</button>
+          <button class="loop-tab" data-part="2" type="button"><span class="loop-num">2</span>Science</button>
+          <button class="loop-tab" data-part="3" type="button"><span class="loop-num">3</span>Applications</button>
+          <button class="loop-tab" data-part="4" type="button"><span class="loop-num">4</span>Reps &amp; Caps</button>
+          <button class="loop-tab" data-part="5" type="button"><span class="loop-num">5</span>Student Errs</button>
+          <button class="loop-tab" data-part="6" type="button"><span class="loop-num">6</span>Teach Errs</button>
+          <button class="loop-tab ask-tab" data-part="7" type="button"><span class="loop-num">?</span>Ask Tabletop</button>
+        </div>
+
+        <div class="drawer-body" id="drawerBody">
+          <article class="loop-section active" data-part="1">
+            <h3 class="sec-title">1. Step-by-Step Execution &amp; Somatic Feel</h3>
+            <ul class="sec-list" id="part1List"></ul>
+          </article>
+          <article class="loop-section" data-part="2">
+            <h3 class="sec-title">2. The Science &amp; Why (Empirical Grounding)</h3>
+            <div class="scientist-chips" id="scientistChips"></div>
+            <ul class="sec-list" id="part2List"></ul>
+            <div class="tribute-box" id="tributeBox"></div>
+          </article>
+          <article class="loop-section" data-part="3">
+            <h3 class="sec-title">3. Real-World Combat &amp; Mat Applications</h3>
+            <ul class="sec-list" id="part3List"></ul>
+          </article>
+          <article class="loop-section" data-part="4">
+            <h3 class="sec-title">4. Reps, Sets, Caps &amp; Mental Check</h3>
+            <ul class="sec-list" id="part4List"></ul>
+          </article>
+          <article class="loop-section" data-part="5">
+            <h3 class="sec-title">5. Common Mistakes When Learning (&amp; Fixes)</h3>
+            <ul class="sec-list" id="part5List"></ul>
+          </article>
+          <article class="loop-section" data-part="6">
+            <h3 class="sec-title">6. Common Mistakes When Teaching (&amp; Coaching Cues)</h3>
+            <ul class="sec-list" id="part6List"></ul>
+          </article>
+          <article class="loop-section" data-part="7">
+            <h3 class="sec-title">Ask the Tabletop — Quick Coaching Reference</h3>
+            <div class="ask-box">
+              <p class="ask-q" id="askQuestion"></p>
+              <p class="ask-a" id="askAnswer"></p>
+            </div>
+            <div class="ask-meta">
+              <span id="askRouteMeta"></span>
+              <button id="btnCopyAsk" class="ctrl-btn" type="button">Copy Prompt for /app/ask</button>
+            </div>
+          </article>
+        </div>
+
+        <footer class="audio-footer">
+          <span id="audioRefText"></span>
+          <span>QMMA Vol 1 • Closed-World Golden Dataset</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // AUTHORITATIVE NS-07..NS-16 DATA (Seed + Vol 1 Master Book Ch 2.3 / 4.1 / 4.2)
+    // =========================================================================
+    const TECH_DATA = [
+      {
+        techniqueId: "NS-07",
+        category: "FOOTWORK",
+        shortName: "Linear Push-Step",
+        shortSub: "Constant-Ceiling Glide",
+        gateNumber: 1,
+        lessonNumber: 4,
+        phaseIndex: 2,
+        primaryEngine: "NEURAL_SKILL",
+        minSpaceTier: "STANDARD",
+        contraindicatedInjuries: ["ANKLE"],
+        baseDurationSeconds: 180,
+        isometricSeconds: 0,
+        cantoneseTerm: "Chun Tui Bo",
+        cantonesePhonetic: "Chun Toy Bo",
+        hanzi: "進退步",
+        title: "Linear Push-Step (Chun Tui Bo — Constant-Ceiling Glide)",
+        audioLabel: "Audio #2 @ 09:00 — Constant-Ceiling Push-Step",
+        authorities: ["Zatsiorsky", "Verkhoshansky", "Vickers", "David N. Lee"],
+        tribute: "<strong>Dr. David N. Lee (Tau Optical Looming) &amp; Dr. Vladimir Zatsiorsky:</strong> Flat horizontal gliding delays opponent Area MT/V5 looming alarms while coupling 75–90 kg of whole-body mass (2.5×–3.0× impulse) behind the fist.",
+        wulfCue: "\"Glide under a low glass ceiling 1 inch above your hair, shooting your frame forward as one solid block.\"",
+        telemetry: [
+          { label: "Base Dose", val: "180s" },
+          { label: "Stride", val: "8–14 in" },
+          { label: "Mass Couple", val: "2.5–3.0×" },
+          { label: "Closure", val: "< 200 ms" }
+        ],
+        safety: [
+          { joint: "Knee & Ankle", alert: true, text: "Maintain 45°–60° knee spring & 1.0× railroad tracks—never click heels together." },
+          { joint: "Hip & Spine", alert: false, text: "1\" Constant Ceiling: zero vertical popcorn bobbing; 0° neutral lumbar cylinder." },
+          { joint: "Wrist / Guard", alert: false, text: "Sam Do: hand, eye & rear Jee Ng Ma foot anchor on one synchronized beat." }
+        ],
+        part1: [
+          "<strong>Forward Advance (Chun Bo 進步):</strong> Keep knees bent 45°–60° under 1\" glass ceiling; unweight lead sole 1 mm, drive off 45° rear heel strut, glide lead foot 8–14\" forward and snap rear foot behind.",
+          "<strong>Backward Retreat (Tui Bo 退步):</strong> Push off front foot so rear foot glides 8–14\" backward FIRST, keeping full 2.0× stance width and Kiu Sau guard intact.",
+          "<strong>Sam Do Arrival:</strong> Hand, eye, and trailing foot lock into Jee Ng Ma on the exact millisecond of impact."
+        ],
+        part2: [
+          "<strong>Zatsiorsky Coupled Impulse:</strong> Horizontal propulsion avoids wasting force lifting against gravity (m·g·h), driving 75–90 kg behind the strike instead of a 4–5 kg arm push.",
+          "<strong>David N. Lee Tau (τ) Stealth:</strong> Zero vertical head bobbing prevents early looming detection in opponent's Visual Cortex Area MT/V5."
+        ],
+        part3: [
+          "<strong>&lt;200 ms Maai Closure:</strong> Bridges 1.8 m outer spacing into 1.0 m hitting range before an opponent's guard reacts.",
+          "<strong>Controlled 1.2 m Exit:</strong> Take one Tui Bo step back, then angle 45° offline (NS-09) — never take two straight-back steps in a row."
+        ],
+        part4: [
+          "<strong>Weekly Dose:</strong> 3 sets × 10 forward + 10 backward glides per lead side (60 crisp reps/class) + overhead foam-stick ceiling drill.",
+          "<strong>Mental Cue:</strong> \"Closest foot to target direction ALWAYS moves first; keep railroad rails wide.\""
+        ],
+        part5: [
+          "<strong>Heel-Clicking:</strong> Shrinks Base of Support from 24\" down to 2\" mid-step. <em>Fix:</em> Stay on 1.0× parallel railroad tracks.",
+          "<strong>Popcorn Head Bobbing:</strong> Telegraphs entry by ~250 ms and pops rear heel off mat. <em>Fix:</em> Skim 1\" under glass ceiling."
+        ],
+        part6: [
+          "<strong>Pool-Noodle Spacing Drill:</strong> Hold a 12\" foam noodle horizontally between ankles and a second noodle 1\" over hair for instant tactile feedback."
+        ],
+        ask: {
+          topic: "TECHNIQUE_FORM",
+          q: "During Lesson 4 Chun Tui Bo glides, my back heel clicks my front heel when stepping back—how do I stop narrowing my base?",
+          a: "Remember the rule: closest foot to the exit ALWAYS moves first. On Tui Bo, push off your lead foot and slide your rear foot 8–14 inches back FIRST along your shoulder-width railroad track, keeping knees bent 45°–60° under the 1-inch glass ceiling."
+        }
+      },
+      {
+        techniqueId: "NS-08",
+        category: "FOOTWORK",
+        shortName: "45° C-Step",
+        shortSub: "Arcing Dead-Angle Entry",
+        gateNumber: 2,
+        lessonNumber: 7,
+        phaseIndex: 2,
+        primaryEngine: "NEURAL_SKILL",
+        minSpaceTier: "STANDARD",
+        contraindicatedInjuries: ["KNEE", "ANKLE"],
+        baseDurationSeconds: 180,
+        isometricSeconds: 0,
+        cantoneseTerm: "Gwai Ma Bo / C-Step",
+        cantonesePhonetic: "Yuet Ngaa Bo / Gwai Mah Bo",
+        hanzi: "月牙步",
+        title: "45° C-Step (Arcing Crescent Step to Outside Blind Spot)",
+        audioLabel: "Audio #2 @ 10:20 — 45° C-Step Dead-Angle Entry",
+        authorities: ["Hick & Hyman", "Endsley", "Zatsiorsky"],
+        tribute: "<strong>Drs. W. E. Hick, Ray Hyman &amp; Mica Endsley:</strong> Stepping 45° outside an opponent's lead shoulder forces an aborted motor plan and visual re-targeting lag of 350–500 ms.",
+        wulfCue: "\"Trace one smooth crescent moon with your big toe—brush past your standing ankle, then plant 45° outside their front shoe.\"",
+        telemetry: [
+          { label: "Base Dose", val: "180s" },
+          { label: "Sweep Speed", val: "0.3s Arc" },
+          { label: "Skim Height", val: "2 mm Mat" },
+          { label: "Opp. Lag", val: "350–500 ms" }
+        ],
+        safety: [
+          { joint: "Knee & Ankle", alert: true, text: "Keep standing knee bent 45°–60° over 2nd–3rd toes; land flat before rotating hip." },
+          { joint: "Hip & Spine", alert: false, text: "Rolling groin shield passes thighs close mid-arc without pausing; keep spine vertical." },
+          { joint: "Bridge Pair", alert: false, text: "Always pair entry with Mook Sau (NS-14) or Ga Kiu (NS-18) outside lead arm." }
+        ],
+        part1: [
+          "<strong>Standing Post &amp; Crescent Sweep:</strong> Settle on standing leg (45°–60° bend); unweight stepping foot 2 mm and sweep inward past standing ankle.",
+          "<strong>Non-Stop Groin Shield:</strong> Brush thighs briefly through tight Ding Ji Ma geometry mid-arc without stopping (zero two-beat pause).",
+          "<strong>45° Outside Plant:</strong> Land 45° outside opponent's lead shoe, snapping hips from Sei Ping Ma parry into 45° Jee Ng Ma counter."
+        ],
+        part2: [
+          "<strong>350–500 ms Hick-Hyman Window:</strong> Cutting outside the lead shoulder forces the attacker to cancel their linear strike and re-orient their hips/eyes.",
+          "<strong>Centerline Shielding:</strong> Brushing past the standing ankle closes the groin gap while positioning the foot for Kwan Tek ankle sweeps."
+        ],
+        part3: [
+          "<strong>Slipping Haymakers &amp; Crosses:</strong> Clears the 0° firing rail in 0.3s to land behind the attacker's lead shoulder with Fu Jow (NS-13) + Chai Tek (NS-21).",
+          "<strong>Pad Engine #2 Entry (NS-29):</strong> Primary off-line angle entry for Tiger-Claw &amp; Stomp sequences."
+        ],
+        part4: [
+          "<strong>Weekly Dose:</strong> 3 sets × 10 C-Steps/side + 4-Cone 45° Diamond Matrix (partner calls angle every 2s).",
+          "<strong>Mental Check:</strong> One unbroken 0.3s syllable (\"Swoooosh\") from lift to plant; zero pause beside ankle."
+        ],
+        part5: [
+          "<strong>Stop-and-Go Mid-Arc Pause:</strong> Strands 100% weight on one leg and telegraphs exit. <em>Fix:</em> Continuous 0.3s curve.",
+          "<strong>6-Inch Goose-Stepping:</strong> Spikes COM upward (+150 ms lag). <em>Fix:</em> Skim 2 mm off the mat."
+        ],
+        part6: [
+          "<strong>Dry-Erase Chalk Arc Fix:</strong> Tape or chalk a half-moon crescent on the floor so novices trace the true curve instead of cutting a straight diagonal."
+        ],
+        ask: {
+          topic: "WORKOUT_INJURY",
+          q: "My knees tweak slightly when I pivot off my C-Step—how do I load the plant safely?",
+          a: "Ensure your standing knee tracks outward over your 2nd/3rd toes (spiral femoral torque) and finish gliding the 2 mm crescent arc cleanly before snapping hips 45° into Jee Ng Ma. If knee soreness persists, flag KNEE in Today's Dashboard readiness filter."
+        }
+      },
+      {
+        techniqueId: "NS-09",
+        category: "FOOTWORK",
+        shortName: "Back-Step & Pivot",
+        shortSub: "45° Matador & 90/180°",
+        gateNumber: 3,
+        lessonNumber: 14,
+        phaseIndex: 2,
+        primaryEngine: "NEURAL_SKILL",
+        minSpaceTier: "STANDARD",
+        contraindicatedInjuries: ["KNEE"],
+        baseDurationSeconds: 150,
+        isometricSeconds: 0,
+        cantoneseTerm: "Juen Ma",
+        cantonesePhonetic: "Juen Mah",
+        hanzi: "轉馬",
+        title: "45° Back-Step & 90°/180° Hip-Driven Stance Pivot (Juen Ma)",
+        audioLabel: "Audio #2 @ 11:40 — 45° Back-Step & Compass Pivots",
+        authorities: ["Zatsiorsky", "McGill", "Feldman", "Alain Berthoz"],
+        tribute: "<strong>Dr. Alain Berthoz (Collège de France):</strong> Proved gaze leads locomotion (~50 ms early) during rapid turns, stabilizing the Vestibulo-Ocular Reflex (VOR) across fast 90°/180° compass shifts.",
+        wulfCue: "\"Swing open like an iron vault door, let the charger rush past, then slam the door with your hip turn.\"",
+        telemetry: [
+          { label: "Base Dose", val: "150s" },
+          { label: "Matador Cut", val: "45° Offline" },
+          { label: "Eye Lead", val: "50 ms Early" },
+          { label: "Heel Lift", val: "1 mm Spin" }
+        ],
+        safety: [
+          { joint: "Knee & Meniscus", alert: true, text: "CRITICAL: Unweight heels 1 mm & spin on balls of feet—NEVER twist femur over glued rubber heels!" },
+          { joint: "Hip & Spine", alert: false, text: "Rotate hips, knees, and toes together as one block; keep 0° lumbar torque." },
+          { joint: "VOR Gaze Lock", alert: false, text: "Snap Quiet Eye 50 ms ahead of hips to prevent inner-ear dizziness." }
+        ],
+        part1: [
+          "<strong>45° Matador Back-Step:</strong> Step rear foot 45° offline-backward off a charger's 0° rail into Sei Ping Ma with Long/Mook Sau redirect, then whip 90° into Jee Ng Ma counter.",
+          "<strong>90°/180° Compass Pivot (Juen Ma):</strong> Unweight both heels 1 mm onto balls of feet, snap eyes 50 ms early to new wall, and whip hips, knees, and toes together as one unit before stamping heels flat."
+        ],
+        part2: [
+          "<strong>cos(45°) Deflection &amp; X-Factor (Zatsiorsky):</strong> Clears ~440 N·s of linear bull-rush impulse offline while pre-stretching oblique Spiral Line (30–50 ms pelvic lead).",
+          "<strong>Berthoz VOR Gaze-Lead:</strong> Turning chin and Quiet Eye 50 ms ahead of torso eliminates spinning blur and locks target geometry before feet settle."
+        ],
+        part3: [
+          "<strong>Defeating Bull-Rush Tackles:</strong> Lets heavier chargers fly past into empty space instead of colliding spine-on.",
+          "<strong>Lau Gar Kuen Compass Turns (NS-32):</strong> Powers crisp 90°/180° shifts against multiple threat angles."
+        ],
+        part4: [
+          "<strong>Weekly Dose:</strong> 2×10 45° Matador Back-Steps/side + 2×10 Compass Call-Outs (9, 3, 6 o'clock) every class.",
+          "<strong>Mental Rhythm:</strong> Eyes snap 50 ms early -&gt; heels lift 1 mm -&gt; unified hip/knee/toe turn -&gt; heels stamp root."
+        ],
+        part5: [
+          "<strong>Meniscus-Grinding Flat-Foot Pivot:</strong> Turning torso while heels stay glued shears medial meniscus &amp; ACL. <em>Fix:</em> Always unweight heels 1 mm on foot balls.",
+          "<strong>Blind Shoulder-First Spin:</strong> Causes inner-ear lag. <em>Fix:</em> Lead with Quiet Eye 50 ms ahead."
+        ],
+        part6: [
+          "<strong>Paper-Plate Turntable Fix:</strong> Place two disposable paper plates under balls of student's shoes so they instantly feel zero knee torsion during 90°/180° turns."
+        ],
+        ask: {
+          topic: "TECHNIQUE_FORM",
+          q: "I get slightly dizzy on 180° Juen Ma compass pivots in Lau Gar Kuen—how do I keep balance sharp?",
+          a: "Apply Dr. Berthoz's 50 ms gaze-lead rule: unweight your heels 1 mm onto the balls of your feet, snap your chin and Quiet Eye straight to the new wall 50 ms BEFORE your belt buckle rotates, then stamp both heels flat to re-anchor."
+        }
+      },
+      {
+        techniqueId: "NS-10",
+        category: "STRIKES",
+        shortName: "Ping Choi",
+        shortSub: "2-Knuckle Corkscrew + Chau Sau",
+        gateNumber: 1,
+        lessonNumber: 5,
+        phaseIndex: 3,
+        primaryEngine: "NEURAL_SKILL",
+        minSpaceTier: "TIGHT",
+        contraindicatedInjuries: ["SHOULDER", "WRIST"],
+        baseDurationSeconds: 180,
+        isometricSeconds: 0,
+        cantoneseTerm: "Ping Choi",
+        cantonesePhonetic: "Ping Choy",
+        hanzi: "平槌",
+        title: "Ping Choi (Horizontal 2-Knuckle Corkscrew Punch + Chau Sau)",
+        audioLabel: "Audio #2 @ 13:00 — Ping Choi & Double-Peak Snap",
+        authorities: ["Zatsiorsky", "McGill", "Verkhoshansky", "Myers", "Ivry"],
+        tribute: "<strong>Dr. Stuart McGill (Double-Peak EMG) &amp; Dr. Vladimir Zatsiorsky:</strong> 5-link proximal-to-distal summation (0→105 ms) flies loose (&lt;10% tension) before firing a 50 ms steel lock coupling 60%–75% Effective Mass.",
+        wulfCue: "\"Fire your first two knuckles down a narrow PVC pipe while ripping your other elbow back like a lawnmower starter.\"",
+        telemetry: [
+          { label: "Base Dose", val: "180s" },
+          { label: "5-Link Wave", val: "105 ms" },
+          { label: "Impact Lock", val: "50 ms Peak" },
+          { label: "Eff. Mass", val: "60%–75%" }
+        ],
+        safety: [
+          { joint: "Wrist & Knuckles", alert: true, text: "0° straight wrist column behind 2nd & 3rd knuckles—prevent 5th-metacarpal Boxer's Fracture." },
+          { joint: "Shoulder & Elbow", alert: false, text: "Olecranon skims 1\" wall corridor past ribs; pronate 180° strictly in final 15% (last 3–4\")." },
+          { joint: "Hip & Spine", alert: false, text: "Chau Sau pull + hip snap lock neutral 360° hoop with sharp 'Ha!' open-glottis exhale." }
+        ],
+        part1: [
+          "<strong>Supine Rib Chamber:</strong> Lock thumb firmly across index/middle phalanges; chamber palm-up tight against floating ribs.",
+          "<strong>5-Link Launch &amp; Final-15% Corkscrew:</strong> Drive off rear foot (Ze Dei Lik), snap Sei Ping Ma -&gt; Jee Ng Ma, skim elbow 1\" past ribs, and pronate 180° only in final 3–4 inches onto 2nd &amp; 3rd knuckles (0° straight wrist).",
+          "<strong>Chau Sau &amp; 50 ms Lock:</strong> Rip opposite hand back to ribs with sharp 'Ha!' exhale and 50 ms Double-Peak lock."
+        ],
+        part2: [
+          "<strong>McGill Double-Peak &amp; Chau Sau Couple:</strong> Relaxation Valley (&lt;10% transit) unlocks 9–12 m/s velocity; Chau Sau pullback doubles thoracic angular torque (τ = F·d).",
+          "<strong>2nd/3rd Metacarpal Column:</strong> Aligns behind radius with rigid CMC saddle joints; Ivry triphasic cerebellar braking shields the elbow."
+        ],
+        part3: [
+          "<strong>Primary Linear Knockout Strike:</strong> Maximum reach centerline impact; Chau Sau sleeve/wrist pull boosts relative impact velocity.",
+          "<strong>Heavy Bag Audit (NS-34):</strong> Produces crisp gunshot CRACK (&lt;15° bag swing) rather than lazy pendulum shoves."
+        ],
+        part4: [
+          "<strong>Weekly Dose:</strong> 20–30 slow-to-crisp 1\" wall-corridor reps/side + 3×20 hip-snap Chau Sau punches before bag work.",
+          "<strong>Mental Check:</strong> Relax shoulder/jaw until impact; fire 'Ha!' + 2nd/3rd knuckle lock simultaneously."
+        ],
+        part5: [
+          "<strong>Chicken-Wing Elbow Flare:</strong> Telegraphs punch by ~200 ms. <em>Fix:</em> Drill 1\" away from smooth drywall.",
+          "<strong>Rolling onto 4th/5th Knuckles:</strong> Causes ulnar wrist collapse. <em>Fix:</em> Delay pronation until final 15%."
+        ],
+        part6: [
+          "<strong>2-Dot Knuckle Tape Cue:</strong> Tape bright dots over 2nd &amp; 3rd knuckles and cue: \"Stamp the two dots dead-center into leather.\""
+        ],
+        ask: {
+          topic: "WORKOUT_INJURY",
+          q: "My ring/pinky knuckles sting after Heavy Bag Ping Choi rounds—what is leaking?",
+          a: "You are either rotating palm-down too early from the ribs or letting your wrist bend slightly ulnar at impact. Slow down to 20 wall-corridor reps keeping palm up until the final 3–4 inches, and focus on stamping only your index and middle knuckles straight behind your forearm bone."
+        }
+      },
+      {
+        techniqueId: "NS-11",
+        category: "STRIKES",
+        shortName: "Chong Kuen",
+        shortSub: "Supine Rams Fist Ramp",
+        gateNumber: 3,
+        lessonNumber: 12,
+        phaseIndex: 3,
+        primaryEngine: "NEURAL_SKILL",
+        minSpaceTier: "TIGHT",
+        contraindicatedInjuries: ["SHOULDER", "WRIST"],
+        baseDurationSeconds: 180,
+        isometricSeconds: 0,
+        cantoneseTerm: "Chong Kuen",
+        cantonesePhonetic: "Chong Kuen",
+        hanzi: "衝拳",
+        title: "Chong Kuen (Supine 'Rams Fist' / Rising-Drive Punch)",
+        audioLabel: "Audio #2 @ 15:00 — Chong Kuen Under-Guard Wedge",
+        authorities: ["McGill", "Zatsiorsky", "Baar", "Myers", "Vickers"],
+        tribute: "<strong>Dr. Stuart McGill &amp; Thomas Myers:</strong> Supinated forearm rotation externally packs the humeral head into the glenoid and locks the elbow downward onto the latissimus dorsi—making the arm virtually uncollapsible upward or downward.",
+        wulfCue: "\"Slide your elbow along your ribs like a train on a track and drive the flat roof of your upturned fist under their sternum.\"",
+        telemetry: [
+          { label: "Base Dose", val: "180s" },
+          { label: "Body Ramp", val: "15°–30° Up" },
+          { label: "Chin Ramp", val: "35°–45° Up" },
+          { label: "Fist Tilt", val: "5° Forward" }
+        ],
+        safety: [
+          { joint: "Wrist & Knuckles", alert: true, text: "Tilt upturned fist 5° forward so 2nd/3rd knuckles lead—ZERO backward wrist hyperextension." },
+          { joint: "Shoulder & Lats", alert: false, text: "Keep palm 100% supine & elbow anchored down over lats (Lifter's Wedge) to prevent anterior shoulder impingement." },
+          { joint: "Hip & Spine", alert: false, text: "Drive up from rooted rear heel + 360° core brace without dipping lower spine." }
+        ],
+        part1: [
+          "<strong>Supine Rail Chamber:</strong> Chamber palm-up tight against floating ribs with shoulder packed down.",
+          "<strong>15°–45° Rising Ramp:</strong> Drive along rising 15°–30° (solar plexus/ribs) or 35°–45° (chin) path with ZERO pronation.",
+          "<strong>5° Forward Fist Tilt:</strong> Pitch knuckles 5° forward with elbow locked downward over lats + sharp 'Ha!' Chau Sau pull."
+        ],
+        part2: [
+          "<strong>Glenohumeral Lat-Lock (McGill):</strong> Forearm supination externally rotates the humerus, routing axial rebound straight down the latissimus dorsi to pelvis.",
+          "<strong>Stealth Entry (Vickers):</strong> Rising beneath the opponent's horizontal sightline delays detection until the final ~100 ms."
+        ],
+        part3: [
+          "<strong>Under-Guard Body &amp; Chin Wedge:</strong> Punches underneath Ga Kiu (NS-18) or inside Pak/Mook entries to buckle solar plexus or lift under a collar tie."
+        ],
+        part4: [
+          "<strong>Weekly Dose:</strong> 2×20 reps/side alternating 15°–30° body ramps and 35°–45° chin ramps with strict 5° forward tilt."
+        ],
+        part5: [
+          "<strong>Bowling-Ball Hip Dip:</strong> Dropping fist to thigh creates a slow uppercut loop. <em>Fix:</em> Launch straight off the ribs.",
+          "<strong>Wrist Hyperextension:</strong> Palm bending back on impact. <em>Fix:</em> Pre-tilt upturned knuckles 5° forward."
+        ],
+        part6: [
+          "<strong>Focus-Mitt Rail Gate:</strong> Hold a pad 2 inches below student's chambered elbow and cue: \"Launch up the ramp without brushing my bottom pad.\""
+        ],
+        ask: {
+          topic: "TECHNIQUE_FORM",
+          q: "How is Chong Kuen different from a boxing uppercut—and why does my elbow stay tucked down?",
+          a: "A boxing uppercut dips downward first; Chong Kuen launches straight off the rib rail on a tight 15°–45° linear ramp with zero dip. Keeping the palm up and elbow tucked down packs your shoulder onto your latissimus dorsi so a heavy target cannot collapse your arm."
+        }
+      },
+      {
+        techniqueId: "NS-12",
+        category: "STRIKES",
+        shortName: "Yat Ji Kuen",
+        shortSub: "Vertical Sun Fist Wedge",
+        gateNumber: 2,
+        lessonNumber: 8,
+        phaseIndex: 3,
+        primaryEngine: "NEURAL_SKILL",
+        minSpaceTier: "TIGHT",
+        contraindicatedInjuries: ["SHOULDER", "WRIST"],
+        baseDurationSeconds: 180,
+        isometricSeconds: 0,
+        cantoneseTerm: "Yat Ji Kuen",
+        cantonesePhonetic: "Yut Jee Kuen",
+        hanzi: "日字拳",
+        title: "Yat Ji Kuen (Vertical 'Sun Fist' Centerline Wedge Punch)",
+        audioLabel: "Audio #2 @ 16:40 — Yat Ji Kuen Parallel Strut",
+        authorities: ["Zatsiorsky", "Fitts", "Myers", "Ivry"],
+        tribute: "<strong>Dr. Vladimir Zatsiorsky &amp; Dr. Richard Ivry:</strong> Keeping the forearm vertical leaves radius and ulna 100% parallel and uncrossed like twin steel I-beams—removing rotational inertia for rapid centerline bursts.",
+        wulfCue: "\"Drive a vertical axe blade down the center seam of their shirt while squeezing a grapefruit under your armpit.\"",
+        telemetry: [
+          { label: "Base Dose", val: "180s" },
+          { label: "Radius/Ulna", val: "0° Uncrossed" },
+          { label: "Elbow Drop", val: "45° Down" },
+          { label: "Pour Tilt", val: "5°–10° Fwd" }
+        ],
+        safety: [
+          { joint: "Wrist Alignment", alert: true, text: "Pour-water tilt (5°–10° ulnar deviation)—avoid cocking thumb upward ('Hitchhiker Wrist')." },
+          { joint: "Elbow & Shoulder", alert: false, text: "Sink elbow 45° downward into midline ribs to wedge counters and shield floating ribs." },
+          { joint: "Centerline Spine", alert: false, text: "Keep torso upright along Jee Ng Sin without leaning head forward over front knee." }
+        ],
+        part1: [
+          "<strong>Vertical Sun Orientation (日):</strong> Thumb on top, pinky down along Jee Ng Sin centerline.",
+          "<strong>45° Sunken Elbow Wedge:</strong> Drive down centerline while dropping elbow 45° downward to split tight guards and deflect counters simultaneously.",
+          "<strong>5°–10° Pitcher-Pour Tilt:</strong> Tilt fist slightly forward so bottom-three or middle/ring knuckles seat squarely with neutral wrist."
+        ],
+        part2: [
+          "<strong>Parallel Radius-Ulna I-Beam:</strong> Uncrossed forearm bones transfer short/mid-range compression without radial buckle.",
+          "<strong>Zero Rotational Inertia (Ivry):</strong> No pronation spin cuts turnaround time for rapid Lin Siu Dai Da centerline chains."
+        ],
+        part3: [
+          "<strong>Guard-Splitting &amp; Pak-Da Counter:</strong> Penetrates a 2-inch vertical gap between double-forearm guards and pairs seamlessly with Pak Sau (NS-17)."
+        ],
+        part4: [
+          "<strong>Weekly Dose:</strong> 2×20 rapid centerline chains/side locking the 5°–10° pitcher-pour tilt and 45° sunken elbow."
+        ],
+        part5: [
+          "<strong>'Hitchhiker Wrist' Radial Buckle:</strong> Cocking thumb upward snaps wrist tendons backward. <em>Fix:</em> Pour heavy iron pitcher 5°–10° forward.",
+          "<strong>Flared Elbow:</strong> Exposes ribs and loses simultaneous wedge. <em>Fix:</em> Squeeze grapefruit under armpit."
+        ],
+        part6: [
+          "<strong>Pitcher-Pour Cue:</strong> Always verify slight downward ulnar tilt during speed chains before allowing pad contact."
+        ],
+        ask: {
+          topic: "TECHNIQUE_FORM",
+          q: "Should my Yat Ji Kuen impact on the bottom three knuckles or top two—and why tilt forward 5–10°?",
+          a: "Keep the fist vertical and tilt the top slightly forward (5°–10° ulnar deviation, like pouring water from a heavy iron jug). That aligns the middle/ring/index column straight into your uncrossed radius and ulna and eliminates thumb-side wrist buckling."
+        }
+      },
+      {
+        techniqueId: "NS-13",
+        category: "STRIKES",
+        shortName: "Fu Jow",
+        shortSub: "75–80° Tiger Claw + Hook",
+        gateNumber: 2,
+        lessonNumber: 9,
+        phaseIndex: 3,
+        primaryEngine: "STRUCTURAL_TENDON",
+        minSpaceTier: "TIGHT",
+        contraindicatedInjuries: ["WRIST", "SHOULDER"],
+        baseDurationSeconds: 180,
+        isometricSeconds: 30,
+        cantoneseTerm: "Fu Jow / Dai Jeung",
+        cantonesePhonetic: "Foo Jow / Die Jeung",
+        hanzi: "虎爪",
+        title: "Fu Jow (Tiger Claw / 75°–80° Carpal Palm-Heel Strike & Hook)",
+        audioLabel: "Audio #2 @ 18:20 — Fu Jow Bare-Knuckle Carpal Safety",
+        authorities: ["Zatsiorsky", "Wolff & Rubin", "Baar", "Ivry"],
+        tribute: "<strong>Dr. Vladimir Zatsiorsky &amp; Dr. Keith Baar:</strong> Human skulls resist 4,000–6,000 N while bare metacarpals snap at 1,500–2,500 N. Carpal palm-heel impact eliminates fracture risk while isometric talon flex stimulates Baar tendon stiffness.",
+        wulfCue: "\"Stamp your palm heel through their chin like a rubber mallet while curling your fingertips like steel eagle talons.\"",
+        telemetry: [
+          { label: "Base Dose", val: "180s" },
+          { label: "Isometric Cap", val: "30s (≤600s)" },
+          { label: "Dorsiflexion", val: "75°–80° Wrist" },
+          { label: "Finger Curl", val: "90° PIP/DIP" }
+        ],
+        safety: [
+          { joint: "Wrist & Metacarpals", alert: true, text: "Pull wrist back 75°–80° & curl digits 90° so ONLY thick Dai Jeung carpal heel impacts skull/chin (0% metacarpal risk)." },
+          { joint: "Tendon Cap", alert: false, text: "30s cumulative Fu Jow isometric tension counts toward Baar ≤600s session tendon cap." },
+          { joint: "Partner Safety", alert: false, text: "Pad/bag impact only for full strikes; slow control on partner jaw/collar hooks." }
+        ],
+        part1: [
+          "<strong>75°–80° Dorsiflexion &amp; 90° Claw Lock:</strong> Pull wrist sharply back and curl all 5 fingers 90° at PIP/DIP joints into an isometric Tiger Claw.",
+          "<strong>Dai Jeung Carpal Impact:</strong> Drive padded heel of palm forward-and-upward into chin, nose, or sternum via hip snap + 'Ha!' exhale.",
+          "<strong>0 ms Strike-to-Grab Hook:</strong> Immediately latch pre-curled talons onto jaw, collar, or wrist and rip downward with Chau Sau."
+        ],
+        part2: [
+          "<strong>Bare-Knuckle Target Law:</strong> Hard closed fist to soft targets (ribs/solar plexus); soft carpal heel (Fu Jow) to bony skull/jaw.",
+          "<strong>Baar Co-Contraction:</strong> Rigid forearm flexor/extensor claw bracing builds wrist capsule resilience."
+        ],
+        part3: [
+          "<strong>Pad Engine #2 (NS-29):</strong> Paired with 45° C-Step and Chai Tek stomp to disrupt posture and take down heavier threats.",
+          "<strong>Post-Bridge Wrist Seizure:</strong> 0 ms conversion from bridge contact into collar/wrist control."
+        ],
+        part4: [
+          "<strong>Weekly Dose:</strong> 3×10 reps/side using the 5s Tennis-Ball Freeze-to-Palm-Stamp progression (within Baar ≤600s cap)."
+        ],
+        part5: [
+          "<strong>Flat Fingers or Limp Wrist (&lt;45°):</strong> Fingers slap target first and bend painfully backward. <em>Fix:</em> Freeze 75°–80° tilt + 90° talons before punching."
+        ],
+        part6: [
+          "<strong>Skipping the Tennis-Ball Freeze Drill:</strong> Never allow beginners on heavy bags with open palm slaps before locking 75°–80° wrist dorsiflexion."
+        ],
+        ask: {
+          topic: "WORKOUT_INJURY",
+          q: "My wrist felt strained when hitting the bag with Fu Jow—did I pull my hand back far enough?",
+          a: "Wrist strain in Fu Jow usually means dorsiflexion dropped under 45° or your fingers stayed loose. Run the 5-second tennis-ball squeeze first, drop the ball while freezing your 75°–80° wrist angle and 90° finger curl, then stamp purely with the bottom carpal heel directly over your forearm bones."
+        }
+      },
+      {
+        techniqueId: "NS-14",
+        category: "BRIDGES",
+        shortName: "Mook Sau",
+        shortSub: "45° Outside Slicing Bridge",
+        gateNumber: 2,
+        lessonNumber: 6,
+        phaseIndex: 3,
+        primaryEngine: "NEURAL_SKILL",
+        minSpaceTier: "TIGHT",
+        contraindicatedInjuries: ["SHOULDER", "ELBOW"],
+        baseDurationSeconds: 150,
+        isometricSeconds: 0,
+        cantoneseTerm: "Mook Sau",
+        cantonesePhonetic: "Mok Sow",
+        hanzi: "木手",
+        title: "Mook Sau (Upper-Outside Gate Slicing Forearm Bridge)",
+        audioLabel: "Audio #5 @ 01:00 — Mook Sau 45° Slicing Wedge",
+        authorities: ["Zatsiorsky", "Wolff", "Hick & Hyman", "Johansson & Flanagan"],
+        tribute: "<strong>Drs. Roland Johansson &amp; J. Randall Flanagan:</strong> Glabrous and forearm mechanoreceptors detect true push vs. empty feint in 70–90 ms—more than twice as fast as visual reaction.",
+        wulfCue: "\"Slice a 45° steel wedge forward through their wrist toward their rear shoulder—never sweep sideways.\"",
+        telemetry: [
+          { label: "Base Dose", val: "150s" },
+          { label: "Wedge Angle", val: "45° Fwd-Out" },
+          { label: "Ring Box", val: "15 cm / 20\"" },
+          { label: "Haptic Loop", val: "70–90 ms" }
+        ],
+        safety: [
+          { joint: "Shoulder & Scaption", alert: true, text: "Keep elbow 1.5 fists from ribs (105°–115° flexion) inside 20\" shoulder ring—ZERO 90° windshield-wiper flare." },
+          { joint: "Forearm Contact", alert: false, text: "Meet with mid-pronated muscular radial belly (middle third), never bony distal wrist styloids." },
+          { joint: "Hip & Spine", alert: false, text: "Lin Siu Dai Da: rear punch fires on the exact same Jee Ng Ma hip snap." }
+        ],
+        part1: [
+          "<strong>45° Oblique Slicing Wedge:</strong> Drive mid-pronated radial/dorsal forearm forward-and-outward at 45° across attacker's outside wrist.",
+          "<strong>20-Inch Shoulder Ring:</strong> Keep elbow 105°–115° flexed (1.5 fists off ribs)—never swing past shoulder boundary.",
+          "<strong>Single-Clap Lin Siu Dai Da:</strong> Simultaneously fire rear Chong Kuen or Ping Choi on the same hip snap (&lt;50 ms delta)."
+        ],
+        part2: [
+          "<strong>cos(45°) Inclined-Plane Deflection:</strong> Shunts incoming linear momentum obliquely while keeping humerus packed safely in scaption.",
+          "<strong>70–90 ms Haptic Radar:</strong> Detects immediately whether opponent commits weight or pulls a feint."
+        ],
+        part3: [
+          "<strong>Outside-Gate Parry-and-Hit:</strong> Instant bridge counter against straight jabs/crosses paired with a 45° C-Step (NS-08) flank entry."
+        ],
+        part4: [
+          "<strong>Weekly Dose:</strong> 15–20 paired Single-Clap (&lt;50 ms) intercepts/side inside physical 20\" agility ring."
+        ],
+        part5: [
+          "<strong>90° Windshield-Wiper Sweep:</strong> Reaches past shoulder and leaves chin wide open to hook feints. <em>Fix:</em> Spear forward 45° toward their ear."
+        ],
+        part6: [
+          "<strong>Enforce 20\" Ring &amp; Single Clap:</strong> Drill with a chest mitt so bridge + counter crack as ONE unified sound rather than pat...pause...thud."
+        ],
+        ask: {
+          topic: "TECHNIQUE_FORM",
+          q: "How far out should my Mook Sau go if someone throws a fast jab—I keep getting tagged by follow-up hooks?",
+          a: "Never sweep 90° past your shoulder like a windshield wiper. Keep your forearm strictly inside your 20-inch shoulder frame and drive forward-and-outward at 45° like a snowplow toward their ear, while your rear Chong Kuen fires on the exact same hip turn (Single-Clap Lin Siu Dai Da)."
+        }
+      },
+      {
+        techniqueId: "NS-15",
+        category: "BRIDGES",
+        shortName: "Long Sau",
+        shortSub: "Lower-Gate Scooping Wave",
+        gateNumber: 3,
+        lessonNumber: 15,
+        phaseIndex: 3,
+        primaryEngine: "NEURAL_SKILL",
+        minSpaceTier: "TIGHT",
+        contraindicatedInjuries: ["SHOULDER", "ELBOW"],
+        baseDurationSeconds: 150,
+        isometricSeconds: 0,
+        cantoneseTerm: "Long Sau",
+        cantonesePhonetic: "Long Sow",
+        hanzi: "浪手",
+        title: "Long Sau (Lower-Gate Scooping Wave Forearm Bridge)",
+        audioLabel: "Audio #5 @ 03:00 — Long Sau Lower-Gate Scoop",
+        authorities: ["Zatsiorsky", "McGill", "Myers"],
+        tribute: "<strong>Dr. Stuart McGill &amp; Dr. Vladimir Zatsiorsky:</strong> Pinning the elbow beside the anterior iliac crest cuts shoulder lever torque by &gt;50%, while vertical hip drop (3–5 cm) keeps the spine upright and jaw protected.",
+        wulfCue: "\"Drop your hips to launch a rising ocean wave under their elbow or ankle—keep your head glued to the glass ceiling.\"",
+        telemetry: [
+          { label: "Base Dose", val: "150s" },
+          { label: "Hip Sink", val: "3–5 cm Drop" },
+          { label: "Torque Cut", val: "> 50% Lever" },
+          { label: "Spine Tilt", val: "0° Upright" }
+        ],
+        safety: [
+          { joint: "Spine & Cervical", alert: true, text: "ZERO forward lumbar bending or head-drop to chase low strikes—sink strictly through knees/hips." },
+          { joint: "Shoulder & Elbow", alert: false, text: "Pin elbow near anterior hip crest; supinate forearm palm-up so rising crane-boom lifts safely." },
+          { joint: "High-Gate Guard", alert: false, text: "Rear guard hand stays glued to cheekbone/Jee Ng Sin against feint-low-to-high hooks." }
+        ],
+        part1: [
+          "<strong>3–5 cm Vertical Hip Drop:</strong> Sink smoothly downward in Jee Ng Ma / Sei Ping Ma with head upright behind rear guard.",
+          "<strong>Supinated Rising Wave:</strong> Arc palm-up forearm smoothly upward from hip crest to chest height with elbow pinned beside torso.",
+          "<strong>Simultaneous High Counter:</strong> Fire vertical Yat Ji Kuen or Chong Kuen as the wave disrupts opponent's base."
+        ],
+        part2: [
+          "<strong>Upward Vertical Vector (F_y):</strong> Lifts underneath incoming elbow or shin to tip attacker's Center of Mass backward.",
+          "<strong>Halved Shoulder Torque:</strong> Keeping elbow pinned close to iliac crest eliminates fragile extended-arm lever collapse."
+        ],
+        part3: [
+          "<strong>Mid-Body Hooks &amp; Round Kicks:</strong> Lifts under shovel hooks, uppercuts, or mid-line kicks (note: below beltline, use Chai Tek NS-21 stomp/check first)."
+        ],
+        part4: [
+          "<strong>Weekly Dose:</strong> 15–20 paired Single-Clap (&lt;50 ms) intercepts/side against body drives while auditing head-height stillness."
+        ],
+        part5: [
+          "<strong>Waist Bowing &amp; Chin Drop:</strong> Folding spine forward hands opponent an instant knee or high cross. <em>Fix:</em> Drop hips 3–5 cm under glass ceiling."
+        ],
+        part6: [
+          "<strong>No Low-Hand Head Chasing:</strong> Remind students to keep head upright and use legs/Chai Tek below the waist instead of reaching down with their spine."
+        ],
+        ask: {
+          topic: "TECHNIQUE_FORM",
+          q: "When I try to scoop a body hook with Long Sau, I feel my upper back rounding forward—how do I fix that?",
+          a: "Keep your head glued to the imaginary 1-inch glass ceiling and your rear guard at your cheekbone. Drop straight down 3–5 cm through your knees/hips instead of bowing your waist, and keep your scooping elbow pinned near your front hip crest."
+        }
+      },
+      {
+        techniqueId: "NS-16",
+        category: "BRIDGES",
+        shortName: "Fan Sau Gin Sau",
+        shortSub: "Rolling Wrist to Chop",
+        gateNumber: 3,
+        lessonNumber: 15,
+        phaseIndex: 3,
+        primaryEngine: "NEURAL_SKILL",
+        minSpaceTier: "TIGHT",
+        contraindicatedInjuries: ["WRIST", "ELBOW"],
+        baseDurationSeconds: 150,
+        isometricSeconds: 0,
+        cantoneseTerm: "Fan Sau Gin Sau",
+        cantonesePhonetic: "Faan Sow Geen Sow",
+        hanzi: "反手切手",
+        title: "Fan Sau Gin Sau (Back-Wrist Clear to Ulnar Cutting Chop)",
+        audioLabel: "Audio #5 @ 05:00 — Fan Sau Gin Sau Rolling Fulcrum",
+        authorities: ["Verkhoshansky", "Zatsiorsky", "Ivry"],
+        tribute: "<strong>Drs. Yuri Verkhoshansky &amp; Vladimir Zatsiorsky:</strong> Converting continuous wrist-roll pronation into a concentrated 6–8 cm² ulnar knife-edge multiplies contact stress (σ = F/A) inside the opponent's 180 ms visual reaction lag.",
+        wulfCue: "\"Roll the steel bar over their wrist without losing skin contact, then cleave straight through their collarbone.\"",
+        telemetry: [
+          { label: "Base Dose", val: "150s" },
+          { label: "Contact", val: "0 mm Air Gap" },
+          { label: "Chop Angle", val: "45° Down-In" },
+          { label: "Blade Area", val: "6–8 cm² Ulnar" }
+        ],
+        safety: [
+          { joint: "Elbow & Shoulder", alert: true, text: "Keep elbow pointed downward along ribcage rail—NEVER chicken-wing elbow outward to 90° abduction." },
+          { joint: "Wrist & Forearm", alert: false, text: "Roll dorsal/radial edge smoothly; align straight neutral ulnar blade on Gin Sau chop." },
+          { joint: "Partner Control", alert: false, text: "Focus-mitt/pad full power on Gin Sau; controlled touch on partner clavicle/carotid in drills." }
+        ],
+        part1: [
+          "<strong>Zero-Gap Fan Sau Roll:</strong> Pronate dorsal wrist/forearm smoothly across opponent's bridging wrist like two meshing gears (0 mm separation).",
+          "<strong>45° Gin Sau Ulnar Cleave:</strong> Whip taut ulnar blade 45° downward-inward into carotid, clavicle, or biceps via crisp Jee Ng Ma hip snap.",
+          "<strong>Rib-Rail Elbow Discipline:</strong> Keep elbow pointed downward toward ribs throughout the roll-to-cleave cycle."
+        ],
+        part2: [
+          "<strong>High Contact Stress (σ = F / A):</strong> Focusing hip-driven speed onto a taut 6–8 cm² ulnar edge multiplies impact pressure without winding back.",
+          "<strong>Tactile Change-Blindness:</strong> Maintaining continuous skin fulcrum denies the opponent a 180 ms visual wind-up signal."
+        ],
+        part3: [
+          "<strong>Clearing Stubborn Guards &amp; Wrist Grabs:</strong> Early Poon Kiu (rolling bridge) seed; strips a two-hand chest shove or stubborn jab frame straight into an open neck/clavicle line."
+        ],
+        part4: [
+          "<strong>Weekly Dose:</strong> 15–20 paired Single-Clap (&lt;50 ms) roll-and-cleave reps/side maintaining unbroken forearm contact."
+        ],
+        part5: [
+          "<strong>12-Inch Wind-Up Gap:</strong> Pulling hand back off their wrist before chopping opens a 180 ms hole. <em>Fix:</em> Pivot directly on their skin.",
+          "<strong>90° Chicken-Wing Elbow:</strong> Strains rotator cuff and weakens cleave. <em>Fix:</em> Keep elbow heavy along ribs."
+        ],
+        part6: [
+          "<strong>Skin-Glue Diagnostic:</strong> Place a slip of paper between wrists—if paper falls before Gin Sau lands, student broke bridge contact."
+        ],
+        ask: {
+          topic: "TECHNIQUE_FORM",
+          q: "Whenever I transition from Fan Sau to Gin Sau chop, my partner punches me mid-switch—how do I stay protected?",
+          a: "Eliminate the air-gap wind-up. Never pull your hand backward off their wrist to load the chop; glue your wrist bone to theirs like two meshing gears and let your Jee Ng Ma hip turn drive the 45° ulnar blade straight through while keeping your elbow pointed down along your ribs."
+        }
+      }
+    ];
+
+    // =========================================================================
+    // STATE & DOM HYDRATION
+    // =========================================================================
+    const urlParams = new URLSearchParams(window.location.search);
+    const isCaptureMode = urlParams.get("capture") === "1";
+
+    const state = {
+      techId: TECH_DATA.some((t) => t.techniqueId === urlParams.get("tech")) ? urlParams.get("tech") : "NS-07",
+      category: "ALL",
+      search: "",
+      playing: !isCaptureMode,
+      layers: { sagittal: true, frontal: true, safety: true },
+      cadence: "4-6",
+      timeSec: 0,
+      lastFrameTs: null,
+      activePart: Number(urlParams.get("part")) || 1,
+      expandAll: false
+    };
+
+    const canvas = document.getElementById("biomechCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const COLORS = {
+      xuan: "#F7F4EC",
+      card: "#FFFDF8",
+      sumi: "#1A1918",
+      muted: "#5C5852",
+      cinnabar: "#B22222",
+      brass: "#C59B27",
+      jade: "#2D6A4F",
+      inkBorder: "#E2DDD2"
+    };
+
+    function getActiveTech() {
+      return TECH_DATA.find((t) => t.techniqueId === state.techId) || TECH_DATA[0];
+    }
+
+    function buildSelectorCards() {
+      const nav = document.getElementById("techSelector");
+      nav.innerHTML = TECH_DATA.map((t) => `
+        <button class="tech-btn" data-tech="${t.techniqueId}" data-cat="${t.category}" type="button">
+          <div class="tech-btn-top"><span class="tech-code">${t.techniqueId}</span><span class="tech-hanzi">${t.hanzi}</span></div>
+          <div class="tech-name">${t.shortName}</div>
+          <div class="tech-sub">${t.shortSub}</div>
+        </button>
+      `).join("");
+
+      nav.querySelectorAll(".tech-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.techId = btn.dataset.tech;
+          state.timeSec = 0;
+          renderAllUI();
+          drawScene(state.timeSec);
+        });
+      });
+    }
+
+    function applyFilter() {
+      const q = state.search.trim().toLowerCase();
+      let visibleCount = 0;
+      document.querySelectorAll(".tech-btn").forEach((btn) => {
+        const t = TECH_DATA.find((item) => item.techniqueId === btn.dataset.tech);
+        const catOk = state.category === "ALL" || t.category === state.category;
+        const haystack = [
+          t.techniqueId, t.title, t.shortName, t.cantoneseTerm, t.cantonesePhonetic,
+          t.hanzi, t.wulfCue, t.authorities.join(" "),
+          t.contraindicatedInjuries.join(" "), t.safety.map((s) => s.joint + " " + s.text).join(" ")
+        ].join(" ").toLowerCase();
+        const textOk = !q || haystack.includes(q);
+        const show = catOk && textOk;
+        btn.classList.toggle("hidden", !show);
+        if (show) visibleCount++;
+      });
+      document.getElementById("emptySearchNote").style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    function renderAllUI() {
+      const t = getActiveTech();
+      applyFilter();
+
+      document.querySelectorAll(".tech-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tech === state.techId);
+      });
+
+      document.getElementById("btnCadence34").classList.toggle("on", state.cadence === "3-4");
+      document.getElementById("btnCadence46").classList.toggle("on", state.cadence === "4-6");
+
+      const engineLabel = t.primaryEngine === "STRUCTURAL_TENDON" ? "STRUCTURAL TENDON" : "NEURAL SKILL";
+      let badges = `<span class="badge gate">${t.techniqueId} • Gate ${t.gateNumber} · L${t.lessonNumber} · P${t.phaseIndex}</span>`;
+      badges += `<span class="badge engine">${engineLabel}</span>`;
+      badges += `<span class="badge">Space: ${t.minSpaceTier}</span>`;
+      if (t.contraindicatedInjuries.length > 0) {
+        badges += `<span class="badge warn">Guardrail: ${t.contraindicatedInjuries.join("/")}</span>`;
+      }
+      document.getElementById("metaBadges").innerHTML = badges;
+
+      document.getElementById("techTitle").textContent = t.title;
+      document.getElementById("cantoneseLine").textContent = `${t.hanzi}  |  ${t.cantoneseTerm} (${t.cantonesePhonetic})  |  Category: ${t.category}`;
+
+      document.getElementById("telemetryGrid").innerHTML = t.telemetry
+        .map((item) => `<div class="tele-box"><div class="tele-label">${item.label}</div><div class="tele-val">${item.val}</div></div>`)
+        .join("");
+
+      document.getElementById("safetyStrip").innerHTML = t.safety
+        .map((s) => `
+          <div class="safety-card ${s.alert ? "joint-alert" : ""}">
+            <div class="safety-card-head">${s.joint}</div>
+            <div>${s.text}</div>
+          </div>
+        `).join("");
+
+      document.getElementById("wulfCueText").textContent = t.wulfCue;
+
+      const fillList = (id, items) => {
+        document.getElementById(id).innerHTML = items.map((li) => `<li>${li}</li>`).join("");
+      };
+      fillList("part1List", t.part1);
+      fillList("part2List", t.part2);
+      fillList("part3List", t.part3);
+      fillList("part4List", t.part4);
+      fillList("part5List", t.part5);
+      fillList("part6List", t.part6);
+
+      document.getElementById("scientistChips").innerHTML = t.authorities
+        .map((a) => `<span class="sci-chip">${a}</span>`)
+        .join("");
+      document.getElementById("tributeBox").innerHTML = t.tribute;
+
+      document.getElementById("askQuestion").textContent = `Student Q: "${t.ask.q}"`;
+      document.getElementById("askAnswer").innerHTML = `<strong>Shifu Grounded Answer:</strong> ${t.ask.a}`;
+      document.getElementById("askRouteMeta").textContent = `Topic: ${t.ask.topic} • Private 1:1 (Guardian-Visible if <18)`;
+
+      document.getElementById("audioRefText").innerHTML = `<strong>${t.audioLabel}</strong>`;
+
+      // Sync active tab
+      document.querySelectorAll(".loop-tab").forEach((el) => el.classList.toggle("active", Number(el.dataset.part) === state.activePart));
+      document.querySelectorAll(".loop-section").forEach((el) => el.classList.toggle("active", Number(el.dataset.part) === state.activePart));
+    }
+
+    // Event Bindings
+    document.getElementById("techSearch").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      applyFilter();
+    });
+
+    document.querySelectorAll(".cat-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        state.category = chip.dataset.cat;
+        document.querySelectorAll(".cat-chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === state.category));
+        applyFilter();
+      });
+    });
+
+    document.getElementById("btnPlayPause").addEventListener("click", () => {
+      state.playing = !state.playing;
+      document.getElementById("btnPlayPause").textContent = state.playing ? "Pause" : "Play";
+      if (state.playing) state.lastFrameTs = null;
+    });
+
+    [["sagittal", "btnLayerSagittal"], ["frontal", "btnLayerFrontal"], ["safety", "btnLayerSafety"]].forEach(([key, id]) => {
+      document.getElementById(id).addEventListener("click", (e) => {
+        state.layers[key] = !state.layers[key];
+        e.currentTarget.classList.toggle("on", state.layers[key]);
+        drawScene(state.timeSec);
+      });
+    });
+
+    document.getElementById("btnCadence34").addEventListener("click", () => {
+      state.cadence = "3-4";
+      state.timeSec = 0;
+      renderAllUI();
+      drawScene(state.timeSec);
+    });
+    document.getElementById("btnCadence46").addEventListener("click", () => {
+      state.cadence = "4-6";
+      state.timeSec = 0;
+      renderAllUI();
+      drawScene(state.timeSec);
+    });
+
+    document.querySelectorAll(".loop-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        state.activePart = Number(tab.dataset.part);
+        state.expandAll = false;
+        document.getElementById("btnExpandAll").classList.remove("on");
+        document.getElementById("btnExpandAll").textContent = "Show All Sections";
+        document.getElementById("drawerBody").classList.remove("show-all");
+        renderAllUI();
+      });
+    });
+
+    document.getElementById("btnExpandAll").addEventListener("click", (e) => {
+      state.expandAll = !state.expandAll;
+      e.currentTarget.classList.toggle("on", state.expandAll);
+      e.currentTarget.textContent = state.expandAll ? "Tabbed View" : "Show All Sections";
+      document.getElementById("drawerBody").classList.toggle("show-all", state.expandAll);
+    });
+
+    document.getElementById("btnCopyAsk").addEventListener("click", async () => {
+      const t = getActiveTech();
+      const btn = document.getElementById("btnCopyAsk");
+      try {
+        if (navigator.clipboard) {
+          await navigator.clipboard.writeText(t.ask.q);
+        }
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy Prompt for /app/ask"; }, 1400);
+      } catch {
+        btn.textContent = "Prompt Ready";
+      }
+    });
+
+    // =========================================================================
+    // DUAL-PLANE CANVAS RENDERER (Sagittal View + Frontal/Planar Inset)
+    // =========================================================================
+    function roundRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.lineTo(x + w - r, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + r);
+      c.lineTo(x + w, y + h - r);
+      c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      c.lineTo(x + r, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - r);
+      c.lineTo(x, y + r);
+      c.quadraticCurveTo(x, y, x + r, y);
+      c.closePath();
+    }
+
+    function getBreathState(tSec) {
+      const inDur = state.cadence === "3-4" ? 3.0 : 4.0;
+      const outDur = state.cadence === "3-4" ? 4.0 : 6.0;
+      const total = inDur + outDur;
+      const local = ((tSec % total) + total) % total;
+      const isInhale = local < inDur;
+      const p = isInhale ? local / inDur : (local - inDur) / outDur;
+      const depth = isInhale ? 0.5 - 0.5 * Math.cos(Math.PI * p) : 0.5 + 0.5 * Math.cos(Math.PI * p);
+      return {
+        inDur, outDur, total, local,
+        cycleProgress: local / total,
+        isInhale,
+        depth,
+        secRemain: isInhale ? (inDur - local) : (total - local)
+      };
+    }
+
+    function drawBadge(x, y, text, borderColor = COLORS.brass, bg = "rgba(255, 253, 248, 0.95)") {
+      ctx.save();
+      ctx.font = "700 9.5px monospace";
+      const w = ctx.measureText(text).width + 10;
+      const h = 16;
+      const bx = Math.max(6, Math.min(514 - w, x - w / 2));
+      const by = Math.max(6, Math.min(494 - h, y - h / 2));
+      roundRect(ctx, bx, by, w, h, 4);
+      ctx.fillStyle = bg;
+      ctx.fill();
+      ctx.strokeStyle = borderColor;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+      ctx.fillStyle = COLORS.sumi;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, bx + w / 2, by + h / 2 + 0.5);
+      ctx.restore();
+    }
+
+    function drawVectorArrow(x1, y1, x2, y2, phase, color = COLORS.cinnabar, label = "", labelPos = null) {
+      ctx.save();
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy) || 1;
+      const ux = dx / len;
+      const uy = dy / len;
+
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = 0.25;
+      ctx.lineWidth = 2.8;
+      ctx.stroke();
+
+      ctx.globalAlpha = 0.92;
+      ctx.setLineDash([8, 6]);
+      ctx.lineDashOffset = -phase * 28;
+      ctx.lineWidth = 2.8;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const bead = phase % 1;
+      ctx.beginPath();
+      ctx.arc(x1 + dx * bead, y1 + dy * bead, 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = COLORS.brass;
+      ctx.fill();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+
+      const head = 8.5;
+      const ang = Math.atan2(dy, dx);
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - head * Math.cos(ang - Math.PI / 6), y2 - head * Math.sin(ang - Math.PI / 6));
+      ctx.lineTo(x2 - head * Math.cos(ang + Math.PI / 6), y2 - head * Math.sin(ang + Math.PI / 6));
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+
+      if (label) {
+        const lx = labelPos ? labelPos.x : (x1 + x2) / 2 + uy * 12;
+        const ly = labelPos ? labelPos.y : (y1 + y2) / 2 - ux * 12;
+        drawBadge(lx, ly, label, color);
+      }
+      ctx.restore();
+    }
+
+    function drawLimb(p1, p2, r1, r2, fill = "rgba(26,25,24,0.12)", sw = 2.2) {
+      const dx = p2.x - p1.x;
+      const dy = p2.y - p1.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len;
+      const ny = dx / len;
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(p1.x + nx * r1, p1.y + ny * r1);
+      ctx.lineTo(p2.x + nx * r2, p2.y + ny * r2);
+      ctx.arc(p2.x, p2.y, r2, Math.atan2(ny, nx), Math.atan2(-ny, -nx), false);
+      ctx.lineTo(p1.x - nx * r1, p1.y - ny * r1);
+      ctx.arc(p1.x, p1.y, r1, Math.atan2(-ny, -nx), Math.atan2(ny, nx), false);
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.strokeStyle = COLORS.sumi;
+      ctx.lineWidth = sw;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawHead(x, y) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(x, y, 13.5, 16, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "#FFFDF8";
+      ctx.fill();
+      ctx.strokeStyle = COLORS.sumi;
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x, y - 3, 13.5, Math.PI * 1.05, Math.PI * 1.95);
+      ctx.fillStyle = COLORS.sumi;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x + 6, y - 1, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawTorso(sX, sY, hX, hY, depth) {
+      ctx.save();
+      const pad = depth * 2;
+      ctx.beginPath();
+      ctx.moveTo(sX - 15 - pad, sY);
+      ctx.lineTo(sX + 15 + pad, sY);
+      ctx.lineTo(hX + 14 + pad * 0.6, hY + 5);
+      ctx.lineTo(hX - 14 - pad * 0.6, hY + 5);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(26,25,24,0.08)";
+      ctx.fill();
+      ctx.strokeStyle = COLORS.sumi;
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+      // Cinnabar sash
+      ctx.fillStyle = COLORS.cinnabar;
+      ctx.fillRect(hX - 15, hY - 2, 30, 7);
+      ctx.strokeRect(hX - 15, hY - 2, 30, 7);
+      ctx.restore();
+    }
+
+    function drawFoot(x, y, angleDeg = 0) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate((angleDeg * Math.PI) / 180);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 14, 6.5, 0, 0, Math.PI * 2);
+      ctx.fillStyle = COLORS.sumi;
+      ctx.fill();
+      ctx.strokeStyle = "#FFFDF8";
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+      [[-8, 0], [6, -3.5], [6, 3.5]].forEach(([px, py]) => {
+        ctx.beginPath();
+        ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = COLORS.brass;
+        ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    function drawFolioBackdrop(t) {
+      ctx.clearRect(0, 0, 520, 500);
+      const grad = ctx.createRadialGradient(200, 230, 20, 220, 240, 300);
+      grad.addColorStop(0, "#FFFDF8");
+      grad.addColorStop(0.7, "#F7F4EC");
+      grad.addColorStop(1, "#EDE6D5");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 520, 500);
+
+      // Primary Sagittal Frame & Vitruvian Arc
+      ctx.save();
+      ctx.strokeStyle = "rgba(197, 155, 39, 0.22)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(170, 248, 154, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // Hanzi Watermark
+      ctx.save();
+      ctx.fillStyle = "rgba(26, 25, 24, 0.06)";
+      ctx.font = "700 36px Georgia, serif";
+      t.hanzi.split("").forEach((ch, idx) => ctx.fillText(ch, 14, 54 + idx * 42));
+      ctx.restore();
+
+      // Header Caption
+      ctx.save();
+      ctx.fillStyle = COLORS.muted;
+      ctx.font = "700 10px monospace";
+      ctx.fillText(`SAGITTAL PLANE · ${t.techniqueId} ${t.cantoneseTerm.toUpperCase()}`, 62, 22);
+      ctx.fillStyle = COLORS.sumi;
+      ctx.font = "700 13px Georgia, serif";
+      ctx.fillText(t.shortName, 62, 39);
+      ctx.restore();
+
+      // Sagittal Mat Floor Line
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(20, 412); ctx.lineTo(324, 412);
+      ctx.strokeStyle = "rgba(92,88,82,0.35)";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Sagittal Animation per Technique
+    function drawSagittalScene(t, breath, pulse) {
+      if (!state.layers.sagittal) return;
+      const id = t.techniqueId;
+      const cx = 166;
+
+      if (id === "NS-07" || id === "NS-08" || id === "NS-09") {
+        // Footwork Sagittal (Constant Ceiling 1" Glass Line + Bow Stance Mechanics)
+        const glide = id === "NS-07" ? Math.sin(pulse * Math.PI * 2) * 18 : 0;
+        const headY = 148;
+        const ceilingY = headY - 22;
+
+        // 1" Constant Ceiling Glass Bar
+        ctx.save();
+        ctx.fillStyle = "rgba(45, 106, 79, 0.12)";
+        ctx.fillRect(36, ceilingY - 7, 272, 7);
+        ctx.strokeStyle = COLORS.jade;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(36, ceilingY); ctx.lineTo(308, ceilingY);
+        ctx.stroke();
+        ctx.restore();
+        drawBadge(172, ceilingY - 14, "1\" Constant Glass Ceiling (0° Bob)", COLORS.jade);
+
+        const rearFoot = { x: cx - 64 + glide * 0.6, y: 406 };
+        const leadFoot = { x: cx + 72 + glide * 0.6, y: 406 };
+        const rearKnee = { x: rearFoot.x + 30, y: 334 };
+        const leadKnee = { x: leadFoot.x - 1, y: 326 };
+        const hip = { x: (rearFoot.x + leadFoot.x) / 2 - 4, y: 266 };
+        const shoulder = { x: hip.x + 3, y: 178 };
+
+        drawLimb({ x: hip.x - 8, y: hip.y }, rearKnee, 13, 10);
+        drawLimb(rearKnee, rearFoot, 10, 7.5);
+        drawLimb({ x: hip.x + 8, y: hip.y }, leadKnee, 13.5, 10.5);
+        drawLimb(leadKnee, leadFoot, 10.5, 7.5);
+
+        const heelLift = id === "NS-09" ? -3 : 0;
+        drawFoot(rearFoot.x, rearFoot.y + heelLift, id === "NS-09" ? -8 : -22);
+        drawFoot(leadFoot.x, leadFoot.y + heelLift, 0);
+
+        drawTorso(shoulder.x, shoulder.y, hip.x, hip.y, breath.depth);
+        drawHead(shoulder.x + 2, headY);
+
+        // Guard arms
+        const elb = { x: shoulder.x + 22, y: shoulder.y + 34 };
+        const hand = { x: elb.x + 36, y: shoulder.y - 6 };
+        drawLimb({ x: shoulder.x + 8, y: shoulder.y + 8 }, elb, 8, 6.5);
+        drawLimb(elb, hand, 6.5, 5.2);
+
+        if (id === "NS-07") {
+          drawVectorArrow(rearFoot.x, 396, leadFoot.x + 28, 396, pulse, COLORS.cinnabar, "8–14\" Chun Bo Glide", { x: 175, y: 428 });
+          drawVectorArrow(hand.x, hand.y, hand.x + 42, hand.y, pulse, COLORS.jade, "Sam Do Sync", { x: 264, y: 156 });
+        } else if (id === "NS-08") {
+          drawVectorArrow(rearFoot.x, 398, leadFoot.x + 14, 398, pulse, COLORS.cinnabar, "2mm Skim (0.3s)", { x: 175, y: 428 });
+          drawVectorArrow(shoulder.x + 10, shoulder.y + 6, hand.x + 40, hand.y - 4, pulse, COLORS.brass, "45° C-Step Counter", { x: 256, y: 152 });
+        } else {
+          drawVectorArrow(rearFoot.x, 408, rearFoot.x - 16, 388, pulse, COLORS.cinnabar, "1mm Heel Unweight", { x: 118, y: 428 });
+          drawVectorArrow(shoulder.x + 8, headY, shoulder.x + 58, headY, pulse, COLORS.jade, "50ms VOR Eye Lead", { x: 256, y: 146 });
+        }
+      } else {
+        // Strikes (NS-10..13) & Bridges (NS-14..16) in Sagittal Jee Ng Ma
+        const rearFoot = { x: cx - 72, y: 406 };
+        const leadFoot = { x: cx + 74, y: 406 };
+        const rearKnee = { x: cx - 36, y: 334 };
+        const leadKnee = { x: cx + 73, y: 326 };
+        const hip = { x: cx - 2, y: 266 };
+        const shoulder = { x: cx + 2, y: 178 };
+        const head = { x: cx + 4, y: 146 };
+
+        drawLimb({ x: hip.x - 8, y: hip.y }, rearKnee, 13, 10);
+        drawLimb(rearKnee, rearFoot, 10, 7.5);
+        drawLimb({ x: hip.x + 8, y: hip.y }, leadKnee, 13.5, 10.5);
+        drawLimb(leadKnee, leadFoot, 10.5, 7.5);
+        drawFoot(rearFoot.x, rearFoot.y, -28);
+        drawFoot(leadFoot.x, leadFoot.y, 0);
+
+        drawTorso(shoulder.x, shoulder.y, hip.x, hip.y, breath.depth);
+        drawHead(head.x, head.y);
+
+        // Rear Ze Dei Lik base drive
+        drawVectorArrow(rearFoot.x, rearFoot.y - 4, hip.x + 6, hip.y + 2, pulse, COLORS.cinnabar, "Ze Dei Lik", { x: 108, y: 342 });
+
+        const ext = 0.5 - 0.5 * Math.cos(pulse * Math.PI * 2); // crisp kinetic whip oscillation
+
+        if (id === "NS-10") {
+          // Ping Choi horizontal corridor + Chau Sau rib pull
+          const pHand = { x: shoulder.x + 30 + ext * 68, y: shoulder.y + 10 };
+          const pElb = { x: shoulder.x + 6 + ext * 26, y: shoulder.y + 32 };
+          drawLimb({ x: shoulder.x + 10, y: shoulder.y + 8 }, pElb, 8.5, 7);
+          drawLimb(pElb, pHand, 7, 5.5);
+          // Fist tip
+          ctx.beginPath(); ctx.arc(pHand.x, pHand.y, 6.5, 0, Math.PI * 2);
+          ctx.fillStyle = COLORS.cinnabar; ctx.fill();
+          drawVectorArrow(shoulder.x + 28, shoulder.y + 10, shoulder.x + 114, shoulder.y + 10, pulse, COLORS.cinnabar, "105ms Whip (Final 15% Spin)", { x: 224, y: 164 });
+          drawVectorArrow(shoulder.x + 20, hip.y - 18, hip.x - 24, hip.y - 18, pulse, COLORS.jade, "Chau Sau Rib Pull", { x: 92, y: 234 });
+        } else if (id === "NS-11") {
+          // Chong Kuen rising supine ramp (15°-30° / 35°-45°)
+          const pElb = { x: shoulder.x + 6 + ext * 20, y: shoulder.y + 42 - ext * 10 };
+          const pHand = { x: shoulder.x + 28 + ext * 60, y: shoulder.y + 34 - ext * 44 };
+          drawLimb({ x: shoulder.x + 8, y: shoulder.y + 10 }, pElb, 8.5, 7);
+          drawLimb(pElb, pHand, 7, 5.5);
+          ctx.beginPath(); ctx.arc(pHand.x, pHand.y, 6.5, 0, Math.PI * 2);
+          ctx.fillStyle = COLORS.brass; ctx.fill();
+          drawVectorArrow(shoulder.x + 18, shoulder.y + 38, shoulder.x + 102, shoulder.y - 12, pulse, COLORS.jade, "15°–45° Rising Ramp (5° Tilt)", { x: 230, y: 150 });
+        } else if (id === "NS-12") {
+          // Yat Ji Kuen vertical parallel strut + 45° sunken elbow
+          const pElb = { x: shoulder.x + 14 + ext * 16, y: shoulder.y + 42 };
+          const pHand = { x: shoulder.x + 36 + ext * 58, y: shoulder.y + 14 };
+          drawLimb({ x: shoulder.x + 10, y: shoulder.y + 8 }, pElb, 8.5, 7);
+          drawLimb(pElb, pHand, 7, 5.5);
+          ctx.fillStyle = COLORS.cinnabar;
+          ctx.fillRect(pHand.x - 4, pHand.y - 8, 8, 16);
+          drawVectorArrow(shoulder.x + 26, shoulder.y + 14, shoulder.x + 108, shoulder.y + 14, pulse, COLORS.cinnabar, "0° Parallel Radius/Ulna", { x: 230, y: 162 });
+          drawBadge(pElb.x + 10, pElb.y + 18, "45° Sunken Elbow", COLORS.brass);
+        } else if (id === "NS-13") {
+          // Fu Jow 75°-80° dorsiflexed carpal palm-heel
+          const pElb = { x: shoulder.x + 14 + ext * 16, y: shoulder.y + 34 };
+          const pHand = { x: shoulder.x + 34 + ext * 58, y: shoulder.y + 4 };
+          drawLimb({ x: shoulder.x + 10, y: shoulder.y + 8 }, pElb, 8.5, 7);
+          drawLimb(pElb, pHand, 7, 5.5);
+          // 80° Dorsiflexed Tiger Claw Palm-Heel
+          ctx.save();
+          ctx.strokeStyle = COLORS.cinnabar; ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(pHand.x, pHand.y + 6);
+          ctx.lineTo(pHand.x + 3, pHand.y - 8);
+          ctx.lineTo(pHand.x + 9, pHand.y - 5);
+          ctx.stroke();
+          ctx.restore();
+          drawVectorArrow(pElb.x, pElb.y, pHand.x + 22, pHand.y - 6, pulse, COLORS.cinnabar, "75°–80° Dai Jeung Heel", { x: 236, y: 146 });
+        } else if (id === "NS-14") {
+          // Mook Sau 45° forward slicing wedge
+          const bElb = { x: shoulder.x + 26, y: shoulder.y + 28 };
+          const bHand = { x: bElb.x + 38, y: shoulder.y - 12 };
+          drawLimb({ x: shoulder.x + 10, y: shoulder.y + 8 }, bElb, 8.5, 7);
+          drawLimb(bElb, bHand, 7, 5.5);
+          drawVectorArrow(bElb.x, bElb.y, bHand.x + 24, bHand.y - 14, pulse, COLORS.cinnabar, "45° Slicing Wedge", { x: 242, y: 144 });
+          drawVectorArrow(shoulder.x + 12, shoulder.y + 22, shoulder.x + 96, shoulder.y + 22, pulse, COLORS.jade, "Simult. Rear Strike", { x: 244, y: 216 });
+        } else if (id === "NS-15") {
+          // Long Sau 3-5cm hip drop + rising scooping wave
+          const drop = Math.sin(pulse * Math.PI * 2) * 5;
+          const bElb = { x: hip.x + 12, y: hip.y - 12 + drop };
+          const bHand = { x: bElb.x + 56, y: shoulder.y + 28 - ext * 26 };
+          drawLimb({ x: shoulder.x + 10, y: shoulder.y + 8 }, bElb, 8.5, 7);
+          drawLimb(bElb, bHand, 7, 5.5);
+          drawVectorArrow(hip.x - 28, hip.y - 14, hip.x - 28, hip.y + 22, pulse, COLORS.brass, "3–5cm Hip Drop", { x: 92, y: 244 });
+          drawVectorArrow(bElb.x + 10, bElb.y, bHand.x + 16, bHand.y - 16, pulse, COLORS.jade, "Rising Wave Scoop", { x: 248, y: 174 });
+        } else if (id === "NS-16") {
+          // Fan Sau roll -> Gin Sau 45° ulnar chop
+          const bElb = { x: shoulder.x + 22, y: shoulder.y + 34 };
+          const bHand = { x: bElb.x + 48, y: shoulder.y + 2 + ext * 18 };
+          drawLimb({ x: shoulder.x + 10, y: shoulder.y + 8 }, bElb, 8.5, 7);
+          drawLimb(bElb, bHand, 7, 5.5);
+          drawVectorArrow(bHand.x - 10, bHand.y - 24, bHand.x + 18, bHand.y + 20, pulse, COLORS.cinnabar, "45° Ulnar Gin Sau Cleave", { x: 238, y: 152 });
+          drawBadge(bElb.x + 28, bElb.y + 22, "0mm Skin Fulcrum", COLORS.jade);
+        }
+      }
+    }
+
+    // Frontal / Overhead Plan View Inset (Right Side of Canvas)
+    function drawFrontalPlanInset(t, breath, pulse) {
+      if (!state.layers.frontal) return;
+      const bx = 336;
+      const by = 132;
+      const bw = 172;
+      const bh = 258;
+      const cx = bx + bw / 2;
+      const cy = by + bh / 2 + 6;
+
+      ctx.save();
+      roundRect(ctx, bx, by, bw, bh, 11);
+      ctx.fillStyle = "rgba(255, 253, 248, 0.94)";
+      ctx.fill();
+      ctx.strokeStyle = COLORS.inkBorder;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      ctx.fillStyle = COLORS.cinnabar;
+      ctx.font = "700 9.5px monospace";
+      ctx.textAlign = "center";
+      const isPlan = ["NS-07", "NS-08", "NS-09"].includes(t.techniqueId);
+      ctx.fillText(isPlan ? "OVERHEAD FOOT PLAN" : "FRONTAL 4-GATE PLANE", cx, by + 16);
+      ctx.strokeStyle = "rgba(226,221,210,0.8)";
+      ctx.beginPath();
+      ctx.moveTo(bx + 12, by + 24); ctx.lineTo(bx + bw - 12, by + 24);
+      ctx.stroke();
+
+      if (t.techniqueId === "NS-07") {
+        // Bird's eye parallel railroad rails
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = COLORS.muted;
+        ctx.beginPath();
+        ctx.moveTo(cx - 24, by + 40); ctx.lineTo(cx - 24, by + bh - 28);
+        ctx.moveTo(cx + 24, by + 40); ctx.lineTo(cx + 24, by + bh - 28);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        const stepOff = Math.sin(pulse * Math.PI * 2) * 16;
+        drawFoot(cx - 24, cy + 36 + stepOff, -90);
+        drawFoot(cx + 24, cy - 28 + stepOff, -90);
+        drawVectorArrow(cx + 24, cy - 36, cx + 24, by + 44, pulse, COLORS.cinnabar);
+        drawBadge(cx, by + bh - 16, "1.0× Rails · No Heel-Click", COLORS.jade);
+      } else if (t.techniqueId === "NS-08") {
+        // Bird's eye 45° Crescent C-Step around opponent foot
+        ctx.beginPath();
+        ctx.arc(cx + 12, cy - 34, 11, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(178,34,34,0.16)";
+        ctx.fill();
+        ctx.strokeStyle = COLORS.cinnabar;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.fillStyle = COLORS.cinnabar;
+        ctx.font = "700 8.5px monospace";
+        ctx.fillText("OPP LEAD", cx + 12, cy - 52);
+
+        // Crescent C-arc
+        ctx.beginPath();
+        ctx.moveTo(cx - 18, cy + 56);
+        ctx.quadraticCurveTo(cx + 8, cy + 28, cx + 44, cy - 8);
+        ctx.strokeStyle = COLORS.brass;
+        ctx.lineWidth = 2.4;
+        ctx.setLineDash([5, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawFoot(cx - 22, cy + 54, -90);
+        drawFoot(cx + 46, cy - 10, -55);
+        drawBadge(cx, by + bh - 16, "45° Blind-Spot Plant", COLORS.brass);
+      } else if (t.techniqueId === "NS-09") {
+        // Compass 90/180 Turntable Circle
+        ctx.beginPath();
+        ctx.arc(cx, cy, 48, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(197, 155, 39, 0.55)";
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        const spin = pulse * Math.PI * 0.5;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(spin);
+        drawFoot(-24, 0, -90);
+        drawFoot(24, 0, -90);
+        ctx.restore();
+        drawVectorArrow(cx - 46, cy - 36, cx + 46, cy - 36, pulse, COLORS.jade);
+        drawBadge(cx, by + bh - 16, "Paper-Plate Ball Spin", COLORS.jade);
+      } else {
+        // Frontal 20-Inch Shoulder Box + Jee Ng Sin Centerline
+        ctx.strokeStyle = "rgba(178, 34, 34, 0.45)";
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([4, 3]);
+        ctx.strokeRect(cx - 44, cy - 62, 88, 124);
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 66); ctx.lineTo(cx, cy + 66); // Jee Ng Sin
+        ctx.moveTo(cx - 44, cy); ctx.lineTo(cx + 44, cy);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = COLORS.muted;
+        ctx.font = "700 8px monospace";
+        ctx.fillText("20\" BOX · JEE NG SIN", cx, cy - 70);
+
+        if (["NS-10", "NS-11", "NS-12", "NS-13"].includes(t.techniqueId)) {
+          // Strike trajectory into centerline + Chau Sau lateral couple
+          ctx.beginPath();
+          ctx.arc(cx, cy - 18, 14, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(178,34,34,0.16)";
+          ctx.fill();
+          ctx.strokeStyle = COLORS.cinnabar;
+          ctx.stroke();
+          drawVectorArrow(cx + 28, cy + 44, cx + 2, cy - 12, pulse, COLORS.cinnabar);
+          drawVectorArrow(cx - 26, cy - 6, cx - 38, cy + 42, pulse, COLORS.jade);
+          drawBadge(cx, by + bh - 16, t.techniqueId === "NS-13" ? "Dai Jeung Carpal Target" : "Centerline Rifle Track", COLORS.cinnabar);
+        } else {
+          // Frontal Bridges (Mook, Long, Fan/Gin)
+          if (t.techniqueId === "NS-14") {
+            drawVectorArrow(cx - 10, cy + 16, cx + 38, cy - 34, pulse, COLORS.cinnabar);
+            drawVectorArrow(cx - 28, cy + 28, cx, cy - 12, pulse, COLORS.jade);
+            drawBadge(cx, by + bh - 16, "45° Out Inside 20\" Ring", COLORS.cinnabar);
+          } else if (t.techniqueId === "NS-15") {
+            drawVectorArrow(cx - 16, cy + 48, cx - 6, cy - 18, pulse, COLORS.jade);
+            drawBadge(cx, by + bh - 16, "Hip-Crest Wave Scoop", COLORS.jade);
+          } else {
+            drawVectorArrow(cx - 24, cy - 10, cx + 10, cy - 26, pulse, COLORS.brass);
+            drawVectorArrow(cx + 10, cy - 26, cx - 18, cy + 26, pulse, COLORS.cinnabar);
+            drawBadge(cx, by + bh - 16, "Mesh Roll -> 45° Cleave", COLORS.cinnabar);
+          }
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawBreathHUD(breath) {
+      const bx = 336;
+      const bw = 172;
+      const ringX = bx + 44;
+      const cy = 66;
+      const r = 34;
+      const textX = bx + 84;
+      ctx.save();
+      roundRect(ctx, bx, 12, bw, 108, 11);
+      ctx.fillStyle = "rgba(255, 253, 248, 0.95)";
+      ctx.fill();
+      ctx.strokeStyle = COLORS.inkBorder;
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(ringX, cy, 11 + breath.depth * 12, 0, Math.PI * 2);
+      ctx.fillStyle = breath.isInhale ? "rgba(197, 155, 39, 0.22)" : "rgba(45, 106, 79, 0.22)";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(ringX, cy, r - 6, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(226,221,210,0.9)";
+      ctx.lineWidth = 4.5;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(ringX, cy, r - 6, -Math.PI / 2, -Math.PI / 2 + breath.cycleProgress * Math.PI * 2);
+      ctx.strokeStyle = breath.isInhale ? COLORS.brass : COLORS.jade;
+      ctx.lineWidth = 4.5;
+      ctx.lineCap = "round";
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = breath.isInhale ? "#8A5A00" : COLORS.jade;
+      ctx.font = "700 8.5px monospace";
+      ctx.fillText(breath.isInhale ? "INHALE" : "EXHALE", ringX, cy - 5);
+      ctx.fillStyle = COLORS.sumi;
+      ctx.font = "700 13px monospace";
+      ctx.fillText(`${breath.secRemain.toFixed(1)}s`, ringX, cy + 10);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = COLORS.sumi;
+      ctx.font = "700 9.5px monospace";
+      ctx.fillText(`${breath.inDur}s : ${breath.outDur}s`, textX, cy - 12);
+      ctx.fillStyle = COLORS.muted;
+      ctx.font = "600 8.5px monospace";
+      ctx.fillText("Open-Glottis", textX, cy + 3);
+      ctx.fillText("Zero Valsalva", textX, cy + 15);
+      ctx.fillStyle = COLORS.cinnabar;
+      ctx.fillText("Soft Jaw Cue", textX, cy + 28);
+      ctx.restore();
+    }
+
+    function drawCanvasSafetyFooter(t) {
+      if (!state.layers.safety) return;
+      ctx.save();
+      roundRect(ctx, 14, 444, 494, 44, 8);
+      ctx.fillStyle = "rgba(255, 253, 248, 0.94)";
+      ctx.fill();
+      ctx.strokeStyle = COLORS.inkBorder;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      ctx.fillStyle = COLORS.cinnabar;
+      ctx.font = "700 9px monospace";
+      ctx.textAlign = "left";
+      const warnTag = t.contraindicatedInjuries.length ? `GUARDRAIL [${t.contraindicatedInjuries.join("/")}]` : "JOINT SAFETY LOCK";
+      ctx.fillText(warnTag, 24, 460);
+
+      ctx.fillStyle = COLORS.sumi;
+      ctx.font = "600 9.5px sans-serif";
+      const line1 = t.safety[0].text.slice(0, 82) + (t.safety[0].text.length > 82 ? "…" : "");
+      ctx.fillText(line1, 24, 476);
+      ctx.restore();
+    }
+
+    function drawScene(tSec) {
+      const t = getActiveTech();
+      const breath = getBreathState(tSec);
+      const pulse = (tSec / 1.75) % 1;
+
+      drawFolioBackdrop(t);
+      drawSagittalScene(t, breath, pulse);
+      drawFrontalPlanInset(t, breath, pulse);
+      drawBreathHUD(breath);
+      drawCanvasSafetyFooter(t);
+    }
+
+    function setupCanvasResolution() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = 520 * dpr;
+      canvas.height = 500 * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function animate(ts) {
+      if (state.playing) {
+        if (state.lastFrameTs === null) state.lastFrameTs = ts;
+        const dt = Math.min(0.1, (ts - state.lastFrameTs) / 1000);
+        state.lastFrameTs = ts;
+        state.timeSec += dt;
+        drawScene(state.timeSec);
+      }
+      window.requestAnimationFrame(animate);
+    }
+
+    window.__setStateForVerify = (techId, partNum = 1, tSec = 1.2) => {
+      if (TECH_DATA.some((t) => t.techniqueId === techId)) state.techId = techId;
+      state.activePart = partNum;
+      state.playing = false;
+      state.timeSec = tSec;
+      renderAllUI();
+      drawScene(tSec);
+    };
+
+    setupCanvasResolution();
+    buildSelectorCards();
+    renderAllUI();
+    drawScene(0);
+    if (!isCaptureMode) {
+      window.requestAnimationFrame(animate);
+    }
+  </script>
+</body>
+</html>

@@ -1,10 +1,14 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { BookOpen, Dumbbell, LogOut, MessageSquare, ShieldCheck, Users, Video } from 'lucide-react';
+import { BookOpen, BookText, Compass, Dumbbell, LogOut, MessageSquare, ShieldCheck, Users, Video } from 'lucide-react';
 import { createSupabaseBrowserClient } from '@/lib/supabase/client';
 import AudioMiniPlayer from '@/components/AudioMiniPlayer';
+import HelpBubble from '@/components/HelpBubble';
+import WebsiteTourOverlay from '@/components/WebsiteTourOverlay';
+import { HELP_BUBBLES, WELCOME_COPY } from '@/lib/tutorialCopy';
 
 interface NavShellProps {
   displayName: string;
@@ -21,6 +25,7 @@ export default function NavShell({
 }: NavShellProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const [tourOpen, setTourOpen] = useState(false);
 
   async function handleSignOut() {
     const supabase = createSupabaseBrowserClient();
@@ -31,6 +36,7 @@ export default function NavShell({
   const studentLinks = [
     { href: '/app/today', label: 'Today', icon: Dumbbell },
     { href: '/app/curriculum', label: 'Curriculum', icon: BookOpen },
+    { href: '/app/book', label: 'Vol 1 Book', icon: BookText },
     { href: '/app/ask', label: 'Ask Shifu', icon: MessageSquare },
   ];
 
@@ -97,6 +103,23 @@ export default function NavShell({
                 );
               })}
 
+            <div className="flex items-center">
+              <button
+                type="button"
+                onClick={() => setTourOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-inkborder bg-xuan px-2.5 py-2 text-xs font-semibold text-sumi transition hover:border-cinnabar/50 hover:bg-white"
+              >
+                <Compass className="h-4 w-4 text-cinnabar" />
+                <span className="hidden sm:inline">{WELCOME_COPY.navLabel}</span>
+                <span className="sm:hidden">Tour</span>
+              </button>
+              <HelpBubble
+                title={WELCOME_COPY.navLabel}
+                text={HELP_BUBBLES.navShell.welcomeTourButton}
+                align="right"
+              />
+            </div>
+
             <div className="hidden items-center gap-1.5 pl-2 text-xs text-sumi-muted md:flex">
               <ShieldCheck className="h-4 w-4 text-jade" />
               <span>{displayName}</span>
@@ -117,6 +140,7 @@ export default function NavShell({
       <main className="mx-auto max-w-5xl px-4 py-6">{children}</main>
 
       <AudioMiniPlayer />
+      <WebsiteTourOverlay open={tourOpen} onClose={() => setTourOpen(false)} />
     </div>
   );
 }

@@ -4,14 +4,17 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   AlertTriangle,
+  BookOpen,
   CheckCircle2,
   Headphones,
+  ListChecks,
   Pause,
   Play,
   RefreshCw,
   SkipForward,
   Wind,
 } from 'lucide-react';
+import TechniqueBiomechButton from '@/components/TechniqueBiomechButton';
 import type { GeneratedWorkout, WorkoutBlock } from '@/engine/types';
 
 interface WorkoutPlayerProps {
@@ -22,13 +25,23 @@ interface WorkoutPlayerProps {
 }
 
 const PHASE_NAMES: Record<number, string> = {
-  1: 'Phase 1: Joint Prep & Vagal Breathwork',
-  2: 'Phase 2: Neural Footwork & Coordination',
-  3: 'Phase 3: Stance & Structural Isometrics',
-  4: 'Phase 4: Strike, Bridge & Taolu Synthesis',
-  5: 'Phase 5: Power & Bone Loading (Da Sam Sing)',
-  6: 'Phase 6: Metabolic Conditioning',
-  7: 'Phase 7: PNF CRAC & 1:2 Vagal Recovery',
+  1: 'Phase 1: Salute, Joint CARs & Ukemi Warm-Up',
+  2: 'Phase 2: Rooted Stances & Spatial Footwork',
+  3: 'Phase 3: Strikes, Bridges & Southern Kicks',
+  4: 'Phase 4: Haptics, Pad Engines & Intercept Combos',
+  5: 'Phase 5: Classical Taolu (Lau Gar Kuen)',
+  6: 'Phase 6: Osteogenic Bone, Bag & Core Armor',
+  7: 'Phase 7: Warm PNF CRAC & 1:2 Vagal Recovery',
+};
+
+const PHASE_SHORT: Record<number, string> = {
+  1: 'Warm-Up',
+  2: 'Stances',
+  3: 'Strikes & Bridges',
+  4: 'Combos',
+  5: 'Taolu',
+  6: 'Conditioning',
+  7: 'PNF & Vagal',
 };
 
 export default function WorkoutPlayerClient({
@@ -64,11 +77,26 @@ export default function WorkoutPlayerClient({
 
   const blocks = workout.blocks ?? [];
   const currentBlock: WorkoutBlock | undefined = blocks[activeIndex];
+  const totalScheduledMinutes = Math.round(
+    blocks.reduce((sum, blk) => sum + blk.targetSeconds, 0) / 60
+  );
 
   const scheduledPhases = useMemo(
     () => Array.from(new Set(blocks.map((b) => b.phaseIndex))).sort((a, b) => a - b),
     [blocks]
   );
+  const blocksByPhase = useMemo(() => {
+    const groups: Array<{ phaseIndex: number; items: WorkoutBlock[]; totalMin: number }> = [];
+    for (const p of scheduledPhases) {
+      const items = blocks.filter((b) => b.phaseIndex === p);
+      const totalMin = Math.max(
+        1,
+        Math.round(items.reduce((s, b) => s + b.targetSeconds, 0) / 60)
+      );
+      groups.push({ phaseIndex: p, items, totalMin });
+    }
+    return groups;
+  }, [blocks, scheduledPhases]);
   const completionPct = useMemo(() => {
     if (scheduledPhases.length === 0) return 0;
     return Math.round((checkedPhases.length / scheduledPhases.length) * 100);
@@ -231,37 +259,100 @@ export default function WorkoutPlayerClient({
       {/* Top Mode Toggle & Safety Banners */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-sumi-muted">
-            {workout.effectiveDurationMinutes}-Min Session • {checkedPhases.length}/
-            {scheduledPhases.length} Phases ({completionPct}%)
-          </p>
+          <div className="flex items-center gap-1">
+            <p className="text-xs font-semibold uppercase tracking-wide text-sumi-muted">
+              Full {scheduledPhases.length}-Phase Workout ({totalScheduledMinutes || workout.effectiveDurationMinutes}m •{' '}
+              {blocks.length} Drills) • {checkedPhases.length}/{scheduledPhases.length} Phases ({completionPct}%)
+            </p>
+            <HelpBubble
+              title="Session Progress"
+              text={HELP_BUBBLES.workoutSession.sessionHeaderProgress}
+            />
+          </div>
           <h1 className="font-serif text-xl font-bold">Hung Gar Training Session</h1>
         </div>
 
-        <div className="flex rounded-lg border border-inkborder bg-xuan-card p-1 text-xs font-semibold">
-          <button
-            type="button"
-            onClick={() => setMode('MODE_A')}
-            className={`rounded-md px-3 py-1.5 ${
-              mode === 'MODE_A' ? 'bg-sumi-ebony text-xuan-card' : 'text-sumi-muted'
-            }`}
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/app/book"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-inkborder bg-xuan-card px-3 py-1.5 text-xs font-semibold text-sumi hover:bg-xuan"
           >
-            Mode A: Timer
-          </button>
-          <button
-            type="button"
-            onClick={() => setMode('MODE_B')}
-            className={`rounded-md px-3 py-1.5 ${
-              mode === 'MODE_B' ? 'bg-cinnabar text-xuan-card' : 'text-sumi-muted'
-            }`}
-          >
-            Mode B: Card
-          </button>
+            <BookOpen className="h-3.5 w-3.5 text-cinnabar" />
+            <span>Vol 1 Book</span>
+          </Link>
+          <div className="flex items-center gap-1">
+            <div className="flex rounded-lg border border-inkborder bg-xuan-card p-1 text-xs font-semibold">
+              <button
+                type="button"
+                onClick={() => setMode('MODE_A')}
+                className={`rounded-md px-3 py-1.5 ${
+                  mode === 'MODE_A' ? 'bg-sumi-ebony text-xuan-card' : 'text-sumi-muted'
+                }`}
+              >
+                Mode A: Timer
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode('MODE_B')}
+                className={`rounded-md px-3 py-1.5 ${
+                  mode === 'MODE_B' ? 'bg-cinnabar text-xuan-card' : 'text-sumi-muted'
+                }`}
+              >
+                Mode B: Card
+              </button>
+            </div>
+            <HelpBubble
+              title="Mode A / Mode B Toggle"
+              text={HELP_BUBBLES.workoutSession.modeToggle}
+              align="right"
+            />
+          </div>
         </div>
+      </div>
+
+      {/* 7-Phase Overview Pills */}
+      <div className="flex flex-wrap gap-1.5">
+        {blocksByPhase.map((grp) => {
+          const done = checkedPhases.includes(grp.phaseIndex);
+          const isCurrent = currentBlock?.phaseIndex === grp.phaseIndex;
+          return (
+            <button
+              key={grp.phaseIndex}
+              type="button"
+              onClick={() => {
+                const idx = blocks.findIndex((b) => b.phaseIndex === grp.phaseIndex);
+                if (idx >= 0) {
+                  setActiveIndex(idx);
+                  setSecondsLeft(blocks[idx].targetSeconds);
+                }
+              }}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${
+                done
+                  ? 'border-jade/50 bg-jade/15 text-jade'
+                  : isCurrent && mode === 'MODE_A'
+                  ? 'border-cinnabar bg-cinnabar text-xuan-card'
+                  : 'border-inkborder bg-xuan-card text-sumi-muted hover:border-sumi-muted'
+              }`}
+            >
+              <span>P{grp.phaseIndex}: {PHASE_SHORT[grp.phaseIndex] || `Phase ${grp.phaseIndex}`}</span>
+              <span className="font-mono opacity-80">{grp.totalMin}m</span>
+            </button>
+          );
+        })}
       </div>
 
       {workout.safetyBanners.length > 0 && (
         <div className="space-y-1.5 rounded-lg border border-brass/50 bg-brass/10 p-3 text-xs text-sumi">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-semibold uppercase tracking-wide text-cinnabar">
+              Active Safety Adjustments
+            </span>
+            <HelpBubble
+              title="Safety Adjustments"
+              text={HELP_BUBBLES.workoutSession.safetyBanners}
+              align="right"
+            />
+          </div>
           {workout.safetyBanners.map((banner, i) => (
             <p key={i} className="flex items-center gap-2">
               <AlertTriangle className="h-4 w-4 shrink-0 text-cinnabar" />
@@ -277,181 +368,303 @@ export default function WorkoutPlayerClient({
         </p>
       )}
 
-      {/* MODE A: Dark Sumi Ebony Guided Player */}
+      {/* MODE A: Dark Sumi Ebony Guided Player + Full Workout Roadmap */}
       {mode === 'MODE_A' && currentBlock && (
-        <div className="rounded-2xl bg-sumi-ebony p-6 text-xuan-card shadow-lg">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-brass">
-              {PHASE_NAMES[currentBlock.phaseIndex] || `Phase ${currentBlock.phaseIndex}`}
-            </span>
-            <span className="font-mono text-xs text-xuan-card/70">
-              Block {activeIndex + 1} / {blocks.length}
-            </span>
-          </div>
-
-          <div className="my-5 flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <p className="font-mono text-xs text-brass">{currentBlock.techniqueId}</p>
-              <h2 className="font-serif text-2xl font-bold">{currentBlock.title}</h2>
-              <p className="mt-1 text-xs text-xuan-card/75">
-                {currentBlock.prescription.cadenceNote}
-                {currentBlock.prescription.isometricHoldSec
-                  ? ` • Hold <= ${currentBlock.prescription.isometricHoldSec}s`
-                  : ''}
-                {currentBlock.prescription.daSamSingCycles
-                  ? ` • ${currentBlock.prescription.daSamSingCycles} cycles`
-                  : ''}
-              </p>
-            </div>
-
-            <div className="text-right">
-              <p className="font-mono text-4xl font-bold tracking-tight text-xuan-card">
-                {formatClock(secondsLeft)}
-              </p>
-            </div>
-          </div>
-
-          {/* Day-1 AUDIO_CUE_CARD Fallback (Zero Broken <video> Placeholders) */}
-          <div className="rounded-xl border border-white/15 bg-sumi p-4">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-brass">
-              Form &amp; Execution Cues
-            </p>
-            <ul className="list-disc space-y-1 pl-5 text-sm text-xuan-card/90">
-              {currentBlock.cueSummary.map((cue, i) => (
-                <li key={i}>{cue}</li>
-              ))}
-            </ul>
-            <button
-              type="button"
-              onClick={() =>
-                playAudioCue(
-                  currentBlock.fallbackAudioRef.overviewId,
-                  currentBlock.fallbackAudioRef.startSec
-                )
-              }
-              className="mt-3 inline-flex items-center gap-2 rounded-lg border border-brass/40 px-3 py-1.5 text-xs font-semibold text-brass hover:bg-white/5"
-            >
-              <Headphones className="h-3.5 w-3.5" />
-              <span>Play {currentBlock.fallbackAudioRef.label}</span>
-            </button>
-          </div>
-
-          {/* 1:2 Breathing Pacer */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-black/25 px-4 py-3">
-            <div className="flex items-center gap-2.5">
-              <Wind className={`h-5 w-5 ${breathTick < 4 ? 'text-jade' : 'text-brass'}`} />
-              <span className="text-xs font-semibold uppercase tracking-wide">
-                1:2 Breathing Pacer:{' '}
-                {breathPacerOn
-                  ? breathTick < 4
-                    ? `INHALE (${4 - breathTick}s)`
-                    : `EXHALE (${12 - breathTick}s)`
-                  : 'OFF'}
+        <div className="grid gap-5 lg:grid-cols-[1.35fr,0.95fr]">
+          <div className="rounded-2xl bg-sumi-ebony p-6 text-xuan-card shadow-lg">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+              <span className="text-xs font-semibold uppercase tracking-wider text-brass">
+                {PHASE_NAMES[currentBlock.phaseIndex] || `Phase ${currentBlock.phaseIndex}`}
+              </span>
+              <span className="font-mono text-xs text-xuan-card/70">
+                Block {activeIndex + 1} / {blocks.length}
               </span>
             </div>
-            <button
-              type="button"
-              onClick={() => setBreathPacerOn(!breathPacerOn)}
-              className="text-xs underline text-xuan-card/70"
-            >
-              {breathPacerOn ? 'Mute Pacer' : 'Enable Pacer'}
-            </button>
-          </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => setRunning(!running)}
-                className="qmma-btn-primary gap-2"
-              >
-                {running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-                <span>{running ? 'Pause' : 'Begin Timer'}</span>
-              </button>
+            <div className="my-5 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p className="font-mono text-xs text-brass">{currentBlock.techniqueId}</p>
+                <h2 className="font-serif text-2xl font-bold">{currentBlock.title}</h2>
+                <p className="mt-1 text-xs text-xuan-card/75">
+                  {currentBlock.prescription.cadenceNote}
+                  {currentBlock.prescription.isometricHoldSec
+                    ? ` • Hold <= ${currentBlock.prescription.isometricHoldSec}s`
+                    : ''}
+                  {currentBlock.prescription.daSamSingCycles
+                    ? ` • ${currentBlock.prescription.daSamSingCycles} cycles`
+                    : ''}
+                </p>
+              </div>
 
-              {currentBlock.swapEligible && (
-                <button
-                  type="button"
-                  disabled={swappingBlockId === currentBlock.blockId}
-                  onClick={() => void handleSwapDrill(currentBlock.blockId)}
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-white/20 px-4 py-2 text-xs font-semibold text-xuan-card hover:bg-white/10"
+              <div className="text-right">
+                <p
+                  className={`font-mono text-4xl font-bold tracking-tight ${
+                    secondsLeft === 0 ? 'text-jade' : 'text-xuan-card'
+                  }`}
                 >
-                  <RefreshCw className="h-3.5 w-3.5" />
-                  <span>{swappingBlockId === currentBlock.blockId ? 'Swapping...' : 'Swap Drill'}</span>
-                </button>
-              )}
+                  {formatClock(secondsLeft)}
+                </p>
+                {secondsLeft === 0 && (
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-jade">
+                    Block timer complete
+                  </p>
+                )}
+              </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => advanceBlock(true)}
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-jade px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
-            >
-              <SkipForward className="h-4 w-4" />
-              <span>{activeIndex + 1 < blocks.length ? 'Done & Next Block' : 'Check Final Phase'}</span>
-            </button>
+            {/* Day-1 AUDIO_CUE_CARD Fallback (Zero Broken <video> Placeholders) */}
+            <div className="rounded-xl border border-white/15 bg-sumi p-4">
+              <div className="mb-2 flex items-center gap-1">
+                <p className="text-xs font-semibold uppercase tracking-wider text-brass">
+                  Form &amp; Execution Cues
+                </p>
+                <HelpBubble
+                  title="Form & Execution Cues"
+                  text={HELP_BUBBLES.workoutSession.formExecutionCues}
+                  variant="dark"
+                />
+              </div>
+              <ul className="list-disc space-y-1 pl-5 text-sm text-xuan-card/90">
+                {currentBlock.cueSummary.map((cue, i) => (
+                  <li key={i}>{cue}</li>
+                ))}
+              </ul>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    playAudioCue(
+                      currentBlock.fallbackAudioRef.overviewId,
+                      currentBlock.fallbackAudioRef.startSec
+                    )
+                  }
+                  className="inline-flex items-center gap-2 rounded-lg border border-brass/40 px-3 py-1.5 text-xs font-semibold text-brass hover:bg-white/5"
+                >
+                  <Headphones className="h-3.5 w-3.5" />
+                  <span>Play {currentBlock.fallbackAudioRef.label}</span>
+                </button>
+                <TechniqueBiomechButton
+                  code={currentBlock.techniqueId}
+                  title={currentBlock.title}
+                  compact={false}
+                />
+              </div>
+            </div>
+
+            {/* 1:2 Breathing Pacer */}
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-black/25 px-4 py-3">
+              <div className="flex items-center gap-2">
+                <Wind className={`h-5 w-5 ${breathTick < 4 ? 'text-jade' : 'text-brass'}`} />
+                <span className="text-xs font-semibold uppercase tracking-wide">
+                  1:2 Breathing Pacer:{' '}
+                  {breathPacerOn
+                    ? breathTick < 4
+                      ? `INHALE (${4 - breathTick}s)`
+                      : `EXHALE (${12 - breathTick}s)`
+                    : 'OFF'}
+                </span>
+                <HelpBubble
+                  title="1:2 Breathing Pacer"
+                  text={HELP_BUBBLES.workoutSession.breathingPacer}
+                  variant="dark"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => setBreathPacerOn(!breathPacerOn)}
+                className="text-xs underline text-xuan-card/70"
+              >
+                {breathPacerOn ? 'Mute Pacer' : 'Enable Pacer'}
+              </button>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setRunning(!running)}
+                  className="qmma-btn-primary gap-2"
+                >
+                  {running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                  <span>{running ? 'Pause' : 'Begin Timer'}</span>
+                </button>
+
+                {currentBlock.swapEligible && (
+                  <div className="inline-flex items-center gap-1">
+                    <button
+                      type="button"
+                      disabled={swappingBlockId === currentBlock.blockId}
+                      onClick={() => void handleSwapDrill(currentBlock.blockId)}
+                      className="inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-white/20 px-4 py-2 text-xs font-semibold text-xuan-card hover:bg-white/10"
+                    >
+                      <RefreshCw className="h-3.5 w-3.5" />
+                      <span>{swappingBlockId === currentBlock.blockId ? 'Swapping...' : 'Swap Drill'}</span>
+                    </button>
+                    <HelpBubble
+                      title="Swap Drill"
+                      text={HELP_BUBBLES.workoutSession.swapDrill}
+                      variant="dark"
+                    />
+                  </div>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => advanceBlock(true)}
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-jade px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
+              >
+                <SkipForward className="h-4 w-4" />
+                <span>{activeIndex + 1 < blocks.length ? 'Done & Next Block' : 'Check Final Phase'}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Full 7-Phase Workout Roadmap Sidecar in Mode A */}
+          <div className="qmma-card flex max-h-[620px] flex-col p-4">
+            <div className="mb-3 flex items-center justify-between border-b border-inkborder pb-2.5">
+              <div className="flex items-center gap-2">
+                <ListChecks className="h-4 w-4 text-cinnabar" />
+                <h2 className="font-serif text-base font-bold text-sumi">
+                  Full Workout Plan ({blocks.length} Drills)
+                </h2>
+              </div>
+              <span className="font-mono text-xs text-sumi-muted">
+                {totalScheduledMinutes} min
+              </span>
+            </div>
+
+            <div className="flex-1 space-y-2 overflow-y-auto pr-1">
+              {blocks.map((blk, idx) => {
+                const isActive = idx === activeIndex;
+                const phaseDone = checkedPhases.includes(blk.phaseIndex);
+                const mins = Math.max(1, Math.round(blk.targetSeconds / 60));
+                return (
+                  <div
+                    key={blk.blockId}
+                    className={`rounded-lg border p-2.5 text-xs transition ${
+                      isActive
+                        ? 'border-cinnabar bg-cinnabar/5 shadow-sm'
+                        : phaseDone
+                        ? 'border-jade/30 bg-jade/5'
+                        : 'border-inkborder bg-white hover:bg-xuan'
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveIndex(idx);
+                          setSecondsLeft(blk.targetSeconds);
+                        }}
+                        className="flex-1 text-left"
+                      >
+                        <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase text-cinnabar">
+                          <span>P{blk.phaseIndex} · {blk.techniqueId}</span>
+                          <span className="text-sumi-muted">• {mins}m</span>
+                          {phaseDone && <span className="text-jade">✓ Done</span>}
+                        </div>
+                        <p className="mt-0.5 font-serif text-sm font-bold text-sumi leading-snug">
+                          {blk.title}
+                        </p>
+                      </button>
+                      <input
+                        type="checkbox"
+                        aria-label={`Mark Phase ${blk.phaseIndex} complete`}
+                        checked={phaseDone}
+                        onChange={() => togglePhaseCheck(blk.phaseIndex)}
+                        className="mt-1 h-4 w-4 shrink-0 accent-jade"
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       )}
 
-      {/* MODE B: Clean Scrollable Workout Card */}
+      {/* MODE B: Clean Scrollable Workout Card (Grouped by 7 Phases) */}
       {mode === 'MODE_B' && (
-        <div className="space-y-3">
-          {blocks.map((block) => {
-            const done = checkedPhases.includes(block.phaseIndex);
+        <div className="space-y-4">
+          {blocksByPhase.map((grp) => {
+            const done = checkedPhases.includes(grp.phaseIndex);
             return (
-              <div key={block.blockId} className="qmma-card p-4">
-                <div className="flex items-start justify-between gap-3">
-                  <label className="flex cursor-pointer items-start gap-3">
+              <section key={grp.phaseIndex} className="qmma-card p-4">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-inkborder pb-2.5">
+                  <label className="flex cursor-pointer items-center gap-2.5">
                     <input
                       type="checkbox"
                       checked={done}
-                      onChange={() => togglePhaseCheck(block.phaseIndex)}
-                      className="mt-1 h-5 w-5 accent-cinnabar"
+                      onChange={() => togglePhaseCheck(grp.phaseIndex)}
+                      className="h-5 w-5 accent-cinnabar"
                     />
-                    <div>
-                      <p className="text-xs font-semibold uppercase text-cinnabar">
-                        {PHASE_NAMES[block.phaseIndex] || `Phase ${block.phaseIndex}`} •{' '}
-                        {Math.round(block.targetSeconds / 60)}m
-                      </p>
-                      <h3 className="font-serif text-lg font-bold text-sumi">
-                        {block.techniqueId}: {block.title}
-                      </h3>
-                      <p className="text-xs text-sumi-muted">{block.prescription.cadenceNote}</p>
-                      <ul className="mt-2 list-disc space-y-0.5 pl-4 text-xs text-sumi-muted">
-                        {block.cueSummary.map((cue, idx) => (
-                          <li key={idx}>{cue}</li>
-                        ))}
-                      </ul>
-                    </div>
+                    <span className="font-serif text-base font-bold text-sumi">
+                      {PHASE_NAMES[grp.phaseIndex] || `Phase ${grp.phaseIndex}`}
+                    </span>
                   </label>
-
-                  <div className="flex shrink-0 flex-col items-end gap-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        playAudioCue(block.fallbackAudioRef.overviewId, block.fallbackAudioRef.startSec)
-                      }
-                      className="inline-flex items-center gap-1 rounded border border-inkborder px-2.5 py-1 text-xs font-medium hover:bg-xuan"
-                    >
-                      <Headphones className="h-3 w-3 text-brass" />
-                      <span>Audio</span>
-                    </button>
-
-                    {block.swapEligible && (
-                      <button
-                        type="button"
-                        disabled={swappingBlockId === block.blockId}
-                        onClick={() => void handleSwapDrill(block.blockId)}
-                        className="inline-flex items-center gap-1 rounded border border-inkborder px-2.5 py-1 text-xs font-medium text-sumi-muted hover:bg-xuan"
-                      >
-                        <RefreshCw className="h-3 w-3" />
-                        <span>Swap</span>
-                      </button>
-                    )}
-                  </div>
+                  <span className="rounded bg-xuan px-2.5 py-0.5 font-mono text-xs font-semibold text-sumi-muted">
+                    {grp.items.length} {grp.items.length === 1 ? 'drill' : 'drills'} • ~{grp.totalMin}m
+                  </span>
                 </div>
-              </div>
+
+                <div className="space-y-3">
+                  {grp.items.map((block) => (
+                    <div key={block.blockId} className="rounded-lg border border-inkborder bg-white p-3.5">
+                      <div className="flex items-start justify-between gap-3">
+                        <div>
+                          <p className="font-mono text-xs font-semibold text-cinnabar">
+                            {block.techniqueId} • {Math.max(1, Math.round(block.targetSeconds / 60))}m
+                          </p>
+                          <h3 className="font-serif text-lg font-bold text-sumi">
+                            {block.title}
+                          </h3>
+                          <p className="text-xs text-sumi-muted">{block.prescription.cadenceNote}</p>
+                          <ul className="mt-2 list-disc space-y-0.5 pl-4 text-xs text-sumi-muted">
+                            {block.cueSummary.map((cue, idx) => (
+                              <li key={idx}>{cue}</li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div className="flex shrink-0 flex-col items-end gap-2">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              playAudioCue(block.fallbackAudioRef.overviewId, block.fallbackAudioRef.startSec)
+                            }
+                            className="inline-flex items-center gap-1 rounded border border-inkborder px-2.5 py-1 text-xs font-medium hover:bg-xuan"
+                          >
+                            <Headphones className="h-3 w-3 text-brass" />
+                            <span>Audio</span>
+                          </button>
+
+                          <TechniqueBiomechButton code={block.techniqueId} title={block.title} />
+
+                          {block.swapEligible && (
+                            <div className="inline-flex items-center gap-0.5">
+                              <button
+                                type="button"
+                                disabled={swappingBlockId === block.blockId}
+                                onClick={() => void handleSwapDrill(block.blockId)}
+                                className="inline-flex items-center gap-1 rounded border border-inkborder px-2.5 py-1 text-xs font-medium text-sumi-muted hover:bg-xuan"
+                              >
+                                <RefreshCw className="h-3 w-3" />
+                                <span>Swap</span>
+                              </button>
+                              <HelpBubble
+                                title="Swap Drill"
+                                text={HELP_BUBBLES.workoutSession.swapDrill}
+                                align="right"
+                              />
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
             );
           })}
         </div>
@@ -459,10 +672,16 @@ export default function WorkoutPlayerClient({
 
       {/* Session Completion Footer */}
       <div className="qmma-card flex flex-wrap items-center justify-between gap-3 p-4">
-        <p className="text-xs text-sumi-muted">
-          Complete <strong>&gt;= 75%</strong> of scheduled phases ({completionPct}% checked) to earn
-          weekly streak credit.
-        </p>
+        <div className="flex items-center gap-1">
+          <p className="text-xs text-sumi-muted">
+            Complete <strong>&gt;= 75%</strong> of scheduled phases ({completionPct}% checked) to earn
+            weekly streak credit.
+          </p>
+          <HelpBubble
+            title="Session Completion & Streak"
+            text={HELP_BUBBLES.workoutSession.sessionCompletionFooter}
+          />
+        </div>
         <div className="flex flex-wrap gap-2">
           <button
             type="button"

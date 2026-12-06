@@ -3,7 +3,9 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Flame, Play, ClipboardList, Video, Lock, CheckCircle2, AlertTriangle, MessageSquare } from 'lucide-react';
+import { Flame, Play, ClipboardList, Video, Lock, CheckCircle2, AlertTriangle, MessageSquare, BookOpen } from 'lucide-react';
+import HelpBubble from '@/components/HelpBubble';
+import { HELP_BUBBLES } from '@/lib/tutorialCopy';
 import type { DurationMinutes, InjuryZone, SpaceTier, TrackMode } from '@/engine/types';
 
 interface TodayDashboardProps {
@@ -44,6 +46,8 @@ export default function TodayDashboardClient(props: TodayDashboardProps) {
     props.hasWhiteSash ? 'CONCURRENT_30_70' : 'SINGLE_NO_SASH'
   );
   const [spaceTier, setSpaceTier] = useState<SpaceTier>('STANDARD');
+  const [hasPartner, setHasPartner] = useState(false);
+  const [hasHeavyBag, setHasHeavyBag] = useState(false);
   const [sleepHours, setSleepHours] = useState<number>(7.5);
   const [activeInjuries, setActiveInjuries] = useState<InjuryZone[]>([]);
   const [showFilters, setShowFilters] = useState(false);
@@ -67,6 +71,14 @@ export default function TodayDashboardClient(props: TodayDashboardProps) {
     setErrorMsg(null);
     setLaunching(chosenMode);
     try {
+      const availableGear: Array<'NONE' | 'WALL' | 'TIMER_ONLY' | 'PARTNER' | 'HEAVY_BAG'> = [
+        'NONE',
+        'WALL',
+        'TIMER_ONLY',
+      ];
+      if (hasPartner) availableGear.push('PARTNER');
+      if (hasHeavyBag) availableGear.push('HEAVY_BAG');
+
       const res = await fetch('/api/workouts/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -75,7 +87,7 @@ export default function TodayDashboardClient(props: TodayDashboardProps) {
           trackMode,
           chosenMode,
           spaceTier,
-          availableGear: ['NONE', 'WALL', 'TIMER_ONLY'],
+          availableGear,
           sleepHours,
           activeInjuries,
         }),
@@ -125,9 +137,15 @@ export default function TodayDashboardClient(props: TodayDashboardProps) {
               <Flame className="h-6 w-6" />
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-sumi-muted">
-                Weekly Commitment Streak
-              </p>
+              <div className="flex items-center gap-1">
+                <p className="text-xs font-semibold uppercase tracking-wide text-sumi-muted">
+                  Weekly Commitment Streak
+                </p>
+                <HelpBubble
+                  title="Weekly Commitment Streak"
+                  text={HELP_BUBBLES.today.weeklyStreak}
+                />
+              </div>
               <p className="font-serif text-2xl font-bold text-sumi">
                 {props.weeklyStreak} {props.weeklyStreak === 1 ? 'Week' : 'Weeks'}
               </p>
@@ -156,27 +174,46 @@ export default function TodayDashboardClient(props: TodayDashboardProps) {
       <section className="qmma-card border-cinnabar/30 p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h1 className="font-serif text-2xl font-bold text-sumi">
-              Today&apos;s Dynamic Workout
-            </h1>
+            <div className="flex items-center gap-1">
+              <h1 className="font-serif text-2xl font-bold text-sumi">
+                Today&apos;s Dynamic Workout
+              </h1>
+              <HelpBubble
+                title="Today's Dynamic Workout"
+                text={HELP_BUBBLES.today.todaysDynamicWorkout}
+              />
+            </div>
             <p className="text-sm text-sumi-muted">
               7-Phase CNS Fatigue Gradient • 3-Engine Pairing • Merzenich 21-Day Spiral
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => setShowFilters(!showFilters)}
-            className="text-xs font-semibold text-cinnabar underline"
-          >
-            {showFilters ? 'Hide Space & Readiness' : 'Space / Sleep / Injury Check'}
-          </button>
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => setShowFilters(!showFilters)}
+              className="text-xs font-semibold text-cinnabar underline"
+            >
+              {showFilters ? 'Hide Space & Readiness' : 'Space / Sleep / Injury Check'}
+            </button>
+            <HelpBubble
+              title="Space, Sleep & Injury Check"
+              text={HELP_BUBBLES.today.spaceSleepInjuryCheck}
+              align="right"
+            />
+          </div>
         </div>
 
         {/* Duration Chips: strictly 30 | 60 | 90 */}
         <div className="mt-5">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-sumi-muted">
-            1. Select Session Duration
-          </p>
+          <div className="mb-2 flex items-center gap-1">
+            <p className="text-xs font-semibold uppercase tracking-wide text-sumi-muted">
+              1. Select Session Duration
+            </p>
+            <HelpBubble
+              title="Session Duration"
+              text={HELP_BUBBLES.today.sessionDuration}
+            />
+          </div>
           <div className="grid grid-cols-3 gap-3">
             {([30, 60, 90] as DurationMinutes[]).map((min) => (
               <button
@@ -197,9 +234,15 @@ export default function TodayDashboardClient(props: TodayDashboardProps) {
 
         {/* Concurrent Track Mode (only if White Sash unlocked) */}
         <div className="mt-4">
-          <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-sumi-muted">
-            Active Track Focus
-          </p>
+          <div className="mb-1.5 flex items-center gap-1">
+            <p className="text-xs font-semibold uppercase tracking-wide text-sumi-muted">
+              Active Track Focus
+            </p>
+            <HelpBubble
+              title="Active Track Focus"
+              text={HELP_BUBBLES.today.activeTrackFocus(props.hasWhiteSash)}
+            />
+          </div>
           {props.hasWhiteSash ? (
             <div className="flex flex-wrap gap-2">
               {(
@@ -267,6 +310,36 @@ export default function TodayDashboardClient(props: TodayDashboardProps) {
 
             <div>
               <p className="mb-1.5 text-xs font-semibold text-sumi-muted">
+                Optional Training Gear (Solo Shadow Runs Automatically Without Partner)
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setHasPartner(!hasPartner)}
+                  className={`rounded-full border px-3 py-1 text-xs font-medium ${
+                    hasPartner
+                      ? 'border-jade bg-jade text-xuan-card'
+                      : 'border-inkborder bg-white text-sumi-muted'
+                  }`}
+                >
+                  {hasPartner ? '✓ Training Partner Ready' : '+ Training Partner'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setHasHeavyBag(!hasHeavyBag)}
+                  className={`rounded-full border px-3 py-1 text-xs font-medium ${
+                    hasHeavyBag
+                      ? 'border-jade bg-jade text-xuan-card'
+                      : 'border-inkborder bg-white text-sumi-muted'
+                  }`}
+                >
+                  {hasHeavyBag ? '✓ Heavy Bag (>=45kg)' : '+ Heavy Bag'}
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <p className="mb-1.5 text-xs font-semibold text-sumi-muted">
                 Active Soreness / Injury Filter (Auto-excludes contraindicated drills)
               </p>
               <div className="flex flex-wrap gap-2">
@@ -300,34 +373,45 @@ export default function TodayDashboardClient(props: TodayDashboardProps) {
         )}
 
         {/* Mode A / Mode B Launch */}
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          <button
-            type="button"
-            disabled={launching !== null || props.accountStatus === 'PAUSED'}
-            onClick={() => void launchWorkout('MODE_A')}
-            className="qmma-btn-primary gap-2"
-          >
-            <Play className="h-4 w-4" />
-            <span>
-              {launching === 'MODE_A'
-                ? 'Building Workout...'
-                : `Start Mode A: Guided Timer${props.preferredMode === 'MODE_A' ? ' (Default)' : ''}`}
-            </span>
-          </button>
+        <div className="mt-6 space-y-2">
+          <div className="flex items-center gap-1">
+            <p className="text-xs font-semibold uppercase tracking-wide text-sumi-muted">
+              2. Launch Session Mode
+            </p>
+            <HelpBubble
+              title="Mode A vs Mode B"
+              text={HELP_BUBBLES.today.modeLaunchButtons}
+            />
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <button
+              type="button"
+              disabled={launching !== null || props.accountStatus === 'PAUSED'}
+              onClick={() => void launchWorkout('MODE_A')}
+              className="qmma-btn-primary gap-2"
+            >
+              <Play className="h-4 w-4" />
+              <span>
+                {launching === 'MODE_A'
+                  ? 'Building Workout...'
+                  : `Start Mode A: Guided Timer${props.preferredMode === 'MODE_A' ? ' (Default)' : ''}`}
+              </span>
+            </button>
 
-          <button
-            type="button"
-            disabled={launching !== null || props.accountStatus === 'PAUSED'}
-            onClick={() => void launchWorkout('MODE_B')}
-            className="qmma-btn-secondary gap-2"
-          >
-            <ClipboardList className="h-4 w-4" />
-            <span>
-              {launching === 'MODE_B'
-                ? 'Building Workout...'
-                : `Open Mode B: Scrollable Card${props.preferredMode === 'MODE_B' ? ' (Default)' : ''}`}
-            </span>
-          </button>
+            <button
+              type="button"
+              disabled={launching !== null || props.accountStatus === 'PAUSED'}
+              onClick={() => void launchWorkout('MODE_B')}
+              className="qmma-btn-secondary gap-2"
+            >
+              <ClipboardList className="h-4 w-4" />
+              <span>
+                {launching === 'MODE_B'
+                  ? 'Building Workout...'
+                  : `Open Mode B: Scrollable Card${props.preferredMode === 'MODE_B' ? ' (Default)' : ''}`}
+              </span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -336,10 +420,16 @@ export default function TodayDashboardClient(props: TodayDashboardProps) {
         <section className="qmma-card p-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-sumi-muted">
-                Gate {props.activeGate.gateNumber} Checkpoint • Lesson {props.currentLessonNumber} of{' '}
-                {props.activeGate.unlockAfterLesson}
-              </p>
+              <div className="flex items-center gap-1">
+                <p className="text-xs font-semibold uppercase tracking-wide text-sumi-muted">
+                  Gate {props.activeGate.gateNumber} Checkpoint • Lesson {props.currentLessonNumber} of{' '}
+                  {props.activeGate.unlockAfterLesson}
+                </p>
+                <HelpBubble
+                  title="Active Gate Checkpoint"
+                  text={HELP_BUBBLES.today.activeGateCheckpoint}
+                />
+              </div>
               <h2 className="font-serif text-xl font-bold text-sumi">
                 {props.activeGate.gateTitle}
               </h2>
@@ -369,7 +459,13 @@ export default function TodayDashboardClient(props: TodayDashboardProps) {
       <section className="qmma-card p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="font-serif text-base font-bold">Weekly Commitment Target (Xx/wk)</h3>
+            <div className="flex items-center gap-1">
+              <h3 className="font-serif text-base font-bold">Weekly Commitment Target (Xx/wk)</h3>
+              <HelpBubble
+                title="Weekly Commitment Target"
+                text={HELP_BUBBLES.today.weeklyCommitmentTarget}
+              />
+            </div>
             <p className="text-xs text-sumi-muted">
               Locked during active Gates; editable only between Gate Pass and starting the next Gate.
             </p>
@@ -402,21 +498,33 @@ export default function TodayDashboardClient(props: TodayDashboardProps) {
         {goalStatus && <p className="mt-2 text-xs text-jade">{goalStatus}</p>}
       </section>
 
-      {/* Subtle Ask Shifu / Ask the Tabletop Link */}
+      {/* Companion Vol 1 Book + Ask Shifu */}
       <section className="qmma-card border-brass/30 px-5 py-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="font-serif text-sm font-bold text-sumi">
-              Have a form, soreness, or Gate question?
-            </p>
+            <div className="flex items-center gap-1">
+              <p className="font-serif text-sm font-bold text-sumi">
+                Read the Illustrated Vol 1 Manual or Ask Shifu
+              </p>
+              <HelpBubble
+                title="Ask Shifu 1:1"
+                text={HELP_BUBBLES.today.askShifuCard}
+              />
+            </div>
             <p className="text-xs text-sumi-muted">
-              Send a private 1-on-1 question directly to Shifu anytime.
+              Browse all 9 illustrated chapters &amp; diagrams anytime, or send a private 1-on-1 question directly to Shifu.
             </p>
           </div>
-          <Link href="/app/ask" className="qmma-btn-secondary !min-h-[40px] gap-2 !px-4 !py-2 text-xs">
-            <MessageSquare className="h-3.5 w-3.5 text-cinnabar" />
-            <span>Ask Shifu</span>
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link href="/app/book" className="qmma-btn-secondary !min-h-[40px] gap-2 !px-4 !py-2 text-xs">
+              <BookOpen className="h-3.5 w-3.5 text-brass" />
+              <span>Open Vol 1 Book</span>
+            </Link>
+            <Link href="/app/ask" className="qmma-btn-secondary !min-h-[40px] gap-2 !px-4 !py-2 text-xs">
+              <MessageSquare className="h-3.5 w-3.5 text-cinnabar" />
+              <span>Ask Shifu</span>
+            </Link>
+          </div>
         </div>
       </section>
     </div>

@@ -9,6 +9,8 @@ import {
   Send,
   ShieldAlert,
 } from 'lucide-react';
+import HelpBubble from '@/components/HelpBubble';
+import { HELP_BUBBLES } from '@/lib/tutorialCopy';
 import {
   ASK_TABLETOP_TOPICS,
   ASK_TABLETOP_TOPIC_LABELS,
@@ -142,9 +144,15 @@ export default function AskTabletopClient({
             <p className="text-xs font-semibold uppercase tracking-wide text-cinnabar">
               QMMA Direct Coaching • {sashLabel}
             </p>
-            <h1 className="mt-1 font-serif text-2xl font-bold text-sumi">
-              Ask Shifu (Ask the Tabletop)
-            </h1>
+            <div className="mt-1 flex items-center gap-1">
+              <h1 className="font-serif text-2xl font-bold text-sumi">
+                Ask Shifu (Ask the Tabletop)
+              </h1>
+              <HelpBubble
+                title="Ask Shifu 1:1"
+                text={HELP_BUBBLES.askShifu.pageHeader({ isMinor, role })}
+              />
+            </div>
             <p className="mt-1 text-sm text-sumi-muted">
               Send a direct question to Shifu Michael Quam on stance mechanics, workout soreness
               adjustments, exercise science, Gate readiness, or school training.
@@ -177,12 +185,20 @@ export default function AskTabletopClient({
 
         <form onSubmit={(e) => void handleSubmit(e)} className="mt-5 space-y-4">
           <div>
-            <label
-              htmlFor="ask-topic"
-              className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-sumi-muted"
-            >
-              1. Question Topic
-            </label>
+            <div className="mb-1.5 flex items-center gap-1">
+              <label
+                htmlFor="ask-topic"
+                className="block text-xs font-semibold uppercase tracking-wide text-sumi-muted"
+              >
+                1. Question Topic
+              </label>
+              {role !== 'ADMIN_SHIFU' && (
+                <HelpBubble
+                  title="Question Topic"
+                  text={HELP_BUBBLES.askShifu.questionTopic}
+                />
+              )}
+            </div>
             <select
               id="ask-topic"
               value={topic}
@@ -200,12 +216,20 @@ export default function AskTabletopClient({
 
           <div>
             <div className="mb-1.5 flex items-center justify-between">
-              <label
-                htmlFor="ask-question-text"
-                className="text-xs font-semibold uppercase tracking-wide text-sumi-muted"
-              >
-                2. Your Question ({QUESTION_MIN_LENGTH}–{QUESTION_MAX_LENGTH} characters)
-              </label>
+              <div className="flex items-center gap-1">
+                <label
+                  htmlFor="ask-question-text"
+                  className="text-xs font-semibold uppercase tracking-wide text-sumi-muted"
+                >
+                  2. Your Question ({QUESTION_MIN_LENGTH}–{QUESTION_MAX_LENGTH} characters)
+                </label>
+                {role !== 'ADMIN_SHIFU' && (
+                  <HelpBubble
+                    title="Your Question"
+                    text={HELP_BUBBLES.askShifu.yourQuestion}
+                  />
+                )}
+              </div>
               <span
                 className={`text-xs font-mono ${
                   trimmedLength > QUESTION_MAX_LENGTH ? 'text-cinnabar' : 'text-sumi-muted'
@@ -255,9 +279,15 @@ export default function AskTabletopClient({
 
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="font-serif text-xl font-bold text-sumi">
-            {role === 'ADMIN_SHIFU' ? 'Student Questions Inbox' : 'Your Question History'}
-          </h2>
+          <div className="flex items-center gap-1">
+            <h2 className="font-serif text-xl font-bold text-sumi">
+              {role === 'ADMIN_SHIFU' ? 'Student Questions Inbox' : 'Your Question History'}
+            </h2>
+            <HelpBubble
+              title={role === 'ADMIN_SHIFU' ? 'Student Questions Inbox' : 'Question History'}
+              text={HELP_BUBBLES.askShifu.questionHistory(role)}
+            />
+          </div>
           <span className="text-xs text-sumi-muted">
             {questions.length} {questions.length === 1 ? 'entry' : 'entries'}
           </span>

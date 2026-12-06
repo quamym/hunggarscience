@@ -1,7 +1,7 @@
 {
   "track_id": "VOL_1_NO_SASH",
-  "total_duration_seconds": 13130,
-  "total_duration_formatted": "3h 38m 50s",
+  "total_duration_seconds": 14528,
+  "total_duration_formatted": "4h 02m 08s",
   "overviews": [
     {
       "overview_id": "AUDIO_01",
@@ -121,6 +121,21 @@
         { "sec": 900, "topic": "Retiring Spinal-Flexion Crunches, Cold Ballistic Splits & Excessive Conditioning" },
         { "sec": 1800, "topic": "Evidence-Based Replacements: McGill Core Armor, Baar 10-Min Cap & Wolff 48-Cycle Rule" },
         { "sec": 2700, "topic": "Safe Dit Da Jow Phytopharmacology (0% Asarum/Aconite) & PEACE & LOVE Protocol" }
+      ]
+    },
+    {
+      "overview_id": "AUDIO_09",
+      "chapter_number": 9,
+      "title": "Ch. 9: Off-Mat Biology — Sleep, Autonomic Recovery, Zone 2 & Daily Brain Science",
+      "r2_object_key": "audio/vol-1/ep09-ch9-off-mat-health-sleep-brain.mp3",
+      "duration_seconds": 1398,
+      "duration_formatted": "23m 18s",
+      "linked_techniques": ["NS-03", "NS-22", "NS-32", "NS-33", "NS-34", "NS-35", "NS-36"],
+      "key_timestamps": [
+        { "sec": 0, "topic": "3 Mat Hours vs 165 Off-Mat Hours & Porges 1:2 Vagal Mirror Check" },
+        { "sec": 240, "topic": "Walker Stage 2 Spindles, Slow-Wave Repair, REM & Caffeine/Lux Hygiene" },
+        { "sec": 620, "topic": "Cyclic Physiological Sighs, NSDR & Beating the 72h Synaptic Decay Cliff" },
+        { "sec": 960, "topic": "Nasal Zone 2 Engine, Baar Collagen Pre-Loading, <18 Guardrails & Readiness Gate" }
       ]
     }
   ]

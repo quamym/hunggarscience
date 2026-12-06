@@ -38,6 +38,8 @@ export interface UserProfile {
   last_da_sam_sing_at: string | null;
   last_rollover_week_key: string | null;
   paused_at: string | null;
+  has_seen_welcome_video?: boolean;
+  welcome_video_seen_at?: string | null;
 }
 
 export function sha256Hex(value: string): string {

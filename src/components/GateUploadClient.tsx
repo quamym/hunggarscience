@@ -4,6 +4,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, CheckCircle2, Lock, ShieldAlert, Upload } from 'lucide-react';
+import HelpBubble from '@/components/HelpBubble';
+import { HELP_BUBBLES } from '@/lib/tutorialCopy';
 import {
   ALLOWED_GATE_MIME_TYPES,
   MAX_GATE_VIDEO_BYTES,
@@ -187,7 +189,13 @@ export default function GateUploadClient(props: GateUploadClientProps) {
 
       {/* Checklist */}
       <section className="qmma-card p-5">
-        <h2 className="font-serif text-lg font-bold">Required Techniques in This Gate Video</h2>
+        <div className="flex items-center gap-1">
+          <h2 className="font-serif text-lg font-bold">Required Techniques in This Gate Video</h2>
+          <HelpBubble
+            title="Required Gate Techniques"
+            text={HELP_BUBBLES.gateUpload.requiredTechniques}
+          />
+        </div>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {props.lessons.map((lesson) => (
             <div key={lesson.id} className="rounded-lg border border-inkborder bg-white p-3 text-xs">
@@ -208,7 +216,13 @@ export default function GateUploadClient(props: GateUploadClientProps) {
 
       {/* Upload Form */}
       <section className="qmma-card p-6">
-        <h2 className="font-serif text-lg font-bold">Upload Gate Practice Video</h2>
+        <div className="flex items-center gap-1">
+          <h2 className="font-serif text-lg font-bold">Upload Gate Practice Video</h2>
+          <HelpBubble
+            title="Gate Practice Video Upload"
+            text={HELP_BUBBLES.gateUpload.uploadGateVideo}
+          />
+        </div>
         <p className="mt-1 text-xs text-sumi-muted">
           Max 3 minutes (180s) • Max 250 MB • MP4, MOV (iPhone), or WebM. Tip: On iPhone, Camera
           &rarr; Formats &rarr; Most Compatible gives fastest playback. Auto-purged 90 days after upload.
@@ -243,7 +257,13 @@ export default function GateUploadClient(props: GateUploadClientProps) {
             </div>
 
             <div className="rounded-lg border border-inkborder bg-xuan p-3.5 text-xs">
-              <p className="mb-2 font-semibold text-sumi">Upload Privacy</p>
+              <div className="mb-2 flex items-center gap-1">
+                <p className="font-semibold text-sumi">Upload Privacy</p>
+                <HelpBubble
+                  title="Upload Privacy"
+                  text={HELP_BUBBLES.gateUpload.uploadPrivacy(props.isMinor, props.cohortFeedAllowed)}
+                />
+              </div>
               <label className="flex items-center gap-2">
                 <input
                   type="radio"
@@ -274,9 +294,15 @@ export default function GateUploadClient(props: GateUploadClientProps) {
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase text-sumi-muted">
-                Optional Note to Shifu
-              </label>
+              <div className="mb-1 flex items-center gap-1">
+                <label className="block text-xs font-semibold uppercase text-sumi-muted">
+                  Optional Note to Shifu
+                </label>
+                <HelpBubble
+                  title="Optional Note to Shifu"
+                  text={HELP_BUBBLES.gateUpload.optionalNoteToShifu}
+                />
+              </div>
               <textarea
                 rows={2}
                 maxLength={1000}
@@ -305,7 +331,13 @@ export default function GateUploadClient(props: GateUploadClientProps) {
       {/* Submission & Shifu Inline Feedback History */}
       {props.submissions.length > 0 && (
         <section className="qmma-card p-5">
-          <h2 className="font-serif text-lg font-bold">Submission &amp; Shifu Feedback History</h2>
+          <div className="flex items-center gap-1">
+            <h2 className="font-serif text-lg font-bold">Submission &amp; Shifu Feedback History</h2>
+            <HelpBubble
+              title="Submission History"
+              text={HELP_BUBBLES.gateUpload.submissionHistory}
+            />
+          </div>
           <div className="mt-3 space-y-3">
             {props.submissions.map((sub) => (
               <div key={sub.id} className="rounded-lg border border-inkborder bg-white p-4 text-sm">

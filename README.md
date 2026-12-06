@@ -5,7 +5,7 @@ A 100% personally owned, external-facing web learning center for **Quam Mixed Ma
 ## Stack (`< $25/mo` Personal Ceiling)
 - **Framework:** Next.js 15 (App Router, TypeScript, Tailwind CSS, PWA) hosted on **Vercel** (`$0` Hobby tier)
 - **Database & Auth:** **Supabase** (Consumer Google OAuth + Email/Password, PostgreSQL 15+ with Row-Level Security)
-- **Media Storage:** **Cloudflare R2** (`$0` egress fees for `<= 250 MB` Gate videos and 8 NotebookLM Audio Overviews)
+- **Media Storage:** **Cloudflare R2** (`$0` egress fees for `<= 250 MB` Gate videos, welcome tour MP4, and 9 NotebookLM Audio Overviews)
 - **Domain & DNS:** **Cloudflare Registrar** (`hunggarscience.com`, `~$10–$12/yr`)
 - **Transactional Email:** **Resend** (`noreply@hunggarscience.com`)
 
@@ -22,6 +22,7 @@ A 100% personally owned, external-facing web learning center for **Quam Mixed Ma
    1. `supabase/migrations/001_schema.sql`
    2. `supabase/migrations/002_rls_policies.sql`
    3. `supabase/migrations/003_ask_tabletop.sql`
+   4. `supabase/migrations/004_welcome_video_seen.sql`
 3. Under **Authentication -> Providers**:
    - Enable **Email** (with email confirmation enabled).
    - Enable **Google** using a personal Google Cloud OAuth Client ID (User Type: **External**; redirect URI: `https://<your-ref>.supabase.co/auth/v1/callback`).
@@ -42,7 +43,7 @@ A 100% personally owned, external-facing web learning center for **Quam Mixed Ma
      }
    ]
    ```
-3. Upload the 8 NotebookLM Audio Overviews to `audio/vol-1/` in `qmma-media-prod` matching the keys in `seed/`.
+3. Upload the 9 NotebookLM Audio Overviews to `audio/vol-1/` in `qmma-media-prod` matching the keys in `seed/`.
 
 ## 4. Seed Day-1 Curriculum (`Vol 1: No Sash`) & Bootstrap Shifu Admin
 ```bash

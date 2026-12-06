@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QMMA Interactive Hung Gar Biomechanical Stance & Technique Card</title>
+  <style>
+    :root {
+      --bg-xuan: #F7F4EC;
+      --bg-card: #FFFDF8;
+      --bg-inset: #F1ECE0;
+      --text-sumi: #1A1918;
+      --text-ebony: #141312;
+      --text-muted: #5C5852;
+      --accent-cinnabar: #B22222;
+      --accent-cinnabar-dark: #8E1919;
+      --accent-brass: #C59B27;
+      --accent-brass-soft: #F9F2DC;
+      --accent-jade: #2D6A4F;
+      --accent-jade-soft: #E9F3EE;
+      --border-ink: #E2DDD2;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Newsreader', 'Georgia', 'Palatino Linotype', 'Book Antiqua', serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-xuan);
+      color: var(--text-sumi);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+    }
+
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 16px;
+    }
+
+    /* Header Masthead matching hunggarscience.com */
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-ink);
+      border-radius: 13px;
+      padding: 9px 16px;
+      box-shadow: 0 2px 10px rgba(26, 25, 24, 0.04);
+      margin-bottom: 10px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .chop-seal {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+
+    .brand-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent-cinnabar);
+      font-weight: 700;
+      margin: 0 0 1px 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 18.5px;
+      font-weight: 700;
+      color: var(--text-ebony);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .guardrail-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .pill-guard {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      border: 1px solid var(--border-ink);
+      background: var(--bg-xuan);
+      color: var(--text-sumi);
+    }
+
+    .pill-guard.jade {
+      background: var(--accent-jade-soft);
+      border-color: rgba(45, 106, 79, 0.35);
+      color: var(--accent-jade);
+    }
+
+    .pill-guard.cinnabar {
+      background: rgba(178, 34, 34, 0.08);
+      border-color: rgba(178, 34, 34, 0.3);
+      color: var(--accent-cinnabar);
+    }
+
+    /* Technique Selector Strip */
+    .tech-selector {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 960px) {
+      .tech-selector {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .tech-selector {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .tech-btn {
+      appearance: none;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border-ink);
+      border-radius: 10px;
+      padding: 7px 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      position: relative;
+    }
+
+    .tech-btn:hover {
+      border-color: var(--accent-brass);
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(26, 25, 24, 0.06);
+    }
+
+    .tech-btn.active {
+      border-color: var(--accent-cinnabar);
+      background: linear-gradient(180deg, #FFFDF8 0%, #FDF4F2 100%);
+      box-shadow: 0 3px 12px rgba(178, 34, 34, 0.14);
+    }
+
+    .tech-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 0;
+      height: 3px;
+      background: var(--accent-cinnabar);
+      border-radius: 3px 3px 0 0;
+    }
+
+    .tech-btn-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .tech-code {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent-cinnabar);
+    }
+
+    .tech-hanzi {
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .tech-btn.active .tech-hanzi {
+      color: var(--text-ebony);
+    }
+
+    .tech-name {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-ebony);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tech-sub {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Main Split Stage */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 506px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .stage-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-ink);
+      border-radius: 13px;
+      box-shadow: 0 2px 12px rgba(26, 25, 24, 0.05);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Left Canvas Panel */
+    .canvas-wrap {
+      position: relative;
+      background: radial-gradient(circle at 50% 44%, #FFFDF8 0%, #F7F4EC 68%, #EFE9DA 100%);
+      border-bottom: 1px solid var(--border-ink);
+      padding: 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex: 1;
+    }
+
+    canvas#biomechCanvas {
+      width: 100%;
+      max-width: 494px;
+      height: auto;
+      aspect-ratio: 500 / 500;
+      display: block;
+      border-radius: 9px;
+    }
+
+    .canvas-controls {
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--bg-card);
+    }
+
+    .ctrl-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      border: 1px solid var(--border-ink);
+      background: var(--bg-xuan);
+      color: var(--text-sumi);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--accent-brass);
+    }
+
+    .ctrl-btn.on {
+      background: var(--text-sumi);
+      color: var(--bg-card);
+      border-color: var(--text-sumi);
+    }
+
+    .ctrl-btn.primary {
+      background: var(--accent-cinnabar);
+      color: #FFFDF8;
+      border-color: var(--accent-cinnabar);
+    }
+
+    .ctrl-btn.primary:hover {
+      background: var(--accent-cinnabar-dark);
+    }
+
+    /* Right Panel: Details + 6-Part Loop Drawer */
+    .detail-header {
+      padding: 11px 16px 10px;
+      border-bottom: 1px solid var(--border-ink);
+      background: linear-gradient(180deg, #FFFDF8 0%, #FAF6EC 100%);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      margin-bottom: 5px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--border-ink);
+      background: var(--bg-card);
+      color: var(--text-muted);
+    }
+
+    .badge.gate {
+      color: var(--accent-cinnabar);
+      border-color: rgba(178, 34, 34, 0.3);
+      background: rgba(178, 34, 34, 0.06);
+    }
+
+    .badge.engine {
+      color: var(--accent-jade);
+      border-color: rgba(45, 106, 79, 0.3);
+      background: var(--accent-jade-soft);
+    }
+
+    .badge.warn {
+      color: #8A5A00;
+      border-color: rgba(197, 155, 39, 0.45);
+      background: var(--accent-brass-soft);
+    }
+
+    .tech-title-main {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-ebony);
+      margin: 0;
+      line-height: 1.22;
+    }
+
+    .cantonese-line {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin: 3px 0 7px 0;
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .telemetry-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .tele-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-ink);
+      border-radius: 7px;
+      padding: 5px 8px;
+    }
+
+    .tele-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .tele-val {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-ebony);
+      margin-top: 1px;
+    }
+
+    /* Wulf Cue Banner */
+    .wulf-banner {
+      margin: 8px 16px 0;
+      padding: 8px 11px;
+      border-radius: 9px;
+      background: var(--accent-brass-soft);
+      border: 1px solid rgba(197, 155, 39, 0.55);
+      border-left: 4px solid var(--accent-brass);
+    }
+
+    .wulf-label {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #7D5808;
+      margin-bottom: 1px;
+    }
+
+    .wulf-text {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--text-ebony);
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    /* 6-Part Loop Drawer */
+    .drawer-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px 5px;
+    }
+
+    .drawer-heading {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .loop-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+      padding: 0 16px 8px;
+    }
+
+    @media (max-width: 540px) {
+      .loop-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .loop-tab {
+      appearance: none;
+      background: var(--bg-xuan);
+      border: 1px solid var(--border-ink);
+      border-radius: 7px;
+      padding: 5px 7px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sumi);
+      transition: all 0.14s ease;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .loop-tab:hover {
+      border-color: var(--accent-brass);
+    }
+
+    .loop-tab.active {
+      background: var(--text-sumi);
+      color: var(--bg-card);
+      border-color: var(--text-sumi);
+    }
+
+    .loop-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      background: rgba(178, 34, 34, 0.12);
+      color: var(--accent-cinnabar);
+      flex-shrink: 0;
+    }
+
+    .loop-tab.active .loop-num {
+      background: var(--accent-cinnabar);
+      color: #FFFDF8;
+    }
+
+    .drawer-body {
+      padding: 0 16px 10px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .loop-section {
+      display: none;
+      background: var(--bg-xuan);
+      border: 1px solid var(--border-ink);
+      border-radius: 9px;
+      padding: 10px 12px;
+      animation: fadeSlide 0.16s ease;
+    }
+
+    .loop-section.active,
+    .drawer-body.show-all .loop-section {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sec-title {
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--accent-cinnabar);
+      margin: 0 0 6px 0;
+    }
+
+    .sec-list {
+      margin: 0;
+      padding-left: 17px;
+      font-size: 12px;
+      line-height: 1.42;
+      color: var(--text-sumi);
+    }
+
+    .sec-list li {
+      margin-bottom: 4px;
+    }
+
+    .sec-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .scientist-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 7px;
+    }
+
+    .sci-chip {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--bg-card);
+      border: 1px solid rgba(45, 106, 79, 0.35);
+      color: var(--accent-jade);
+    }
+
+    .tribute-box {
+      margin-top: 7px;
+      padding: 7px 9px;
+      border-radius: 7px;
+      background: var(--bg-card);
+      border: 1px dashed var(--accent-brass);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .tribute-box strong {
+      color: var(--text-ebony);
+    }
+
+    .audio-footer {
+      padding: 7px 16px;
+      border-top: 1px solid var(--border-ink);
+      background: var(--bg-inset);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .audio-footer strong {
+      color: var(--text-sumi);
+    }
+
+    /* Compact Capture Mode optimization for crisp 7s GIF preview */
+    body.capture-mode .shell {
+      padding: 8px 12px;
+      max-width: 1140px;
+    }
+    body.capture-mode .masthead {
+      padding: 8px 14px;
+      margin-bottom: 8px;
+    }
+    body.capture-mode .tech-selector {
+      margin-bottom: 8px;
+      gap: 6px;
+    }
+    body.capture-mode .stage-grid {
+      grid-template-columns: 492px minmax(0, 1fr);
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Top Masthead -->
+    <header class="masthead">
+      <div class="brand-left">
+        <svg class="chop-seal" viewBox="0 0 64 64" aria-label="QMMA Scientific Hung Gar Seal">
+          <rect x="3" y="3" width="58" height="58" rx="10" fill="#B22222" />
+          <rect x="6.5" y="6.5" width="51" height="51" rx="7" fill="none" stroke="#FFFDF8" stroke-width="1.6" stroke-opacity="0.85" />
+          <text x="32" y="29" text-anchor="middle" fill="#FFFDF8" font-family="Georgia, serif" font-weight="700" font-size="18">洪拳</text>
+          <text x="32" y="48" text-anchor="middle" fill="#F9F2DC" font-family="monospace" font-weight="700" font-size="10" letter-spacing="1">QMMA</text>
+        </svg>
+        <div>
+          <p class="brand-kicker">hunggarscience.com • Vol 1 No Sash • Biomechanical Studio</p>
+          <h1 class="brand-title">Lam Sai-Wing &amp; da Vinci Scientific Stance Card</h1>
+        </div>
+      </div>
+      <div class="guardrail-strip">
+        <span class="pill-guard jade">Baar Cap ≤ 600s Iso/Session</span>
+        <span class="pill-guard cinnabar">Ze Dei Lik 借地力 Live GRF</span>
+        <span class="pill-guard">0 Spine-Flexion Crunches</span>
+      </div>
+    </header>
+
+    <!-- 6 Foundational Stance / Guard Selector -->
+    <nav class="tech-selector" aria-label="Vol 1 Foundational Techniques">
+      <button class="tech-btn" data-tech="NS-01" type="button">
+        <div class="tech-btn-top"><span class="tech-code">NS-01</span><span class="tech-hanzi">抱拳禮</span></div>
+        <div class="tech-name">Bao Quan Li</div>
+        <div class="tech-sub">Salute &amp; &lt;110ms Fence</div>
+      </button>
+      <button class="tech-btn" data-tech="NS-02" type="button">
+        <div class="tech-btn-top"><span class="tech-code">NS-02</span><span class="tech-hanzi">子午線</span></div>
+        <div class="tech-name">Jee Ng Sin Guard</div>
+        <div class="tech-sub">4-Gate &amp; Quiet Eye</div>
+      </button>
+      <button class="tech-btn active" data-tech="NS-03" type="button">
+        <div class="tech-btn-top"><span class="tech-code">NS-03</span><span class="tech-hanzi">四平馬</span></div>
+        <div class="tech-name">Sei Ping Ma</div>
+        <div class="tech-sub">4-Point Horse Stance</div>
+      </button>
+      <button class="tech-btn" data-tech="NS-04" type="button">
+        <div class="tech-btn-top"><span class="tech-code">NS-04</span><span class="tech-hanzi">子午馬</span></div>
+        <div class="tech-name">Jee Ng Ma</div>
+        <div class="tech-sub">Bow-and-Arrow 60/40</div>
+      </button>
+      <button class="tech-btn" data-tech="NS-05" type="button">
+        <div class="tech-btn-top"><span class="tech-code">NS-05</span><span class="tech-hanzi">丁字馬</span></div>
+        <div class="tech-name">Ding Ji Ma</div>
+        <div class="tech-sub">Hanging Cat 85/15</div>
+      </button>
+      <button class="tech-btn" data-tech="NS-06" type="button">
+        <div class="tech-btn-top"><span class="tech-code">NS-06</span><span class="tech-hanzi">獨立馬</span></div>
+        <div class="tech-name">Dok Lap Ma</div>
+        <div class="tech-sub">Golden Rooster 100%</div>
+      </button>
+    </nav>
+
+    <!-- Main Split Interactive Stage -->
+    <main class="stage-grid">
+      <!-- Left: Animated Lam Sai-Wing / da Vinci Biomechanical Canvas -->
+      <section class="card-panel" aria-label="Animated Biomechanical Canvas">
+        <div class="canvas-wrap">
+          <canvas id="biomechCanvas" width="500" height="500"></canvas>
+        </div>
+        <div class="canvas-controls">
+          <div class="ctrl-group">
+            <button id="btnPlayPause" class="ctrl-btn primary" type="button">Pause</button>
+            <button id="btnLayerVectors" class="ctrl-btn on" type="button">Vectors</button>
+            <button id="btnLayerPlumb" class="ctrl-btn on" type="button">Plumb</button>
+            <button id="btnLayerAngles" class="ctrl-btn on" type="button">Angles</button>
+            <button id="btnLayerBreath" class="ctrl-btn on" type="button">Breath</button>
+          </div>
+          <div class="ctrl-group">
+            <button id="btnCadence34" class="ctrl-btn" type="button" title="3s Nasal Inhale : 4s Vagal Exhale">3s:4s Vagal</button>
+            <button id="btnCadence46" class="ctrl-btn on" type="button" title="4s Nasal Inhale : 6s Coherence Exhale">4s:6s Coher.</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Technique Header + Telemetry + 6-Part Loop Drawer -->
+      <section class="card-panel" aria-label="6-Part Scientific Loop Drawer">
+        <div class="detail-header">
+          <div class="meta-row">
+            <div class="meta-badges" id="metaBadges"></div>
+          </div>
+          <h2 class="tech-title-main" id="techTitle"></h2>
+          <p class="cantonese-line" id="cantoneseLine"></p>
+          <div class="telemetry-grid" id="telemetryGrid"></div>
+        </div>
+
+        <div class="wulf-banner">
+          <div class="wulf-label">Dr. Gabriele Wulf — External Focus Cue (OPTIMAL Theory)</div>
+          <p class="wulf-text" id="wulfCueText"></p>
+        </div>
+
+        <div class="drawer-header-bar">
+          <span class="drawer-heading">6-Part Scientific Loop Blueprint (Vol 1 Master Standard)</span>
+          <button id="btnExpandAll" class="ctrl-btn" type="button">Show All 6 Parts</button>
+        </div>
+
+        <div class="loop-tabs" role="tablist" aria-label="6-Part Loop Sections">
+          <button class="loop-tab active" data-part="1" type="button"><span class="loop-num">1</span>How to Do It</button>
+          <button class="loop-tab" data-part="2" type="button"><span class="loop-num">2</span>Science &amp; Why</button>
+          <button class="loop-tab" data-part="3" type="button"><span class="loop-num">3</span>Applications</button>
+          <button class="loop-tab" data-part="4" type="button"><span class="loop-num">4</span>Reps &amp; Caps</button>
+          <button class="loop-tab" data-part="5" type="button"><span class="loop-num">5</span>Student Errors</button>
+          <button class="loop-tab" data-part="6" type="button"><span class="loop-num">6</span>Teaching Errors</button>
+        </div>
+
+        <div class="drawer-body" id="drawerBody">
+          <article class="loop-section active" data-part="1">
+            <h3 class="sec-title">1. Step-by-Step Execution &amp; Somatic Check</h3>
+            <ul class="sec-list" id="part1List"></ul>
+          </article>
+          <article class="loop-section" data-part="2">
+            <h3 class="sec-title">2. The Science &amp; Why (Empirical Grounding)</h3>
+            <div class="scientist-chips" id="scientistChips"></div>
+            <ul class="sec-list" id="part2List"></ul>
+            <div class="tribute-box" id="tributeBox"></div>
+          </article>
+          <article class="loop-section" data-part="3">
+            <h3 class="sec-title">3. Real-World Combat &amp; Form Applications</h3>
+            <ul class="sec-list" id="part3List"></ul>
+          </article>
+          <article class="loop-section" data-part="4">
+            <h3 class="sec-title">4. How Much to Train, Caps &amp; Mental Scan</h3>
+            <ul class="sec-list" id="part4List"></ul>
+          </article>
+          <article class="loop-section" data-part="5">
+            <h3 class="sec-title">5. Common Mistakes When Learning (&amp; Fixes)</h3>
+            <ul class="sec-list" id="part5List"></ul>
+          </article>
+          <article class="loop-section" data-part="6">
+            <h3 class="sec-title">6. Common Mistakes When Teaching (&amp; Regressions)</h3>
+            <ul class="sec-list" id="part6List"></ul>
+          </article>
+        </div>
+
+        <footer class="audio-footer">
+          <span id="audioRefText"></span>
+          <span>QMMA Vol 1 • Personal Curriculum SSoT</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const TECHNIQUES = {
+      "NS-01": {
+        techniqueId: "NS-01",
+        gateNumber: 1,
+        lessonNumber: 1,
+        phaseIndex: 1,
+        primaryEngine: "NEURAL_SKILL",
+        minSpaceTier: "TIGHT",
+        contraindicatedInjuries: [],
+        baseDurationSeconds: 120,
+        isometricSeconds: 0,
+        cantoneseTerm: "Bao Quan Li",
+        cantonesePhonetic: "Bow Kuen Lai / Pou Kuen Lai",
+        hanzi: "抱拳禮",
+        title: "Bao Quan Li (Sun-and-Moon Salute & Pre-Conflict Fence)",
+        weightSplit: "50% / 50%",
+        defaultCadence: "3-4",
+        audioLabel: "Audio #1 @ 02:00 — Bao Quan Li & Polyvagal Switch",
+        authorities: ["Porges", "LeDoux", "Lazar", "Wulf", "Fitts", "Myers", "McGill", "Vickers"],
+        tribute: "<strong>Dr. Stephen W. Porges (Polyvagal Theory):</strong> Mapped the myelinated Ventral Vagus pathway from the brainstem's <em>Nucleus Ambiguus</em>, showing how calm eye gaze and extended exhales engage a rapid physiological brake on threat arousal.",
+        wulfCue: "\"Press the sun gently into the moon as if holding a buoyant beach ball against your chest, and keep eyes anchored on the horizon as hips hinge backward.\"",
+        telemetry: [
+          { label: "Base Dose", val: "120s" },
+          { label: "Isometric Cap", val: "0s (Fence)" },
+          { label: "Clearance", val: "10–12 in" },
+          { label: "Guard Speed", val: "< 110 ms" }
+        ],
+        part1: [
+          "<strong>Bing Bo Axial Setup:</strong> Feet together/hip-width, knees unlocked 5°, weight anchored on 3-Point Foot Tripod, crown tall and chin tucked 10°–15°.",
+          "<strong>Sun Fist &amp; Moon Palm (日 + 月 = 明):</strong> Right Sun Fist (Yang) pressed lightly into flat Left Moon Palm (Yin) with thumb tucked inside index.",
+          "<strong>Chest-Front Triangle (20%–30% Tension):</strong> Hands 10–12 inches (25–30 cm) clear of sternum; elbows floated 15°–20° outward off ribs.",
+          "<strong>Vagal Breath &amp; Horizon Hinge:</strong> Inhale nasally 3s into 360° cylinder; exhale 4s while hinging 10°–15° strictly at hip crease—Quiet Eye locked forward."
+        ],
+        part2: [
+          "<strong>Fitts's Law Fence (&lt;110 ms):</strong> Cuts hand travel from ~75 cm pockets (~300 ms) down to 12–15 cm (&lt;110 ms interception).",
+          "<strong>Myers Superficial Front Arm Line:</strong> Co-activates pec major, serratus anterior, anterior deltoid, and lats into a unified closed-chain arch.",
+          "<strong>Porges Vagal Brake &amp; Lazar DMN Switch:</strong> Extended exhale engages the <em>Nucleus Ambiguus</em> brake while quieting Default Mode Network clutter."
+        ],
+        part3: [
+          "<strong>Pre-Conflict De-Escalation Fence:</strong> Non-aggressive visual posture on cameras/witnesses that converts instantly into Pak Sau, Mook Sau, or Ga Kiu.",
+          "<strong>Two-Handed Shove Wedge:</strong> Routes chest shoves down to the Foot Tripod or strips grips via Fan Sau Gin Sau (NS-16) and Sap Sau (NS-19).",
+          "<strong>Condition Red Reset:</strong> Pairs with 1:2 Sighs (4s:8s) to hold heart rate inside Grossman's 115–145 BPM combat window."
+        ],
+        part4: [
+          "<strong>Base Duration &amp; Frequency:</strong> 120s drill block; executed 4–6× per class (~190–290 reps over 48 classes) plus 15 mirror reps (2×/wk).",
+          "<strong>4-Second Salute Check:</strong> (1) 3-Point Tripod -&gt; (2) 3s Nasal 360° Inhale -&gt; (3) 4s Exhale sinking traps -&gt; (4) Quiet Eye horizon lock."
+        ],
+        part5: [
+          "<strong>Bowing the Neck Downward:</strong> Loads cervical discs and blinds peripheral vision. <em>Fix:</em> Hinge 10°–15° strictly at the hip crease.",
+          "<strong>Pinning Elbows to Ribs:</strong> Collapses Myers arch and slows guard &gt;200 ms. <em>Fix:</em> Float elbows 15°–20° outward.",
+          "<strong>Over-Squeezing at 90%–100% Tension:</strong> Causes co-contraction stiffness (+40–80 ms lag). <em>Fix:</em> Keep light 20%–30% tension."
+        ],
+        part6: [
+          "<strong>Cold 10-Minute Etiquette Lectures on Night 1:</strong> Violates Miller &amp; Cowan's 4±1 limit. <em>Fix:</em> Teach Bao Quan Li standing in 45s.",
+          "<strong>Internal Anatomy Jargon or Religious Framing:</strong> Triggers Wulf Constrained Action interference. <em>Fix:</em> Use beach-ball cue &amp; secular gratitude."
+        ]
+      },
+
+      "NS-02": {
+        techniqueId: "NS-02",
+        gateNumber: 1,
+        lessonNumber: 1,
+        phaseIndex: 2,
+        primaryEngine: "NEURAL_SKILL",
+        minSpaceTier: "TIGHT",
+        contraindicatedInjuries: [],
+        baseDurationSeconds: 150,
+        isometricSeconds: 0,
+        cantoneseTerm: "Jee Ng Sin / Sei Mun",
+        cantonesePhonetic: "Jee Ng Seen / Say Moon",
+        hanzi: "子午線",
+        title: "The 4-Gate Combat Ready Guard (Jee Ng Sin & Quiet Eye)",
+        weightSplit: "60% / 40%",
+        defaultCadence: "4-6",
+        audioLabel: "Audio #1 @ 09:00 — 4-Gate Guard & Quiet Eye",
+        authorities: ["Vickers", "Hick & Hyman", "Fitts", "Endsley"],
+        tribute: "<strong>Dr. Joan N. Vickers (University of Calgary — Quiet Eye):</strong> Discovered that anchoring a calm foveal fixation on the sternoclavicular notch eliminates 40–60 ms saccadic blindness and reads shoulder/hip initiation 80–120 ms early.",
+        wulfCue: "\"Point your front forearm bone like a rifle barrel at their collarbone V while resting elbows on invisible pillars one fist-width over your ribs.\"",
+        telemetry: [
+          { label: "Base Dose", val: "150s" },
+          { label: "Isometric Cap", val: "0s (Guard)" },
+          { label: "Fitts Travel", val: "4–6 in (<100ms)" },
+          { label: "Choice RT", val: "< 220 ms (n≤4)" }
+        ],
+        part1: [
+          "<strong>60/40 Jee Ng Ma &amp; Sam Jim Alignment:</strong> Step rear foot back 45°; stack nose tip, lead wrist, and lead toe on one forward vertical line.",
+          "<strong>Lead Kiu Sau Placement:</strong> Extend lead bridge 10–14 inches forward at chin-to-nose height (elbow 100°–110°, 1 fist-width over floating ribs).",
+          "<strong>Rear Guard &amp; Chin Tuck:</strong> Anchor rear hand at cheekbone-clavicle on Jee Ng Sin; drop traps and tuck chin 15°.",
+          "<strong>Quiet Eye Anchor:</strong> Park soft foveal gaze on partner's sternoclavicular notch—hands tethered inside a 20-inch shoulder box."
+        ],
+        part2: [
+          "<strong>Fitts's Law Compression:</strong> Cuts defensive travel across all 4 Quadrant Gates down to 4–6 inches (&lt;100 ms).",
+          "<strong>Hick-Hyman Law (n ≤ 4 Gates):</strong> Maps Upper-In (Pak), Upper-Out (Mook), High (Ga Kiu), and Low (Long Sau) to hold choice RT &lt;220 ms.",
+          "<strong>Vickers Quiet Eye &amp; Endsley SA:</strong> Peripheral vision tracks all 4 limbs without 40–60 ms eye-jump blindness, reading initiation 80–120 ms early."
+        ],
+        part3: [
+          "<strong>Universal Close-Quarters Frame:</strong> Protects nose, throat, sternum, solar plexus, and groin inside &lt;1.2 m range.",
+          "<strong>Proactive Da Kiu (Bridge Interception):</strong> Enables single-beat Lin Siu Dai Da intercept-and-counter instead of slow two-beat blocking."
+        ],
+        part4: [
+          "<strong>Base Duration &amp; Drill Dose:</strong> 150s guided block; run 2 minutes of Quiet Eye + 20-inch shoulder-ring checks before every partner drill.",
+          "<strong>Mental Scan:</strong> Sternoclavicular soft-focus gaze -&gt; 1 fist-width under elbows -&gt; 4s:6s nasal coherence with sunk traps."
+        ],
+        part5: [
+          "<strong>Chicken-Winging Elbows Wide:</strong> Opens floating ribs and turns checks into wide swings. <em>Fix:</em> Rest elbows on invisible pillars over ribs.",
+          "<strong>Chasing Gloves with Eyeballs:</strong> Triggers 40–60 ms saccadic blindness on feints. <em>Fix:</em> Lock Quiet Eye on collarbone V.",
+          "<strong>Dropping Hands to Ribs:</strong> Expands travel &gt;18 inches (&gt;200 ms late). <em>Fix:</em> Hold lead bridge 10–14 inches ahead."
+        ],
+        part6: [
+          "<strong>Permitting Bouncy Belt-Level Hands:</strong> Creates false rhythm and exposes the jaw. <em>Fix:</em> Drill inside a physical 20-inch agility ring."
+        ]
+      },
+
+      "NS-03": {
+        techniqueId: "NS-03",
+        gateNumber: 1,
+        lessonNumber: 1,
+        phaseIndex: 2,
+        primaryEngine: "STRUCTURAL_TENDON",
+        minSpaceTier: "TIGHT",
+        contraindicatedInjuries: ["KNEE"],
+        baseDurationSeconds: 240,
+        isometricSeconds: 120,
+        cantoneseTerm: "Sei Ping Ma / Sit da Ma",
+        cantonesePhonetic: "Say Ping Mah",
+        hanzi: "四平馬",
+        title: "Sei Ping Ma (Four-Point Level Horse Stance)",
+        weightSplit: "50% / 50%",
+        defaultCadence: "4-6",
+        audioLabel: "Audio #2 @ 00:00 — Sei Ping Ma & Anti-Valgus Torque",
+        authorities: ["Kraemer & Zatsiorsky", "McGill", "Myers", "Porges", "Henneman", "Bernardi", "Davis", "Powers", "Janda"],
+        tribute: "<strong>Dr. Irene S. Davis (Foot Core) &amp; Dr. Christopher M. Powers (USC):</strong> Proved intrinsic Foot Tripod doming plus Spiral External Femoral Torque (firing gluteus medius) eliminates medial knee valgus and ACL/meniscus shear at the hip.",
+        wulfCue: "\"Screw heels inward while spreading floorboards apart with outer shoe edges, sliding shoulder blades lightly down an imaginary wall onto a tall barstool.\"",
+        telemetry: [
+          { label: "Base Dose", val: "240s" },
+          { label: "Isometric Cap", val: "120s (≤600s)" },
+          { label: "Knee Angle", val: "45°–60°" },
+          { label: "Base Width", val: "1.5–2.0× Sh." }
+        ],
+        part1: [
+          "<strong>Width &amp; 3-Point Foot Tripod:</strong> Step 1.5×–2.0× shoulder width, feet 0° (up to 10°–15° if hip anatomy demands); grip 50/50 via Heel, 1st &amp; 5th MT.",
+          "<strong>Hip Hinge &amp; 45°–60° Ramp:</strong> Reach hips back onto a tall barstool into 45°–60° knee bend, sacrum and shoulders grazing an imaginary wall.",
+          "<strong>The 4 Levels (四平):</strong> Verify (1) feet 50/50, (2) knees equal height, (3) pelvis neutral (zero duck-tail sway), and (4) shoulders sunk flat.",
+          "<strong>Spiral Torque &amp; McGill Hoop:</strong> Drive knees over 2nd–3rd toes, brace 360° core 15%–20%, chamber Chau Sau fists at ribs, breathe 4s in : 6s out."
+        ],
+        part2: [
+          "<strong>Henneman's Size Principle (Kraemer):</strong> Sustained 30s–90s holds fatigue slow Type I fibers around 25–40s, recruiting Type IIa power fibers and stiffening tendons (Baar) with zero impact shear.",
+          "<strong>Autonomic Dissociation (Bernardi, Porges, Lazar):</strong> Locking 4s:6s (0.1 Hz) coherence against lactic burn activates the Ventral Vagal Brake and thickens the Right Anterior Insula.",
+          "<strong>Myofascial Line (Myers &amp; Janda):</strong> Reverses chair Lower Crossed Syndrome by uniting Lateral and Deep Front Lines down into the Foot Tripod."
+        ],
+        part3: [
+          "<strong>Instant Anti-Takedown Anchor:</strong> Widens horizontal Base of Support and drops COM 8–12 inches instantly to sink waist grabs or chest shoves into the floor.",
+          "<strong>90° Hip-Snap Coil (Tun Da 吞打):</strong> Absorbs force like a spring before snapping hips 90° into Jee Ng Ma for 2× rotational torque."
+        ],
+        part4: [
+          "<strong>Progressive Ramp (2–3×/wk):</strong> Months 1–2: 3×30s @ 45° -&gt; Months 3–4: 2×60s @ 50°–60° -&gt; Months 5–6: 1×90s + 20–30 hip-snaps (under Baar ≤600s session cap).",
+          "<strong>5-Zone Scan (10s/loop):</strong> Foot Tripod -&gt; Knees Out -&gt; Pelvis &amp; 360° Core -&gt; Sunk Shoulders -&gt; Quiet Eye &amp; Soft Jaw."
+        ],
+        part5: [
+          "<strong>Duck-Footing (&gt;45°) &amp; Valgus Knees:</strong> Shears medial meniscus and MCL. <em>Fix:</em> Toes 0°–15°, screw knees over 2nd–3rd toes.",
+          "<strong>45° Chest Fold &amp; Duck-Tail Sway:</strong> Shifts load onto lumbar discs. <em>Fix:</em> Slide down imaginary wall.",
+          "<strong>Valsalva Breath-Holding:</strong> Spikes BP and panic fatigue. <em>Fix:</em> Smooth 4s in : 6s out nasal coherence."
+        ],
+        part6: [
+          "<strong>Forcing 90° Thigh-Parallel Holds on Day 1:</strong> Clamps intramuscular capillaries shut past 60% MVC within 40s, causing glute shutdown and dropout. <em>Regression:</em> Raise to 15°–20° knee flexion with up to 15° toes for FAI/Knee OA.",
+          "<strong>Youth Ages 7–13 Open Growth Plates:</strong> Never push maximal isometric holds or heavy load onto pediatric growth plates. <em>Regression:</em> Cap NS-03 isometric holds cleanly at 30–45s."
+        ]
+      },
+
+      "NS-04": {
+        techniqueId: "NS-04",
+        gateNumber: 1,
+        lessonNumber: 2,
+        phaseIndex: 2,
+        primaryEngine: "STRUCTURAL_TENDON",
+        minSpaceTier: "TIGHT",
+        contraindicatedInjuries: ["KNEE", "ANKLE"],
+        baseDurationSeconds: 180,
+        isometricSeconds: 90,
+        cantoneseTerm: "Jee Ng Ma / Gung Ji Ma",
+        cantonesePhonetic: "Jee Ng Mah / Goong Jee Mah",
+        hanzi: "子午馬",
+        title: "Jee Ng Ma (Meridian Bow-and-Arrow Stance)",
+        weightSplit: "60% / 40%",
+        defaultCadence: "4-6",
+        audioLabel: "Audio #2 @ 05:00 — Jee Ng Ma Ground Reaction Force",
+        authorities: ["Zatsiorsky", "Verkhoshansky", "McGill", "Wulf", "Ivry", "Feldman"],
+        tribute: "<strong>Dr. Vladimir Zatsiorsky (Kinetic Summation) &amp; Drs. Ivry &amp; Feldman:</strong> Proved Ground Reaction Force (Ze Dei Lik) pairs a 45° rear drive piston with a 90° vertical front braking post to convert horizontal speed into rotational punch impulse (L = I·ω).",
+        wulfCue: "\"Clamp a silver coin flat beneath your back heel and drive that heel backward through the floor like pushing a stalled car forward.\"",
+        telemetry: [
+          { label: "Base Dose", val: "180s" },
+          { label: "Isometric Cap", val: "90s (≤600s)" },
+          { label: "Lead Shin", val: "90° Vertical" },
+          { label: "Rear Knee", val: "10°–15° Micro" }
+        ],
+        part1: [
+          "<strong>1.0× Railroad-Track Corridor:</strong> Feet 1.0× shoulder width laterally (never tightrope) and 1.5×–2.0× shoulder width front-to-back.",
+          "<strong>Lead Leg Bow (60% Weight):</strong> Stack lead shin vertically (90°) over ankle with 45°–60° knee bend; lead toes 0° or 5°–10° inward.",
+          "<strong>Rear Leg Arrow (40% Coin-Clamp):</strong> Maintain 10°–15° rear knee micro-bend (never locked straight) and flat 30°–45° foot clamping a coin beneath the heel.",
+          "<strong>Coxofemoral Hip Piston:</strong> Rotate inside hip sockets (0° lumbar twist)—45° coiled for Kiu Sau or 90° squared for Ping Choi / Chong Kuen."
+        ],
+        part2: [
+          "<strong>Zatsiorsky 45° GRF Strut &amp; Braking Post:</strong> Rear leg fires forward-and-down at 45°; vertical 90° front shin brakes translation into explosive angular momentum up the 360° core.",
+          "<strong>Asymmetric Limb Specialization (Ivry &amp; Feldman):</strong> Lead leg acts as steering rudder/braking post while rear leg operates as spring propulsion piston."
+        ],
+        part3: [
+          "<strong>Primary Linear Combat Platform (~80% of Standing Exchange):</strong> Transfers full 80+ kg effective mass through heavy bags and focus mitts.",
+          "<strong>Two-Hand Push-Wedge Defense:</strong> Routes forward shoves straight down the 45° rear strut into concrete while freeing arms for Pak/Gin Sau."
+        ],
+        part4: [
+          "<strong>Weekly Dose &amp; Caps:</strong> 3×30s static holds/side (90s total iso) + 20–30 dynamic stance switches and Sei Ping Ma &lt;-&gt; Jee Ng Ma hip-snaps/side.",
+          "<strong>Mental Scan:</strong> Rear heel coin-clamped -&gt; 10°–15° rear micro-bend -&gt; 90° vertical front shin -&gt; 1.0× railroad width -&gt; 4s:6s breath."
+        ],
+        part5: [
+          "<strong>Tightrope Foot Line (0-in Lateral Width):</strong> Collapses lateral Base of Support. <em>Fix:</em> Widen feet onto 1.0× railroad tracks.",
+          "<strong>Popped Rear Heel:</strong> Severs Ze Dei Lik ground force, turning an 80-kg strike into a 4-kg arm slap. <em>Fix:</em> Glue rear heel flat.",
+          "<strong>Front Knee Shoving Past Toes:</strong> Shears patellar tendon. <em>Fix:</em> Stack lead shin 90° vertical over ankle."
+        ],
+        part6: [
+          "<strong>Forcing Long 2.0× Width Over Tight Ankles:</strong> Tight desk-job Achilles tendons cause foot over-pronation. <em>Regression:</em> Shorten stance length by 4–6 inches until dorsiflexion adapts."
+        ]
+      },
+
+      "NS-05": {
+        techniqueId: "NS-05",
+        gateNumber: 2,
+        lessonNumber: 6,
+        phaseIndex: 2,
+        primaryEngine: "STRUCTURAL_TENDON",
+        minSpaceTier: "TIGHT",
+        contraindicatedInjuries: ["KNEE", "ANKLE"],
+        baseDurationSeconds: 150,
+        isometricSeconds: 60,
+        cantoneseTerm: "Ding Ji Ma / Diu Ma",
+        cantonesePhonetic: "Ding Jee Mah / Dee-oh Mah",
+        hanzi: "丁字馬",
+        title: "Ding Ji Ma (T-Stance / Hanging Cat Stance)",
+        weightSplit: "10–15% / 85–90%",
+        defaultCadence: "4-6",
+        audioLabel: "Audio #2 @ 07:00 — Ding Ji Ma Zero-Latency Unweighting",
+        authorities: ["Zatsiorsky", "Feldman", "Blazevich", "Merzenich"],
+        tribute: "<strong>Dr. Anthony J. Blazevich &amp; Dr. Anatol Feldman:</strong> Showed that pre-setting neuromuscular equilibrium points (85%–90% rear-hip load) eliminates slow 250 ms counter-movement shifts—allowing &lt;60 ms lead-leg unweighting.",
+        wulfCue: "\"Sit 90% into your back heel pocket as if testing fragile thin ice with the ball of your front foot—ready to snap upward in a heartbeat.\"",
+        telemetry: [
+          { label: "Base Dose", val: "150s" },
+          { label: "Isometric Cap", val: "60s (≤600s)" },
+          { label: "Weight Split", val: "10–15 / 85–90%" },
+          { label: "Unweighting", val: "< 60 ms Lift" }
+        ],
+        part1: [
+          "<strong>85%–90% Rear-Hip Load:</strong> Sink 85%–90% weight onto flexed rear leg (45°–60° knee bend), stacking rear shoulder plumb over rear hip pocket and heel.",
+          "<strong>Perpendicular 'T' Footprint (丁):</strong> Rest ball of lead foot lightly 12–18 inches ahead on centerline, heel raised ~2 inches, front knee turned softly inward.",
+          "<strong>Vertical Spine &amp; Thin-Ice Lift Check:</strong> Keep spine strictly 0° vertical (zero back lean), raise 4-Gate Guard, and lift front foot 1 inch with zero head bob."
+        ],
+        part2: [
+          "<strong>Zero-Telegraph Unweighting (&lt;60 ms vs. 250 ms):</strong> 50/50 stances force a 200–300 ms backward shift before lifting. Pre-loading 85%–90% mass over the rear hip launches kicks in &lt;60 ms (Blazevich).",
+          "<strong>Plantar Tactile Radar (Merzenich):</strong> Light forefoot touch detects and slips low sweeps before weight commits."
+        ],
+        part3: [
+          "<strong>Rear-Hip Pull-Back Evasion:</strong> Snapping back from Jee Ng Ma to Ding Ji Ma pulls chin and front leg out of sweep/strike range while loaded to fire Jik Tek (NS-20).",
+          "<strong>Lau Gar Kuen Corner Hinge:</strong> Connects directional turns seamlessly across classical form sequences."
+        ],
+        part4: [
+          "<strong>Weekly Dose &amp; Caps:</strong> 3×20s isometric holds/side (60s iso toward ≤600s Baar cap) + 15–20 dynamic Jee Ng Ma -&gt; Ding Ji Ma pull-backs/side.",
+          "<strong>Mental Check:</strong> Silently lift lead foot 1 inch mid-hold; if crown moves 1 mm backward, sink 5% deeper into rear heel pocket."
+        ],
+        part5: [
+          "<strong>50/50 Lazy Weight Bleed:</strong> Leaves front leg heavy to sweep and creates a 250 ms kick telegraph. <em>Fix:</em> Run 1-inch Thin-Ice lift check every rep.",
+          "<strong>Lumbar Lean-Back:</strong> Compresses lower spinal facets. <em>Fix:</em> Stack shoulders plumb over rear hip."
+        ],
+        part6: [
+          "<strong>Demanding 90/10 Single-Leg Burn on Day 1:</strong> Triggers violent trembling and rear-knee valgus twist. <em>Regression (Weeks 1–2):</em> Use an 80/20 split with light flat lead-foot contact."
+        ]
+      },
+
+      "NS-06": {
+        techniqueId: "NS-06",
+        gateNumber: 3,
+        lessonNumber: 12,
+        phaseIndex: 2,
+        primaryEngine: "STRUCTURAL_TENDON",
+        minSpaceTier: "TIGHT",
+        contraindicatedInjuries: ["KNEE", "ANKLE"],
+        baseDurationSeconds: 150,
+        isometricSeconds: 60,
+        cantoneseTerm: "Dok Lap Ma",
+        cantonesePhonetic: "Dok Laap Mah",
+        hanzi: "獨立馬",
+        title: "Dok Lap Ma (Single-Leg Golden Rooster / Crane Check)",
+        weightSplit: "100% / 0%",
+        defaultCadence: "4-6",
+        audioLabel: "Audio #2 @ 08:00 — Dok Lap Ma & Kick Checking",
+        authorities: ["Sherrington", "McGill", "Merzenich", "Wolff", "Vickers"],
+        tribute: "<strong>Sir Charles Sherrington &amp; Dr. Stuart McGill:</strong> Combined reciprocal motor control with Trendelenburg gluteus-medius pelvic locking—preventing hip drop and knee collapse during single-leg balance and 1s kick recoil.",
+        wulfCue: "\"Root your standing boot like an oak trunk, stretch two inches taller through the crown, and close lead elbow to raised knee like shutting a castle drawbridge.\"",
+        telemetry: [
+          { label: "Base Dose", val: "150s" },
+          { label: "Isometric Cap", val: "60s (≤600s)" },
+          { label: "Stand Knee", val: "10°–15° Bend" },
+          { label: "Pelvis Tilt", val: "0° Level Lock" }
+        ],
+        part1: [
+          "<strong>100% Standing Tripod &amp; Glute Medius Lock:</strong> Root 100% weight on standing 3-Point Foot Tripod with 10°–15° micro-bend (never locked); squeeze standing outer glute so pelvis stays 0° level.",
+          "<strong>Waist-Height Knee Drive &amp; Dual Ankle Mode:</strong> Thigh parallel—dorsiflex toes for kick chambers (Jik/Chai Tek) or plantar-flex to bulge the tibialis anterior shield against low kicks.",
+          "<strong>Drawbridge Frame &amp; Quiet Eye:</strong> Stack lead elbow cleanly over raised knee to seal Middle and Lower Gates; rear hand guards chin; Quiet Eye anchored at eye height."
+        ],
+        part2: [
+          "<strong>Anti-Trendelenburg Pelvic Mechanics (McGill):</strong> Standing gluteus medius counter-balances torso horizontally over the tripod, preventing hip drop and lumbar twist.",
+          "<strong>Proximal Tibial Shield (Wolff's Law) &amp; Quiet Eye (Vickers):</strong> Bulged tibialis anterior pads the upper shin while eye-level gaze stabilization cuts ankle sway in half."
+        ],
+        part3: [
+          "<strong>Low-Kick Check &amp; Sweep Escape:</strong> Jams incoming shin kicks against the armored upper tibial/elbow drawbridge or hops cleanly over clinch sweeps.",
+          "<strong>Mandatory 1-Second Kick Recoil Freeze:</strong> Forces hip flexors to snap every Jik/Chai Tek back to chamber for 1 full second so grapplers cannot catch your foot."
+        ],
+        part4: [
+          "<strong>Weekly Dose &amp; Caps:</strong> Hold 3×15s static calibrations/leg (2×/wk; 60s iso) + 10–15 1-second kick recoil freezes/side each class.",
+          "<strong>Mental Check:</strong> Quiet Eye glued on one eye-level dot, 10°–15° soft standing knee bend, smooth nasal breathing."
+        ],
+        part5: [
+          "<strong>Locked Standing Knee Hyperextension:</strong> Removes shock absorption and topples backward if nudged. <em>Fix:</em> Hold 10°–15° micro-bend.",
+          "<strong>Trendelenburg Hip Drop &amp; Torso Lean:</strong> Twists spine and lowers knee shield. <em>Fix:</em> Lock standing gluteus medius and stack crown over ankle."
+        ],
+        part6: [
+          "<strong>Forcing Unassisted Wobbling on Day 1:</strong> Windmilling arms wires anxious tremor loops. <em>Regression:</em> Run 3×15s with 2 fingertips lightly brushing a wall or wooden dummy."
+        ]
+      }
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const isCaptureMode = urlParams.get("capture") === "1";
+    if (isCaptureMode) {
+      document.body.classList.add("capture-mode");
+    }
+
+    const state = {
+      techId: TECHNIQUES[urlParams.get("tech")] ? urlParams.get("tech") : "NS-03",
+      playing: !isCaptureMode,
+      layers: { vectors: true, plumb: true, angles: true, breath: true },
+      cadence: urlParams.get("cadence") === "3-4" ? "3-4" : null,
+      timeSec: 0,
+      lastFrameTs: null,
+      expandAll: false,
+      activePart: 1
+    };
+
+    const canvas = document.getElementById("biomechCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function activeCadence() {
+      return state.cadence || TECHNIQUES[state.techId].defaultCadence;
+    }
+
+    function renderTechniqueUI() {
+      const t = TECHNIQUES[state.techId];
+      document.querySelectorAll(".tech-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tech === state.techId);
+      });
+
+      const cad = activeCadence();
+      document.getElementById("btnCadence34").classList.toggle("on", cad === "3-4");
+      document.getElementById("btnCadence46").classList.toggle("on", cad === "4-6");
+
+      const badgesEl = document.getElementById("metaBadges");
+      const engineLabel = t.primaryEngine === "STRUCTURAL_TENDON" ? "STRUCTURAL TENDON" : "NEURAL SKILL";
+      let badgeHtml = `<span class="badge gate">${t.techniqueId} • Gate ${t.gateNumber} · L${t.lessonNumber} · P${t.phaseIndex}</span>`;
+      badgeHtml += `<span class="badge engine">${engineLabel}</span>`;
+      badgeHtml += `<span class="badge">Space: ${t.minSpaceTier}</span>`;
+      if (t.contraindicatedInjuries.length > 0) {
+        badgeHtml += `<span class="badge warn">Guardrail: ${t.contraindicatedInjuries.join("/")}</span>`;
+      }
+      badgesEl.innerHTML = badgeHtml;
+
+      document.getElementById("techTitle").textContent = t.title;
+      document.getElementById("cantoneseLine").textContent = `${t.hanzi}  |  ${t.cantoneseTerm} (${t.cantonesePhonetic})  |  Weight: ${t.weightSplit}`;
+
+      document.getElementById("telemetryGrid").innerHTML = t.telemetry
+        .map((item) => `<div class="tele-box"><div class="tele-label">${item.label}</div><div class="tele-val">${item.val}</div></div>`)
+        .join("");
+
+      document.getElementById("wulfCueText").textContent = t.wulfCue;
+
+      const fillList = (id, items) => {
+        document.getElementById(id).innerHTML = items.map((li) => `<li>${li}</li>`).join("");
+      };
+      fillList("part1List", t.part1);
+      fillList("part2List", t.part2);
+      fillList("part3List", t.part3);
+      fillList("part4List", t.part4);
+      fillList("part5List", t.part5);
+      fillList("part6List", t.part6);
+
+      document.getElementById("scientistChips").innerHTML = t.authorities
+        .map((a) => `<span class="sci-chip">${a}</span>`)
+        .join("");
+      document.getElementById("tributeBox").innerHTML = t.tribute;
+      document.getElementById("audioRefText").innerHTML = `<strong>${t.audioLabel}</strong>`;
+    }
+
+    document.querySelectorAll(".tech-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.techId = btn.dataset.tech;
+        state.cadence = null;
+        state.timeSec = 0;
+        renderTechniqueUI();
+        drawFrame(state.timeSec);
+      });
+    });
+
+    document.getElementById("btnPlayPause").addEventListener("click", () => {
+      state.playing = !state.playing;
+      document.getElementById("btnPlayPause").textContent = state.playing ? "Pause" : "Play";
+      if (state.playing) state.lastFrameTs = null;
+    });
+
+    const toggleLayer = (key, btnId) => {
+      document.getElementById(btnId).addEventListener("click", (e) => {
+        state.layers[key] = !state.layers[key];
+        e.currentTarget.classList.toggle("on", state.layers[key]);
+        drawFrame(state.timeSec);
+      });
+    };
+    toggleLayer("vectors", "btnLayerVectors");
+    toggleLayer("plumb", "btnLayerPlumb");
+    toggleLayer("angles", "btnLayerAngles");
+    toggleLayer("breath", "btnLayerBreath");
+
+    document.getElementById("btnCadence34").addEventListener("click", () => {
+      state.cadence = "3-4";
+      state.timeSec = 0;
+      renderTechniqueUI();
+      drawFrame(state.timeSec);
+    });
+    document.getElementById("btnCadence46").addEventListener("click", () => {
+      state.cadence = "4-6";
+      state.timeSec = 0;
+      renderTechniqueUI();
+      drawFrame(state.timeSec);
+    });
+
+    document.querySelectorAll(".loop-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        state.activePart = Number(tab.dataset.part);
+        state.expandAll = false;
+        document.getElementById("btnExpandAll").classList.remove("on");
+        document.getElementById("btnExpandAll").textContent = "Show All 6 Parts";
+        document.getElementById("drawerBody").classList.remove("show-all");
+        document.querySelectorAll(".loop-tab").forEach((el) => el.classList.toggle("active", Number(el.dataset.part) === state.activePart));
+        document.querySelectorAll(".loop-section").forEach((el) => el.classList.toggle("active", Number(el.dataset.part) === state.activePart));
+      });
+    });
+
+    document.getElementById("btnExpandAll").addEventListener("click", (e) => {
+      state.expandAll = !state.expandAll;
+      e.currentTarget.classList.toggle("on", state.expandAll);
+      e.currentTarget.textContent = state.expandAll ? "Tabbed View" : "Show All 6 Parts";
+      document.getElementById("drawerBody").classList.toggle("show-all", state.expandAll);
+    });
+
+    // =========================================================================
+    // CANVAS BIOMECHANICS RENDERER (Lam Sai-Wing Brushwork + da Vinci Vectors)
+    // =========================================================================
+    const COLORS = {
+      xuan: "#F7F4EC",
+      card: "#FFFDF8",
+      sumi: "#1A1918",
+      muted: "#5C5852",
+      cinnabar: "#B22222",
+      brass: "#C59B27",
+      jade: "#2D6A4F",
+      inkBorder: "#E2DDD2"
+    };
+
+    function getBreathState(tSec) {
+      const cad = activeCadence();
+      const inDur = cad === "3-4" ? 3.0 : 4.0;
+      const outDur = cad === "3-4" ? 4.0 : 6.0;
+      const total = inDur + outDur;
+      const local = ((tSec % total) + total) % total;
+      const isInhale = local < inDur;
+      const phaseProgress = isInhale ? local / inDur : (local - inDur) / outDur;
+      const depth = isInhale
+        ? 0.5 - 0.5 * Math.cos(Math.PI * phaseProgress)
+        : 0.5 + 0.5 * Math.cos(Math.PI * phaseProgress);
+      const secRemain = isInhale ? (inDur - local) : (total - local);
+      return {
+        cad, inDur, outDur, total, local,
+        cycleProgress: local / total,
+        isInhale, phaseProgress, depth, secRemain
+      };
+    }
+
+    function roundRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.lineTo(x + w - r, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + r);
+      c.lineTo(x + w, y + h - r);
+      c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      c.lineTo(x + r, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - r);
+      c.lineTo(x, y + r);
+      c.quadraticCurveTo(x, y, x + r, y);
+      c.closePath();
+    }
+
+    function drawDaVinciFolioBackground(tech) {
+      ctx.clearRect(0, 0, 500, 500);
+      const grad = ctx.createRadialGradient(240, 225, 20, 240, 240, 280);
+      grad.addColorStop(0, "#FFFDF8");
+      grad.addColorStop(0.7, "#F7F4EC");
+      grad.addColorStop(1, "#EDE6D5");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 500, 500);
+
+      // da Vinci Vitruvian circle & compass ticks
+      ctx.save();
+      ctx.strokeStyle = "rgba(197, 155, 39, 0.24)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(228, 252, 178, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeRect(84, 108, 288, 288);
+      for (let deg = 0; deg < 360; deg += 15) {
+        const rad = (deg * Math.PI) / 180;
+        const r1 = deg % 45 === 0 ? 170 : 174;
+        ctx.beginPath();
+        ctx.moveTo(228 + Math.cos(rad) * r1, 252 + Math.sin(rad) * r1);
+        ctx.lineTo(228 + Math.cos(rad) * 178, 252 + Math.sin(rad) * 178);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Calligraphic Hanzi Watermark (top-left)
+      ctx.save();
+      ctx.fillStyle = "rgba(26, 25, 24, 0.065)";
+      ctx.font = "700 40px Georgia, serif";
+      tech.hanzi.split("").forEach((ch, idx) => {
+        ctx.fillText(ch, 18, 62 + idx * 45);
+      });
+      ctx.restore();
+
+      // Cinnabar Chop Stamp (bottom-left)
+      ctx.save();
+      ctx.translate(18, 434);
+      ctx.fillStyle = "rgba(178, 34, 34, 0.9)";
+      roundRect(ctx, 0, 0, 44, 44, 6);
+      ctx.fill();
+      ctx.strokeStyle = "#FFFDF8";
+      ctx.lineWidth = 1.2;
+      roundRect(ctx, 3, 3, 38, 38, 4);
+      ctx.stroke();
+      ctx.fillStyle = "#FFFDF8";
+      ctx.font = "700 12px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText("借地力", 22, 20);
+      ctx.font = "700 8px monospace";
+      ctx.fillText(tech.techniqueId, 22, 35);
+      ctx.restore();
+
+      // Folio Caption
+      ctx.save();
+      ctx.fillStyle = COLORS.muted;
+      ctx.font = "700 10px monospace";
+      ctx.fillText(`FOLIO ${tech.techniqueId} · ${tech.cantoneseTerm.toUpperCase()}`, 70, 24);
+      ctx.fillStyle = COLORS.sumi;
+      ctx.font = "700 13.5px Georgia, serif";
+      ctx.fillText(`Weight Distribution: ${tech.weightSplit}`, 70, 42);
+      ctx.restore();
+
+      // Perspective Mat Floor Plane
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(45, 400);
+      ctx.lineTo(445, 400);
+      ctx.lineTo(485, 466);
+      ctx.lineTo(15, 466);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(226, 221, 210, 0.36)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(92, 88, 82, 0.25)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      for (let i = 1; i < 6; i++) {
+        const u = i / 6;
+        ctx.beginPath();
+        ctx.moveTo(45 + u * 400, 400);
+        ctx.lineTo(15 + u * 470, 466);
+        ctx.strokeStyle = "rgba(92, 88, 82, 0.13)";
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Lam Sai-Wing Tapered Brushstroke Limb + da Vinci shading lines
+    function drawInkLimb(p1, p2, r1, r2, fillStyle, strokeWidth = 2.4, withHatching = true) {
+      const dx = p2.x - p1.x;
+      const dy = p2.y - p1.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len;
+      const ny = dx / len;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(p1.x + nx * r1, p1.y + ny * r1);
+      ctx.lineTo(p2.x + nx * r2, p2.y + ny * r2);
+      ctx.arc(p2.x, p2.y, r2, Math.atan2(ny, nx), Math.atan2(-ny, -nx), false);
+      ctx.lineTo(p1.x - nx * r1, p1.y - ny * r1);
+      ctx.arc(p1.x, p1.y, r1, Math.atan2(-ny, -nx), Math.atan2(ny, nx), false);
+      ctx.closePath();
+
+      ctx.fillStyle = fillStyle;
+      ctx.fill();
+      ctx.strokeStyle = COLORS.sumi;
+      ctx.lineWidth = strokeWidth;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.stroke();
+
+      // Subtle da Vinci contour fold lines along mid-limb
+      if (withHatching && len > 30) {
+        ctx.strokeStyle = "rgba(26, 25, 24, 0.22)";
+        ctx.lineWidth = 0.9;
+        for (let t = 0.35; t <= 0.65; t += 0.15) {
+          const cx = p1.x + dx * t;
+          const cy = p1.y + dy * t;
+          const r = r1 + (r2 - r1) * t;
+          ctx.beginPath();
+          ctx.moveTo(cx + nx * (r * 0.25), cy + ny * (r * 0.25));
+          ctx.lineTo(cx + nx * (r * 0.85), cy + ny * (r * 0.85));
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawFootTripod(x, y, angleDeg = 0, scale = 1, activeGlow = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate((angleDeg * Math.PI) / 180);
+      ctx.scale(scale, scale);
+
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 15, 7.2, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "#1A1918";
+      ctx.fill();
+      ctx.strokeStyle = "#FFFDF8";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      if (activeGlow > 0) {
+        const pts = [{ px: -9, py: 0 }, { px: 7, py: -4 }, { px: 7, py: 4 }];
+        pts.forEach((pt) => {
+          ctx.beginPath();
+          ctx.arc(pt.px, pt.py, 2.7, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(197, 155, 39, ${0.75 + 0.25 * activeGlow})`;
+          ctx.fill();
+        });
+      }
+      ctx.restore();
+    }
+
+    function drawAnimatedVectorArrow(x1, y1, x2, y2, phase, color = COLORS.cinnabar, label = "", labelOffset = null) {
+      ctx.save();
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy) || 1;
+      const ux = dx / len;
+      const uy = dy / len;
+
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = 0.28;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.globalAlpha = 0.92;
+      ctx.setLineDash([9, 7]);
+      ctx.lineDashOffset = -phase * 32;
+      ctx.lineWidth = 3.1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const beadT = phase % 1;
+      const bx = x1 + dx * beadT;
+      const by = y1 + dy * beadT;
+      ctx.beginPath();
+      ctx.arc(bx, by, 4, 0, Math.PI * 2);
+      ctx.fillStyle = COLORS.brass;
+      ctx.fill();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      const head = 9.5;
+      const angle = Math.atan2(dy, dx);
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - head * Math.cos(angle - Math.PI / 6), y2 - head * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(x2 - head * Math.cos(angle + Math.PI / 6), y2 - head * Math.sin(angle + Math.PI / 6));
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+
+      if (label) {
+        const lx = labelOffset ? labelOffset.x : (x1 + x2) / 2 + uy * 12;
+        const ly = labelOffset ? labelOffset.y : (y1 + y2) / 2 - ux * 12;
+        drawAnnotationBadge(lx, ly, label, color);
+      }
+      ctx.restore();
+    }
+
+    function drawAnnotationBadge(x, y, text, borderColor = COLORS.brass, bg = "rgba(255, 253, 248, 0.95)") {
+      ctx.save();
+      ctx.font = "700 10px monospace";
+      const w = ctx.measureText(text).width + 11;
+      const h = 17;
+      const bx = Math.max(8, Math.min(492 - w, x - w / 2));
+      const by = Math.max(8, Math.min(492 - h, y - h / 2));
+      roundRect(ctx, bx, by, w, h, 4.5);
+      ctx.fillStyle = bg;
+      ctx.fill();
+      ctx.strokeStyle = borderColor;
+      ctx.lineWidth = 1.15;
+      ctx.stroke();
+      ctx.fillStyle = COLORS.sumi;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, bx + w / 2, by + h / 2 + 0.5);
+      ctx.restore();
+    }
+
+    function drawAngleArc(cx, cy, radius, startRad, endRad, label, color = COLORS.brass, badgePos = null) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, startRad, endRad);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = "rgba(197, 155, 39, 0.65)";
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(startRad) * (radius + 11), cy + Math.sin(startRad) * (radius + 11));
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(endRad) * (radius + 11), cy + Math.sin(endRad) * (radius + 11));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const mid = (startRad + endRad) / 2;
+      const bx = badgePos ? badgePos.x : cx + Math.cos(mid) * (radius + 22);
+      const by = badgePos ? badgePos.y : cy + Math.sin(mid) * (radius + 22);
+      drawAnnotationBadge(bx, by, label, color);
+      ctx.restore();
+    }
+
+    function drawPlumbLine(x, topY, bottomY, label) {
+      if (!state.layers.plumb) return;
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(x, topY);
+      ctx.lineTo(x, bottomY);
+      ctx.strokeStyle = "rgba(45, 106, 79, 0.72)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.beginPath();
+      ctx.moveTo(x - 5, bottomY - 9);
+      ctx.lineTo(x + 5, bottomY - 9);
+      ctx.lineTo(x, bottomY);
+      ctx.closePath();
+      ctx.fillStyle = COLORS.jade;
+      ctx.fill();
+
+      drawAnnotationBadge(x, topY - 12, label, COLORS.jade);
+      ctx.restore();
+    }
+
+    function drawMcGillCoreHoop(cx, cy, rx, ry, depth) {
+      ctx.save();
+      const pulse = 1 + depth * 0.08;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx * pulse, ry, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(45, 106, 79, ${0.55 + depth * 0.35})`;
+      ctx.lineWidth = 2.3;
+      ctx.setLineDash([5, 3]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = `rgba(45, 106, 79, ${0.08 + depth * 0.09})`;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawHeadAndGaze(x, y, tiltDeg = 0, facingRight = true, showQuietEye = false, breathDepth = 0, gazeEndX = null) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate((tiltDeg * Math.PI) / 180);
+
+      // Neck column
+      ctx.fillStyle = "#FFFDF8";
+      ctx.strokeStyle = COLORS.sumi;
+      ctx.lineWidth = 2;
+      ctx.fillRect(-5.5, 13, 11, 10);
+      ctx.strokeRect(-5.5, 13, 11, 10);
+
+      // Head silhouette
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 15, 18, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "#FFFDF8";
+      ctx.fill();
+      ctx.strokeStyle = COLORS.sumi;
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+
+      // Sumi hair cap + traditional topknot hint
+      ctx.beginPath();
+      ctx.arc(0, -3, 15, Math.PI * 1.04, Math.PI * 1.96);
+      ctx.fillStyle = COLORS.sumi;
+      ctx.fill();
+
+      const dir = facingRight ? 1 : -1;
+      ctx.fillStyle = COLORS.sumi;
+      ctx.beginPath();
+      ctx.arc(dir * 6.5, -1, 2, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (showQuietEye) {
+        const endOffset = gazeEndX ? (gazeEndX - x) : (dir * 112);
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(dir * 12, -1);
+        ctx.lineTo(endOffset, -1);
+        ctx.strokeStyle = `rgba(178, 34, 34, ${0.48 + 0.34 * Math.sin(breathDepth * Math.PI)})`;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(endOffset, -1, 4.2, 0, Math.PI * 2);
+        ctx.strokeStyle = COLORS.cinnabar;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    function drawKungFuTorso(shoulderL, shoulderR, hipL, hipR, depth = 0) {
+      ctx.save();
+      const sCx = (shoulderL.x + shoulderR.x) / 2;
+      const sCy = (shoulderL.y + shoulderR.y) / 2;
+      const hCx = (hipL.x + hipR.x) / 2;
+      const hCy = (hipL.y + hipR.y) / 2;
+      const pad = depth * 2.5;
+
+      ctx.beginPath();
+      ctx.moveTo(shoulderL.x - pad, shoulderL.y);
+      ctx.lineTo(shoulderR.x + pad, shoulderR.y);
+      ctx.lineTo(hipR.x + pad * 0.7, hipR.y + 6);
+      ctx.lineTo(hipL.x - pad * 0.7, hipL.y + 6);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(26, 25, 24, 0.085)";
+      ctx.fill();
+      ctx.strokeStyle = COLORS.sumi;
+      ctx.lineWidth = 2.6;
+      ctx.lineJoin = "round";
+      ctx.stroke();
+
+      // Traditional Kung Fu collar frogs
+      ctx.beginPath();
+      ctx.moveTo(sCx - 5, sCy);
+      ctx.lineTo(sCx + 3, sCy + 13);
+      ctx.lineTo(sCx + 1, hCy - 4);
+      ctx.strokeStyle = "rgba(26, 25, 24, 0.45)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Cinnabar Waist Sash + Knot
+      ctx.beginPath();
+      ctx.moveTo(hipL.x - 2, hipL.y - 2);
+      ctx.lineTo(hipR.x + 2, hipR.y - 2);
+      ctx.lineTo(hipR.x + 3, hipR.y + 6);
+      ctx.lineTo(hipL.x - 3, hipL.y + 6);
+      ctx.closePath();
+      ctx.fillStyle = COLORS.cinnabar;
+      ctx.fill();
+      ctx.strokeStyle = COLORS.sumi;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawNS01(breath, phasePulse) {
+      const bowOsc = 4 + breath.depth * 9;
+      const hip = { x: 205, y: 286 };
+      const rad = (bowOsc * Math.PI) / 180;
+      const torsoLen = 100;
+      const shoulderC = { x: hip.x + Math.sin(rad) * torsoLen, y: hip.y - Math.cos(rad) * torsoLen };
+      const head = { x: shoulderC.x + 4, y: shoulderC.y - 30 };
+
+      const kneeL = { x: 194, y: 360 };
+      const kneeR = { x: 217, y: 360 };
+      const ankleL = { x: 192, y: 436 };
+      const ankleR = { x: 216, y: 436 };
+
+      drawInkLimb({ x: 194, y: 292 }, kneeL, 14, 11, "rgba(26,25,24,0.13)");
+      drawInkLimb(kneeL, ankleL, 11, 8, "rgba(26,25,24,0.13)");
+      drawInkLimb({ x: 216, y: 292 }, kneeR, 14, 11, "rgba(26,25,24,0.13)");
+      drawInkLimb(kneeR, ankleR, 11, 8, "rgba(26,25,24,0.13)");
+      drawFootTripod(194, 439, 0, 1.0, 0.7 + 0.3 * breath.depth);
+      drawFootTripod(218, 439, 0, 1.0, 0.7 + 0.3 * breath.depth);
+
+      drawKungFuTorso(
+        { x: shoulderC.x - 16, y: shoulderC.y },
+        { x: shoulderC.x + 17, y: shoulderC.y + 3 },
+        { x: hip.x - 15, y: hip.y },
+        { x: hip.x + 15, y: hip.y },
+        breath.depth
+      );
+      drawMcGillCoreHoop(hip.x + 4, hip.y - 25, 22, 10, breath.depth);
+
+      const elbowL = { x: shoulderC.x + 16, y: shoulderC.y + 42 };
+      const elbowR = { x: shoulderC.x + 30, y: shoulderC.y + 46 };
+      const clasp = { x: shoulderC.x + 70 + breath.depth * 3, y: shoulderC.y + 18 };
+
+      drawInkLimb({ x: shoulderC.x - 10, y: shoulderC.y + 6 }, elbowL, 9, 7.5, "rgba(26,25,24,0.08)", 2.3, false);
+      drawInkLimb(elbowL, clasp, 7.5, 6, "rgba(26,25,24,0.08)", 2.3, false);
+      drawInkLimb({ x: shoulderC.x + 13, y: shoulderC.y + 8 }, elbowR, 9, 7.5, "rgba(26,25,24,0.09)", 2.3, false);
+      drawInkLimb(elbowR, clasp, 7.5, 6, "rgba(26,25,24,0.09)", 2.3, false);
+
+      // Sun Fist (Right) + Flat Moon Palm (Left)
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(clasp.x - 2, clasp.y, 7.8, 0, Math.PI * 2);
+      ctx.fillStyle = "#FFFDF8";
+      ctx.fill();
+      ctx.strokeStyle = COLORS.cinnabar;
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(clasp.x + 7, clasp.y - 12);
+      ctx.lineTo(clasp.x + 7, clasp.y + 11);
+      ctx.strokeStyle = COLORS.jade;
+      ctx.lineWidth = 4;
+      ctx.lineCap = "round";
+      ctx.stroke();
+      ctx.restore();
+
+      drawHeadAndGaze(head.x, head.y, 0, true, true, breath.depth, 336);
+
+      if (state.layers.plumb) {
+        drawPlumbLine(205, 118, 448, "COM 50/50 · Bing Bo");
+      }
+
+      if (state.layers.vectors) {
+        drawAnimatedVectorArrow(205, 440, 205, 314, phasePulse, COLORS.cinnabar, "Foot Tripod Root", { x: 132, y: 382 });
+        drawAnimatedVectorArrow(clasp.x + 12, clasp.y, clasp.x + 28, head.y + 14, phasePulse, COLORS.jade, "<110ms Fitts Fence", { x: 388, y: 184 });
+      }
+
+      if (state.layers.angles) {
+        drawAngleArc(hip.x, hip.y, 34, -Math.PI / 2, -Math.PI / 2 + rad + 0.14, "10°–15° Hip Hinge", COLORS.brass, { x: 124, y: 256 });
+        drawAnnotationBadge(354, 240, "10–12\" Sternum Clearance", COLORS.brass);
+        drawAnnotationBadge(318, 270, "15°–20° Elbow Float", COLORS.brass);
+        drawAnnotationBadge(295, 134, "Quiet Eye Horizon", COLORS.cinnabar);
+      }
+    }
+
+    function drawNS02(breath, phasePulse) {
+      const leadFoot = { x: 274, y: 438 };
+      const rearFoot = { x: 148, y: 428 };
+      const leadKnee = { x: 273, y: 356 };
+      const rearKnee = { x: 168, y: 353 };
+      const hipC = { x: 215, y: 285 };
+      const shoulderC = { x: 221, y: 184 };
+      const head = { x: 225, y: 152 };
+
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = "rgba(92,88,82,0.35)";
+      ctx.beginPath();
+      ctx.moveTo(95, 440); ctx.lineTo(340, 440);
+      ctx.moveTo(95, 426); ctx.lineTo(340, 426);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      drawInkLimb({ x: hipC.x - 12, y: hipC.y }, rearKnee, 14, 11, "rgba(26,25,24,0.12)");
+      drawInkLimb(rearKnee, rearFoot, 11, 8, "rgba(26,25,24,0.12)");
+      drawInkLimb({ x: hipC.x + 12, y: hipC.y }, leadKnee, 14, 11, "rgba(26,25,24,0.15)");
+      drawInkLimb(leadKnee, leadFoot, 11, 8, "rgba(26,25,24,0.15)");
+
+      drawFootTripod(rearFoot.x, rearFoot.y, -35, 0.95, 0.8);
+      drawFootTripod(leadFoot.x, leadFoot.y, 0, 1.05, 1.0);
+
+      drawKungFuTorso(
+        { x: shoulderC.x - 17, y: shoulderC.y },
+        { x: shoulderC.x + 18, y: shoulderC.y },
+        { x: hipC.x - 16, y: hipC.y },
+        { x: hipC.x + 16, y: hipC.y },
+        breath.depth
+      );
+      drawMcGillCoreHoop(hipC.x + 2, hipC.y - 25, 22, 10, breath.depth);
+
+      const leadElbow = { x: shoulderC.x + 24, y: shoulderC.y + 40 };
+      const leadHand = { x: leadElbow.x + 48, y: shoulderC.y - 10 + Math.sin(phasePulse * Math.PI * 2) * 2 };
+      const rearElbow = { x: shoulderC.x + 8, y: shoulderC.y + 44 };
+      const rearHand = { x: shoulderC.x + 24, y: shoulderC.y + 2 };
+
+      drawInkLimb({ x: shoulderC.x + 14, y: shoulderC.y + 6 }, leadElbow, 9, 7.5, "rgba(26,25,24,0.09)", 2.3, false);
+      drawInkLimb(leadElbow, leadHand, 7.5, 6, "rgba(26,25,24,0.09)", 2.3, false);
+      drawInkLimb({ x: shoulderC.x - 8, y: shoulderC.y + 8 }, rearElbow, 9, 7.5, "rgba(26,25,24,0.11)", 2.3, false);
+      drawInkLimb(rearElbow, rearHand, 7.5, 6, "rgba(26,25,24,0.11)", 2.3, false);
+
+      [leadHand, rearHand].forEach((h) => {
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, 6.8, 0, Math.PI * 2);
+        ctx.fillStyle = "#FFFDF8";
+        ctx.fill();
+        ctx.strokeStyle = COLORS.sumi;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+      });
+
+      drawHeadAndGaze(head.x, head.y, 4, true, true, breath.depth, 342);
+
+      // 4-Quadrant Gate Box shifted cleanly down & right
+      const gateCx = leadHand.x + 54;
+      const gateCy = shoulderC.y + 44;
+      ctx.save();
+      ctx.strokeStyle = "rgba(178, 34, 34, 0.55)";
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([4, 3]);
+      ctx.strokeRect(gateCx - 38, gateCy - 46, 76, 92);
+      ctx.beginPath();
+      ctx.moveTo(gateCx, gateCy - 46); ctx.lineTo(gateCx, gateCy + 46);
+      ctx.moveTo(gateCx - 38, gateCy); ctx.lineTo(gateCx + 38, gateCy);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = COLORS.cinnabar;
+      ctx.font = "700 9px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("4-GATE BOX", gateCx, gateCy - 52);
+      ctx.fillText("UI", gateCx - 19, gateCy - 22);
+      ctx.fillText("UO", gateCx + 19, gateCy - 22);
+      ctx.fillText("LI", gateCx - 19, gateCy + 26);
+      ctx.fillText("LO", gateCx + 19, gateCy + 26);
+      ctx.restore();
+
+      if (state.layers.plumb) {
+        drawPlumbLine(235, 118, 448, "COM 60/40 · Sam Jim");
+      }
+
+      if (state.layers.vectors) {
+        drawAnimatedVectorArrow(rearFoot.x, rearFoot.y, hipC.x, hipC.y, phasePulse, COLORS.cinnabar, "45° GRF Support", { x: 112, y: 356 });
+        drawAnimatedVectorArrow(leadHand.x + 4, leadHand.y + 8, gateCx - 38, gateCy - 22, phasePulse, COLORS.jade, "4–6\" Fitts (<100ms)", { x: 364, y: 296 });
+      }
+
+      if (state.layers.angles) {
+        drawAngleArc(leadElbow.x, leadElbow.y, 22, -1.25, -0.1, "105° Elbow", COLORS.brass, { x: 245, y: 248 });
+        drawAnnotationBadge(290, 126, "Quiet Eye (80–120ms)", COLORS.cinnabar);
+        drawAnnotationBadge(255, 468, "Sam Jim (Nose-Wrist-Toe)", COLORS.brass);
+      }
+    }
+
+    function drawNS03(breath, phasePulse) {
+      const sink = breath.depth * 3;
+      const cx = 236;
+      const footL = { x: cx - 102, y: 440 };
+      const footR = { x: cx + 102, y: 440 };
+      const kneeL = { x: cx - 88, y: 352 + sink * 0.5 };
+      const kneeR = { x: cx + 88, y: 352 + sink * 0.5 };
+      const hipL = { x: cx - 24, y: 294 + sink };
+      const hipR = { x: cx + 24, y: 294 + sink };
+      const shoulderL = { x: cx - 34, y: 192 + sink * 0.8 };
+      const shoulderR = { x: cx + 34, y: 192 + sink * 0.8 };
+      const head = { x: cx, y: 158 + sink * 0.6 };
+
+      ctx.save();
+      ctx.strokeStyle = COLORS.muted;
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.moveTo(footL.x, 456); ctx.lineTo(footR.x, 456);
+      ctx.moveTo(footL.x, 450); ctx.lineTo(footL.x, 462);
+      ctx.moveTo(footR.x, 450); ctx.lineTo(footR.x, 462);
+      ctx.stroke();
+      ctx.restore();
+
+      drawInkLimb(hipL, kneeL, 15, 12, "rgba(26,25,24,0.14)");
+      drawInkLimb(kneeL, footL, 12, 8.5, "rgba(26,25,24,0.14)");
+      drawInkLimb(hipR, kneeR, 15, 12, "rgba(26,25,24,0.14)");
+      drawInkLimb(kneeR, footR, 12, 8.5, "rgba(26,25,24,0.14)");
+
+      drawFootTripod(footL.x, footL.y, -90, 1.15, 0.65 + 0.35 * breath.depth);
+      drawFootTripod(footR.x, footR.y, -90, 1.15, 0.65 + 0.35 * breath.depth);
+
+      // Spiral External Femoral Torque curved arrows + arrowheads
+      if (state.layers.vectors) {
+        [
+          { x: kneeL.x - 12, y: kneeL.y - 16, dir: -1 },
+          { x: kneeR.x + 12, y: kneeR.y - 16, dir: 1 }
+        ].forEach((s) => {
+          ctx.save();
+          ctx.strokeStyle = COLORS.brass;
+          ctx.fillStyle = COLORS.brass;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          if (s.dir < 0) {
+            ctx.arc(s.x + 16, s.y, 18, Math.PI * 0.72, Math.PI * 1.42);
+            ctx.stroke();
+            const ax = s.x + 16 + Math.cos(Math.PI * 1.42) * 18;
+            const ay = s.y + Math.sin(Math.PI * 1.42) * 18;
+            ctx.beginPath(); ctx.arc(ax, ay, 3.2, 0, Math.PI * 2); ctx.fill();
+          } else {
+            ctx.arc(s.x - 16, s.y, 18, -Math.PI * 0.42, Math.PI * 0.28);
+            ctx.stroke();
+            const ax = s.x - 16 + Math.cos(-Math.PI * 0.42) * 18;
+            const ay = s.y + Math.sin(-Math.PI * 0.42) * 18;
+            ctx.beginPath(); ctx.arc(ax, ay, 3.2, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        });
+      }
+
+      drawKungFuTorso(shoulderL, shoulderR, hipL, hipR, breath.depth);
+      drawMcGillCoreHoop(cx, hipL.y - 22, 30, 11, breath.depth);
+
+      const elbowL = { x: cx - 44, y: shoulderL.y + 52 };
+      const elbowR = { x: cx + 44, y: shoulderR.y + 52 };
+      const fistL = { x: cx - 31, y: hipL.y - 26 };
+      const fistR = { x: cx + 31, y: hipR.y - 26 };
+
+      drawInkLimb(shoulderL, elbowL, 9.5, 7.5, "rgba(26,25,24,0.09)", 2.3, false);
+      drawInkLimb(elbowL, fistL, 7.5, 6, "rgba(26,25,24,0.09)", 2.3, false);
+      drawInkLimb(shoulderR, elbowR, 9.5, 7.5, "rgba(26,25,24,0.09)", 2.3, false);
+      drawInkLimb(elbowR, fistR, 7.5, 6, "rgba(26,25,24,0.09)", 2.3, false);
+
+      [fistL, fistR].forEach((f) => {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, 7.2, 0, Math.PI * 2);
+        ctx.fillStyle = "#FFFDF8";
+        ctx.fill();
+        ctx.strokeStyle = COLORS.cinnabar;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+      });
+
+      drawHeadAndGaze(head.x, head.y, 0, true, false, breath.depth);
+
+      // 4 Horizontal Alignment Levels (Sei Ping 四平)
+      ctx.save();
+      ctx.setLineDash([3, 4]);
+      ctx.strokeStyle = "rgba(45, 106, 79, 0.34)";
+      ctx.lineWidth = 1;
+      [shoulderL.y, hipL.y, kneeL.y].forEach((ly) => {
+        ctx.beginPath();
+        ctx.moveTo(cx - 120, ly);
+        ctx.lineTo(cx + 120, ly);
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      if (state.layers.plumb) {
+        drawPlumbLine(cx, 118, 440, "COM 50/50 · Wall-Spine");
+      }
+
+      if (state.layers.vectors) {
+        drawAnimatedVectorArrow(footL.x, footL.y - 4, hipL.x - 4, hipL.y + 4, phasePulse, COLORS.cinnabar, "Ze Dei Lik", { x: 118, y: 376 });
+        drawAnimatedVectorArrow(footR.x, footR.y - 4, hipR.x + 4, hipR.y + 4, phasePulse, COLORS.cinnabar);
+      }
+
+      if (state.layers.angles) {
+        drawAngleArc(kneeR.x, kneeR.y, 26, Math.PI * 0.5, Math.PI * 0.85, "45°–60° Knee", COLORS.brass, { x: 280, y: 396 });
+        drawAnnotationBadge(250, 476, "1.5–2.0× Shoulder Width · 3-Pt Tripod (0°–15°)", COLORS.brass);
+        drawAnnotationBadge(118, hipL.y - 26, "McGill 360° Hoop", COLORS.jade);
+        drawAnnotationBadge(362, kneeR.y - 36, "Spiral Torque Out", COLORS.brass);
+      }
+    }
+
+    function drawNS04(breath, phasePulse) {
+      const sink = breath.depth * 2.5;
+      const rearFoot = { x: 114, y: 436 };
+      const leadFoot = { x: 326, y: 440 };
+      const leadKnee = { x: 325, y: 344 + sink * 0.5 };
+      const rearKnee = { x: 178, y: 360 + sink * 0.3 };
+      const hipC = { x: 238, y: 284 + sink };
+      const shoulderC = { x: 242, y: 184 + sink * 0.8 };
+      const head = { x: 246, y: 152 + sink * 0.6 };
+
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = "rgba(92,88,82,0.35)";
+      ctx.beginPath();
+      ctx.moveTo(80, 444); ctx.lineTo(378, 444);
+      ctx.moveTo(80, 430); ctx.lineTo(378, 430);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      drawInkLimb({ x: hipC.x - 10, y: hipC.y }, rearKnee, 14.5, 11.5, "rgba(26,25,24,0.12)");
+      drawInkLimb(rearKnee, rearFoot, 11.5, 8.5, "rgba(26,25,24,0.12)");
+      drawInkLimb({ x: hipC.x + 12, y: hipC.y }, leadKnee, 15, 12, "rgba(26,25,24,0.15)");
+      drawInkLimb(leadKnee, leadFoot, 12, 8.5, "rgba(26,25,24,0.15)");
+
+      // Rear-Heel Coin Clamp
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(rearFoot.x - 8, rearFoot.y + 6, 9, 3.5, 0, 0, Math.PI * 2);
+      ctx.fillStyle = COLORS.brass;
+      ctx.fill();
+      ctx.strokeStyle = COLORS.sumi;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.restore();
+
+      drawFootTripod(rearFoot.x, rearFoot.y, -40, 1.05, 0.9);
+      drawFootTripod(leadFoot.x, leadFoot.y, 0, 1.1, 1.0);
+
+      drawKungFuTorso(
+        { x: shoulderC.x - 18, y: shoulderC.y },
+        { x: shoulderC.x + 18, y: shoulderC.y },
+        { x: hipC.x - 16, y: hipC.y },
+        { x: hipC.x + 16, y: hipC.y },
+        breath.depth
+      );
+      drawMcGillCoreHoop(hipC.x + 2, hipC.y - 24, 24, 10, breath.depth);
+
+      const leadElbow = { x: shoulderC.x + 28, y: shoulderC.y + 38 };
+      const leadHand = { x: leadElbow.x + 42, y: shoulderC.y - 8 };
+      const rearElbow = { x: shoulderC.x - 28, y: shoulderC.y + 48 };
+      const rearFist = { x: hipC.x + 2, y: hipC.y - 26 };
+
+      drawInkLimb({ x: shoulderC.x + 14, y: shoulderC.y + 6 }, leadElbow, 9.5, 7.5, "rgba(26,25,24,0.09)", 2.3, false);
+      drawInkLimb(leadElbow, leadHand, 7.5, 6, "rgba(26,25,24,0.09)", 2.3, false);
+      drawInkLimb({ x: shoulderC.x - 12, y: shoulderC.y + 8 }, rearElbow, 9.5, 7.5, "rgba(26,25,24,0.11)", 2.3, false);
+      drawInkLimb(rearElbow, rearFist, 7.5, 6, "rgba(26,25,24,0.11)", 2.3, false);
+
+      [leadHand, rearFist].forEach((h, i) => {
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, 7, 0, Math.PI * 2);
+        ctx.fillStyle = "#FFFDF8";
+        ctx.fill();
+        ctx.strokeStyle = i === 1 ? COLORS.cinnabar : COLORS.sumi;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+      });
+
+      drawHeadAndGaze(head.x, head.y, 0, true, true, breath.depth, 342);
+
+      if (state.layers.plumb) {
+        drawPlumbLine(256, 118, 448, "COM 60/40 · Railroad Track");
+      }
+
+      if (state.layers.vectors) {
+        drawAnimatedVectorArrow(rearFoot.x, rearFoot.y - 4, hipC.x + 10, shoulderC.y + 42, phasePulse, COLORS.cinnabar, "45° Ze Dei Lik Strut", { x: 146, y: 318 });
+        drawAnimatedVectorArrow(leadFoot.x, leadFoot.y - 4, leadKnee.x, leadKnee.y + 10, phasePulse, COLORS.jade, "90° Brake Post", { x: 392, y: 374 });
+      }
+
+      if (state.layers.angles) {
+        drawAngleArc(rearKnee.x, rearKnee.y, 26, Math.PI * 0.72, Math.PI * 0.95, "10°–15° Micro-Bend", COLORS.brass, { x: 120, y: 388 });
+        drawAngleArc(leadFoot.x, leadFoot.y, 26, -Math.PI / 2, 0, "90° Vertical Shin", COLORS.jade, { x: 406, y: 418 });
+        drawAnnotationBadge(140, 472, "45° Coin-Clamp Heel", COLORS.brass);
+      }
+    }
+
+    function drawNS05(breath, phasePulse) {
+      const sink = breath.depth * 2.5;
+      const rearFoot = { x: 185, y: 438 };
+      const rearKnee = { x: 204, y: 356 + sink * 0.5 };
+      const hipC = { x: 188, y: 284 + sink };
+      const shoulderC = { x: 190, y: 184 + sink * 0.8 };
+      const head = { x: 192, y: 152 + sink * 0.6 };
+
+      const probeLift = Math.max(0, Math.sin(phasePulse * Math.PI * 2)) * 9;
+      const leadKnee = { x: 264, y: 352 - probeLift * 0.4 };
+      const leadBall = { x: 288, y: 437 - probeLift };
+
+      ctx.save();
+      ctx.strokeStyle = COLORS.brass;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(155, 438); ctx.lineTo(215, 438);
+      ctx.moveTo(185, 438); ctx.lineTo(306, 438);
+      ctx.stroke();
+      ctx.restore();
+
+      drawInkLimb({ x: hipC.x - 8, y: hipC.y }, rearKnee, 15.5, 12, "rgba(26,25,24,0.16)");
+      drawInkLimb(rearKnee, rearFoot, 12, 8.5, "rgba(26,25,24,0.16)");
+      drawInkLimb({ x: hipC.x + 12, y: hipC.y }, leadKnee, 14, 11, "rgba(26,25,24,0.10)");
+      drawInkLimb(leadKnee, { x: leadBall.x - 4, y: leadBall.y - 7 }, 11, 7.5, "rgba(26,25,24,0.10)");
+
+      drawFootTripod(rearFoot.x, rearFoot.y, 18, 1.15, 1.0);
+
+      ctx.save();
+      ctx.translate(leadBall.x, leadBall.y);
+      ctx.rotate(-0.36);
+      ctx.beginPath();
+      ctx.ellipse(-6, -2, 13, 6.5, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "#1A1918";
+      ctx.fill();
+      ctx.strokeStyle = "#FFFDF8";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(3, 0, 3, 0, Math.PI * 2);
+      ctx.fillStyle = COLORS.brass;
+      ctx.fill();
+      ctx.restore();
+
+      drawKungFuTorso(
+        { x: shoulderC.x - 16, y: shoulderC.y },
+        { x: shoulderC.x + 17, y: shoulderC.y },
+        { x: hipC.x - 15, y: hipC.y },
+        { x: hipC.x + 15, y: hipC.y },
+        breath.depth
+      );
+      drawMcGillCoreHoop(hipC.x, hipC.y - 24, 21, 10, breath.depth);
+
+      const leadElbow = { x: shoulderC.x + 26, y: shoulderC.y + 40 };
+      const leadHand = { x: leadElbow.x + 42, y: shoulderC.y - 10 };
+      const rearElbow = { x: shoulderC.x + 6, y: shoulderC.y + 44 };
+      const rearHand = { x: shoulderC.x + 24, y: shoulderC.y + 2 };
+
+      drawInkLimb({ x: shoulderC.x + 12, y: shoulderC.y + 6 }, leadElbow, 9, 7.5, "rgba(26,25,24,0.09)", 2.3, false);
+      drawInkLimb(leadElbow, leadHand, 7.5, 6, "rgba(26,25,24,0.09)", 2.3, false);
+      drawInkLimb({ x: shoulderC.x - 8, y: shoulderC.y + 8 }, rearElbow, 9, 7.5, "rgba(26,25,24,0.11)", 2.3, false);
+      drawInkLimb(rearElbow, rearHand, 7.5, 6, "rgba(26,25,24,0.11)", 2.3, false);
+
+      [leadHand, rearHand].forEach((h) => {
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, 7, 0, Math.PI * 2);
+        ctx.fillStyle = "#FFFDF8";
+        ctx.fill();
+        ctx.strokeStyle = COLORS.sumi;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+      });
+
+      drawHeadAndGaze(head.x, head.y, 0, true, true, breath.depth, 336);
+
+      if (state.layers.plumb) {
+        drawPlumbLine(187, 118, 446, "85–90% Rear Heel Pocket");
+      }
+
+      if (state.layers.vectors) {
+        drawAnimatedVectorArrow(rearFoot.x, rearFoot.y - 4, hipC.x, hipC.y, phasePulse, COLORS.cinnabar, "85–90% Root", { x: 126, y: 368 });
+        drawAnimatedVectorArrow(leadBall.x + 14, leadBall.y - 8, leadBall.x + 56, leadBall.y - 104, phasePulse, COLORS.jade, "<60ms Kick Unweight", { x: 374, y: 378 });
+      }
+
+      if (state.layers.angles) {
+        drawAnnotationBadge(130, 222, "0° Vertical Spine", COLORS.jade);
+        drawAnnotationBadge(255, 470, "12–18\" '丁' T-Foot · Thin-Ice 10%", COLORS.brass);
+      }
+    }
+
+    function drawNS06(breath, phasePulse) {
+      const standFoot = { x: 215, y: 440 };
+      const standKnee = { x: 222, y: 360 };
+      const hipL = { x: 204, y: 282 };
+      const hipR = { x: 234, y: 282 };
+      const shoulderL = { x: 200, y: 184 };
+      const shoulderR = { x: 236, y: 184 };
+      const head = { x: 219, y: 150 };
+
+      const raisedKnee = { x: 294, y: 278 + Math.sin(phasePulse * Math.PI * 2) * 2 };
+      const raisedAnkle = { x: 292, y: 358 };
+
+      drawInkLimb(hipL, standKnee, 15, 12, "rgba(26,25,24,0.16)");
+      drawInkLimb(standKnee, standFoot, 12, 8.5, "rgba(26,25,24,0.16)");
+      drawFootTripod(standFoot.x, standFoot.y, 0, 1.15, 1.0);
+
+      drawInkLimb(hipR, raisedKnee, 14.5, 11.5, "rgba(26,25,24,0.13)");
+      drawInkLimb(raisedKnee, raisedAnkle, 11.5, 8, "rgba(26,25,24,0.13)");
+
+      ctx.save();
+      ctx.translate(raisedAnkle.x, raisedAnkle.y);
+      ctx.rotate(0.6);
+      ctx.beginPath();
+      ctx.ellipse(6, 4, 12, 6, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "#1A1918";
+      ctx.fill();
+      ctx.strokeStyle = "#FFFDF8";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.restore();
+
+      drawKungFuTorso(shoulderL, shoulderR, hipL, hipR, breath.depth);
+      drawMcGillCoreHoop(219, 258, 24, 10, breath.depth);
+
+      // Gluteus Medius Pelvic Lock highlight + 0° level bar
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(hipL.x - 4, hipL.y - 4, 8.5, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(45, 106, 79, 0.35)";
+      ctx.fill();
+      ctx.strokeStyle = COLORS.jade;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(162, 282); ctx.lineTo(276, 282);
+      ctx.strokeStyle = COLORS.jade;
+      ctx.setLineDash([4, 3]);
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      const leadElbow = { x: 274, y: 238 };
+      const leadHand = { x: 310, y: 200 };
+      const rearElbow = { x: 200, y: 232 };
+      const rearHand = { x: 226, y: 184 };
+
+      drawInkLimb({ x: shoulderR.x, y: shoulderR.y + 6 }, leadElbow, 9, 7.5, "rgba(26,25,24,0.09)", 2.3, false);
+      drawInkLimb(leadElbow, leadHand, 7.5, 6, "rgba(26,25,24,0.09)", 2.3, false);
+      drawInkLimb({ x: shoulderL.x, y: shoulderL.y + 6 }, rearElbow, 9, 7.5, "rgba(26,25,24,0.11)", 2.3, false);
+      drawInkLimb(rearElbow, rearHand, 7.5, 6, "rgba(26,25,24,0.11)", 2.3, false);
+
+      ctx.save();
+      ctx.strokeStyle = COLORS.cinnabar;
+      ctx.lineWidth = 2.2;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(leadElbow.x + 10, leadElbow.y + 4);
+      ctx.lineTo(raisedKnee.x - 4, raisedKnee.y - 4);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      [leadHand, rearHand].forEach((h) => {
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, 6.8, 0, Math.PI * 2);
+        ctx.fillStyle = "#FFFDF8";
+        ctx.fill();
+        ctx.strokeStyle = COLORS.sumi;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+      });
+
+      drawHeadAndGaze(head.x, head.y, 0, true, true, breath.depth, 342);
+
+      if (state.layers.plumb) {
+        drawPlumbLine(216, 118, 448, "100% Standing Tripod");
+      }
+
+      if (state.layers.vectors) {
+        drawAnimatedVectorArrow(standFoot.x, standFoot.y - 4, 217, 290, phasePulse, COLORS.cinnabar, "Oak Trunk Root", { x: 146, y: 344 });
+      }
+
+      if (state.layers.angles) {
+        drawAngleArc(standKnee.x, standKnee.y, 24, Math.PI * 0.46, Math.PI * 0.72, "10°–15° Stand Knee", COLORS.brass, { x: 144, y: 404 });
+        drawAnnotationBadge(138, 282, "0° Pelvis (Glute Med.)", COLORS.jade);
+        drawAnnotationBadge(364, 256, "Drawbridge Gate Seal", COLORS.cinnabar);
+        drawAnnotationBadge(368, 336, "Tibial Shield / 1s Recoil", COLORS.brass);
+      }
+    }
+
+    function drawBreathPacerHUD(breath) {
+      if (!state.layers.breath) return;
+      const cx = 428;
+      const cy = 74;
+      const r = 45;
+
+      ctx.save();
+      roundRect(ctx, cx - 56, cy - 56, 112, 130, 13);
+      ctx.fillStyle = "rgba(255, 253, 248, 0.95)";
+      ctx.fill();
+      ctx.strokeStyle = COLORS.inkBorder;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, 15 + breath.depth * 17, 0, Math.PI * 2);
+      ctx.fillStyle = breath.isInhale ? "rgba(197, 155, 39, 0.22)" : "rgba(45, 106, 79, 0.22)";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, r - 6, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(226, 221, 210, 0.9)";
+      ctx.lineWidth = 5.5;
+      ctx.stroke();
+
+      const startAngle = -Math.PI / 2;
+      const endAngle = startAngle + breath.cycleProgress * Math.PI * 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r - 6, startAngle, endAngle);
+      ctx.strokeStyle = breath.isInhale ? COLORS.brass : COLORS.jade;
+      ctx.lineWidth = 5.5;
+      ctx.lineCap = "round";
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = breath.isInhale ? "#8A5A00" : COLORS.jade;
+      ctx.font = "700 9.5px monospace";
+      ctx.fillText(breath.isInhale ? "INHALE" : "EXHALE", cx, cy - 6);
+
+      ctx.fillStyle = COLORS.sumi;
+      ctx.font = "700 15.5px monospace";
+      ctx.fillText(`${breath.secRemain.toFixed(1)}s`, cx, cy + 12);
+
+      ctx.fillStyle = COLORS.muted;
+      ctx.font = "700 9px monospace";
+      ctx.fillText(`${breath.inDur}s IN : ${breath.outDur}s OUT`, cx, cy + 54);
+      ctx.fillStyle = breath.isInhale ? COLORS.muted : COLORS.jade;
+      ctx.font = "700 8.5px monospace";
+      ctx.fillText(breath.isInhale ? "360° IAP Fill" : "Vagal Brake ON", cx, cy + 65);
+      ctx.restore();
+    }
+
+    function drawFrame(tSec) {
+      const tech = TECHNIQUES[state.techId];
+      const breath = getBreathState(tSec);
+      const phasePulse = (tSec / 1.75) % 1;
+
+      drawDaVinciFolioBackground(tech);
+      switch (state.techId) {
+        case "NS-01": drawNS01(breath, phasePulse); break;
+        case "NS-02": drawNS02(breath, phasePulse); break;
+        case "NS-03": drawNS03(breath, phasePulse); break;
+        case "NS-04": drawNS04(breath, phasePulse); break;
+        case "NS-05": drawNS05(breath, phasePulse); break;
+        case "NS-06": drawNS06(breath, phasePulse); break;
+      }
+      drawBreathPacerHUD(breath);
+    }
+
+    function setupCanvasResolution() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = 500 * dpr;
+      canvas.height = 500 * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function animate(ts) {
+      if (state.playing) {
+        if (state.lastFrameTs === null) state.lastFrameTs = ts;
+        const dt = Math.min(0.1, (ts - state.lastFrameTs) / 1000);
+        state.lastFrameTs = ts;
+        state.timeSec += dt;
+        drawFrame(state.timeSec);
+      }
+      window.requestAnimationFrame(animate);
+    }
+
+    window.__setCaptureFrame = (techId, tSec, cadenceOverride) => {
+      if (techId && TECHNIQUES[techId]) state.techId = techId;
+      if (cadenceOverride) state.cadence = cadenceOverride;
+      state.playing = false;
+      state.timeSec = tSec;
+      renderTechniqueUI();
+      drawFrame(tSec);
+    };
+
+    setupCanvasResolution();
+    renderTechniqueUI();
+    drawFrame(0);
+    if (!isCaptureMode) {
+      window.requestAnimationFrame(animate);
+    }
+  </script>
+</body>
+</html>
