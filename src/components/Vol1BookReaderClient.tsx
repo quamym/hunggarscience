@@ -79,10 +79,15 @@ interface Vol1BookData {
   chapters: BookChapter[];
 }
 
-const BOOK = vol1BookRaw as Vol1BookData;
+const BOOK = vol1BookRaw as unknown as Vol1BookData;
 
-const AUDIO_META_BY_ID = new Map(
-  audioOverviewsSeed.overviews.map((ep) => [ep.overview_id, ep])
+type BookAudioOverview = (typeof audioOverviewsSeed.overviews)[number];
+
+const AUDIO_META_BY_ID = new Map<string, BookAudioOverview>(
+  audioOverviewsSeed.overviews.map((ep): [string, BookAudioOverview] => [
+    ep.overview_id,
+    ep,
+  ])
 );
 
 const TECH_TITLES: Record<string, string> = Object.fromEntries(
@@ -199,12 +204,13 @@ export default function Vol1BookReaderClient({
         .filter(Boolean)
         .join(' ');
 
-      if (r.tabRef && validTabIds.has(r.tabRef)) {
+      const tabRef = r.tabRef;
+      if (tabRef && validTabIds.has(tabRef)) {
         return (
           <button
             key={idx}
             type="button"
-            onClick={() => openSection(r.tabRef!)}
+            onClick={() => openSection(tabRef)}
             className={`${cls} font-medium text-cinnabar underline decoration-cinnabar/40 underline-offset-2 hover:text-sumi`}
           >
             {r.text}
@@ -387,18 +393,21 @@ export default function Vol1BookReaderClient({
               </div>
             </div>
 
-            {audioMeta && activeChapter?.audioOverviewId && (
-              <button
-                type="button"
-                onClick={() => playChapterAudio(activeChapter.audioOverviewId!)}
-                className="qmma-btn-secondary !min-h-[36px] gap-1.5 !px-3 !py-1.5 text-xs"
-              >
-                <Headphones className="h-3.5 w-3.5 text-cinnabar" />
-                <span>
-                  Listen: {activeChapter.audioOverviewId} ({audioMeta.duration_formatted})
-                </span>
-              </button>
-            )}
+            {audioMeta && activeChapter.audioOverviewId && (() => {
+              const overviewId = activeChapter.audioOverviewId;
+              return (
+                <button
+                  type="button"
+                  onClick={() => playChapterAudio(overviewId)}
+                  className="qmma-btn-secondary !min-h-[36px] gap-1.5 !px-3 !py-1.5 text-xs"
+                >
+                  <Headphones className="h-3.5 w-3.5 text-cinnabar" />
+                  <span>
+                    Listen: {overviewId} ({audioMeta.duration_formatted})
+                  </span>
+                </button>
+              );
+            })()}
           </div>
 
           {/* Linked Biomechanics Vector Cards */}

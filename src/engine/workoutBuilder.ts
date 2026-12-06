@@ -288,13 +288,9 @@ export function buildStackedSafeRecovery(
           prescription: {
             cadenceNote: '4s double-inhale / 8s pursed-lip exhale for 10–12 cycles.',
           },
-          mediaRenderMode:
-            recoveryItem?.assetStatus === 'PUBLISHED' && recoveryItem.videoUrl
-              ? 'VIDEO_EMBED'
-              : 'AUDIO_CUE_CARD',
-          videoUrl:
-            recoveryItem?.assetStatus === 'PUBLISHED' ? recoveryItem.videoUrl : null,
-          fallbackAudioRef: recoveryItem?.audioRef ?? defaultAudio,
+          mediaRenderMode: 'AUDIO_CUE_CARD',
+          videoUrl: null,
+          fallbackAudioRef: defaultAudio,
           cueSummary: [
             'Inhale nasally for 4 seconds (3s belly + 1s top-off sniff).',
             'Exhale slowly for 8 seconds through pursed lips (1:2 ratio).',
