@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { loadVol1SeedBundle } from '../src/lib/seedLoader.ts';
 import { runSeedCurriculum } from '../scripts/seedCurriculum.ts';
 
-test('Vol 1 seed bundle has exact 5 Gates, 30 Lessons, 18 Core Blocks, 36 Techniques, 10 Cantonese cues, 28 Scientist Tributes, and 9 Audio Overviews (4h 02m 08s)', () => {
+test('Vol 1 seed bundle has exact 5 Gates, 30 Lessons, 18 Core Blocks, 36 Techniques, 10 Cantonese cues, 39 Scientist Tributes, and 9 Audio Overviews (4h 02m 08s)', () => {
   const bundle = loadVol1SeedBundle();
 
   assert.equal(bundle.manifest.track.trackId, 'VOL_1_NO_SASH');
@@ -12,14 +12,14 @@ test('Vol 1 seed bundle has exact 5 Gates, 30 Lessons, 18 Core Blocks, 36 Techni
   assert.equal(bundle.manifest.core_blocks.length, 18);
   assert.equal(bundle.techniques.length, 36);
   assert.equal(bundle.cantoneseGlossary.length, 10);
-  assert.equal(bundle.scientistTributes.length, 28);
+  assert.equal(bundle.scientistTributes.length, 39);
 
   // Verify exact sequential NS-01..NS-36 coverage
   const expectedIds = Array.from({ length: 36 }, (_, i) => `NS-${String(i + 1).padStart(2, '0')}`);
   const actualIds = bundle.techniques.map((t) => t.techniqueId);
   assert.deepEqual(actualIds, expectedIds);
 
-  // Verify strict 28-scientist tribute schema, uniqueness, and NS-01..NS-36 referential integrity
+  // Verify strict 39-scientist tribute schema, uniqueness, and NS-01..NS-36 referential integrity
   const validTechniqueIds = new Set(expectedIds);
   const seenScientists = new Set<string>();
   const expectedTributeKeys = ['domain', 'linked_techniques', 'qmma_rule', 'scientist'];
@@ -61,7 +61,7 @@ test('Vol 1 seed bundle has exact 5 Gates, 30 Lessons, 18 Core Blocks, 36 Techni
   for (const tech of bundle.techniques) {
     assert.equal(tech.spinalFlexionCrunch, false, `${tech.techniqueId} must not allow crunches`);
     assert.ok(tech.phaseIndex >= 1 && tech.phaseIndex <= 7);
-    assert.ok(tech.cueSummary.length >= 3, `${tech.techniqueId} needs >= 3 cues`);
+    assert.ok(tech.cueSummary.length >= 3 && tech.cueSummary.length <= 4, `${tech.techniqueId} needs 3–4 cues (Two-Law V1 cap)`);
     assert.ok(tech.audioRef.overviewId.startsWith('AUDIO_'));
     if (tech.techniqueId === 'NS-33') {
       assert.equal(tech.isDaSamSing, true);

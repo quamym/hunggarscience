@@ -73,7 +73,7 @@
       "linked_techniques": ["NS-14", "NS-15", "NS-16", "NS-17", "NS-18", "NS-19", "NS-27", "NS-28", "NS-29", "NS-30", "NS-31"],
       "key_timestamps": [
         { "sec": 0, "topic": "4-Quadrant Gate Bridges & Fitts's Law 6-Inch Boundary" },
-        { "sec": 600, "topic": "Say Fong Kiu Sau 70–90ms Tactile Loops vs 200ms Vision" },
+        { "sec": 600, "topic": "Say Fong Kiu Sau 35–90 ms (~35–50 ms spinal; ~60–90 ms transcortical long-loop) Tactile Loops vs 200ms Vision" },
         { "sec": 880, "topic": "4-Gate Random Intercept Matrix & Contextual Interference" },
         { "sec": 1080, "topic": "Perceptual Speed Trio, Graziano Helmet Cover & Short-Stop Sprawl" }
       ]

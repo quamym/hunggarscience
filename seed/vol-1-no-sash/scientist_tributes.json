@@ -56,7 +56,7 @@
   {
     "scientist": "Drs. Roland Johansson & Randall Flanagan",
     "domain": "Cutaneous Mechanoreception & Tactile Loops",
-    "qmma_rule": "Pre-connected Kiu Sau forearm bridging leverages 70–90ms tactile-motor loops—twice as fast as 180–220ms visual reaction.",
+    "qmma_rule": "Pre-connected Kiu Sau forearm bridging leverages 35–90 ms (~35–50 ms spinal; ~60–90 ms transcortical long-loop) tactile-motor reflexes—more than twice as fast as 180–220ms visual reaction.",
     "linked_techniques": ["NS-14", "NS-27"]
   },
   {
@@ -103,9 +103,9 @@
   },
   {
     "scientist": "Dr. Timothy D. Noakes",
-    "domain": "Tri-Phasic Bioenergetics, Thirst Hydration & Central Governor",
-    "qmma_rule": "Noakes Metabolic Pacing & Thirst Rule: build ATP-CP and glycolytic capacity through 30–60s pad and heavy-bag rounds fueled by complex carbs and thirst-driven hydration, overriding Central Governor fatigue safely.",
-    "linked_techniques": ["NS-28", "NS-29", "NS-34"]
+    "domain": "Tri-Phasic Bioenergetics, Thirst Hydration & Central Governor Model (CGM)",
+    "qmma_rule": "Noakes Metabolic Pacing, Thirst & Central Governor Rule: fatigue is a brain-regulated protective pacing emotion forecasting remaining work. Pair 30–60s pad/bag rounds and thirst-driven hydration with CGM's 3 cognitive levers—(1) micro-chunking (split 90s Sei Ping Ma into three 30s breath checkpoints and Lau Gar Kuen into 4–6 move phrases), (2) instructional self-talk ('Root, exhale, sink—next bridge'), and (3) emotional regulation treating burn as neutral data. Never push blindly to total muscle failure.",
+    "linked_techniques": ["NS-03", "NS-28", "NS-29", "NS-32", "NS-34"]
   },
   {
     "scientist": "Dr. Joseph E. LeDoux & Lt. Col. Dave Grossman",
@@ -163,8 +163,74 @@
   },
   {
     "scientist": "Dr. Richard J. Davidson",
-    "domain": "Affective Neuroscience, 6 Emotional Styles & Prosocial Wu De Circuitry",
-    "qmma_rule": "Davidson Emotional Resilience & Wu De Ethos: cultivate left-prefrontal amygdala regulation, contextual force-dialing with partners, secular Bao Quan Li restraint, and annual out-of-class 24-item ESQ tracking across all 6 Emotional Styles.",
-    "linked_techniques": ["NS-01", "NS-27", "NS-36"]
+    "domain": "Affective Neuroscience, 6 Emotional Styles, Healthy Minds ACIP & Wu De Circuitry",
+    "qmma_rule": "Davidson Healthy Minds (ACIP) & Wu De Rule: well-being is a trainable neuroplastic skill across 4 pillars—Awareness (form meta-awareness quieting DMN drift), Connection (partner safety in Say Fong Kiu Sau), Insight (observing self-critical thoughts as transient narratives), and Purpose (longevity/protector ethos over ego). Run frequent 30s 'Mundane-to-Mat' Bao Quan Li + nasal resets (no 45-min lotus dogma), contextual force-dialing, and annual out-of-class 24-item ESQ tracking across all 6 Emotional Styles.",
+    "linked_techniques": ["NS-01", "NS-27", "NS-32", "NS-36"]
+  },
+  {
+    "scientist": "Dr. E. Paul Zehr",
+    "domain": "Spinal Central Pattern Generators (CPGs), Interlimb Coupling, Cross-Education & Wolff's Law Horizon",
+    "qmma_rule": "Zehr Kinetic Linking & Remodeling Ceiling: spinal CPGs and interlimb reflex coupling reward whole-body multi-limb movement over isolated drills, while unilateral skilled training transfers partially to the contralateral limb (cross-education). Respect the cumulative trauma horizon alongside Rubin's <=48 Da Sam Sing cycles (>=48h spacing) and Walker <6.0h deloads—prune 'no pain, no gain' daily bone-banging dogma.",
+    "linked_techniques": ["NS-03", "NS-07", "NS-33", "NS-35"]
+  },
+  {
+    "scientist": "André Roca & Dr. A. Mark Williams",
+    "domain": "Perceptual-Cognitive Expertise, Contextual Probability & Occlusion Paradigms",
+    "qmma_rule": "Roca-Williams Interacting Anticipation Triad: expert defense is not sterile light-board speed; it emerges from postural/kinematic cues + pattern recognition + situational probabilities under representative task constraints. Use probability-biased partner feeds (e.g., 70/30) and temporal/spatial occlusion from realistic Maai guard—prune isolated beep/light reaction drills divorced from opponent posture.",
+    "linked_techniques": ["NS-30", "NS-31"]
+  },
+  {
+    "scientist": "Dr. Alex W. Tong",
+    "domain": "Neurological Warm-Up, Skeletal Stacking & Zero Mechanical Slack",
+    "qmma_rule": "Tong Neurological Priming & Plumb-Line Stack: open every session with a 3–5m brain warm-up (90s upright Bao Quan Li nasal centering + 2–3m progressive CARs & CoG stack check) to elevate nerve conduction velocity and cut synaptic latency. Relaxed shoulders and neutral skeletal stacking eliminate tonic co-contraction ('Zero Mechanical Slack')—prune mystical warm-up lore divorced from physiology.",
+    "linked_techniques": ["NS-01", "NS-03", "NS-22"]
+  },
+  {
+    "scientist": "Incognito et al. (2024)",
+    "domain": "Kick Target Anticipation & Proximal Torso/Pelvic Kinematics",
+    "qmma_rule": "Incognito Torso-Pelvis Gaze Rule (N=76: 32 experienced >5y vs. 36 non-athletes): head/face occlusion did not impair kick-target anticipation; trajectory reads come from trunk, hip/pelvis, and proximal shoulder kinematics. Keep soft panoramic peripheral awareness down the sternoclavicular-to-pelvic torso axis whenever kicking range is active—prune traditional advice to watch the opponent's eyes or face (eyes feint; pelvis cannot).",
+    "linked_techniques": ["NS-02", "NS-20", "NS-21", "NS-30", "NS-31"]
+  },
+  {
+    "scientist": "Dr. Martin P. Paulus",
+    "domain": "Interoception, Anterior Insular Cortex & Stress Attenuation",
+    "qmma_rule": "Paulus Interoceptive Reappraisal & Hard Safety Lock: label elevated heart rate, air hunger, or quad burn as neutral body telemetry to attenuate right anterior insular panic signaling during NS-03 holds and NS-31 stress inoculation (145–160 BPM). Hard Safety Lock: zero pre-drill hyperventilation (\"power breathing\"), zero prolonged closed-glottis Valsalva, zero hypoxic holds or breathing-restriction masks during contact/sprawls, and calm nasal cadence (4s in / 6–8s out) with zero breath-hold contests for minors (<18).",
+    "linked_techniques": ["NS-01", "NS-03", "NS-31", "NS-36"]
+  },
+  {
+    "scientist": "Dr. Philip N. Ainslie",
+    "domain": "Cerebral Blood Flow (CBF), PaCO2/O2 Chemoreflex & Ventilatory Safety",
+    "qmma_rule": "Ainslie CO2 Cerebral Blood-Flow Rule & Hard Safety Lock: hypocapnic hyperventilation drops PaCO2 and triggers sharp cerebral vasoconstriction (dizziness, tunnel vision, 'adrenaline brain fog') while blunting the CO2 alarm. Use calm nasal cadence (4s in / 6–8s out) during stance holds and between sparring/pad bursts, plus slow pressurized open-glottis exhales instead of breath-holding. Hard Safety Lock: zero pre-drill hyperventilation (\"power breathing\"), zero prolonged closed-glottis Valsalva, zero hypoxic holds or breathing-restriction masks during contact/sprawls, and calm nasal cadence (4s in / 6–8s out) with zero breath-hold contests for minors (<18).",
+    "linked_techniques": ["NS-31", "NS-36"]
+  },
+  {
+    "scientist": "Dr. Rick Hanson",
+    "domain": "Experience-Dependent Neuroplasticity & Negativity-Bias Offset (H.E.A.L.)",
+    "qmma_rule": "Hanson 15s Somatic Win Lock (H.E.A.L.): counter evolutionary negativity bias ('Velcro for the bad, Teflon for the good') after sparring, form runs, or workout completion by pausing 10–20s to physically feel one clean rep, balanced root, or calm exhale (Have -> Enrich -> Absorb) before reviewing technical errors (Link). Avoid both error rumination and toxic positivity that skips correction.",
+    "linked_techniques": ["NS-32", "NS-36"]
+  },
+  {
+    "scientist": "Dr. Alex Korb",
+    "domain": "Prefrontal-Limbic Down-Regulation, Satisficing & Facial Biofeedback",
+    "qmma_rule": "Korb Upward Spiral & 'Soft Jaw, Loose Brow' Rule: (1) commit early to a 'good-enough first frame' (satisficing) to break sparring freeze; (2) use plain affect labeling ('noticing apprehension') before high-arousal drills or Gate filming to recruit PFC over amygdala reactivity; and (3) keep upright posture, unclenched jaw, and soft brow during heavy Sei Ping Ma holds—prune fierce grimace/clenched-teeth scowls that amplify cortisol and wasted tension.",
+    "linked_techniques": ["NS-01", "NS-03", "NS-30", "NS-31", "NS-33"]
+  },
+  {
+    "scientist": "Dr. Charles Limb",
+    "domain": "DLPFC/MPFC Improvisation Dissociation & Transient Hypofrontality",
+    "qmma_rule": "Limb Critique-Free Flow Block Rule: creative motor flow requires DLPFC deactivation (quieting the inner critic) alongside MPFC activation. Confine technical coaching (1 Wulf external cue) strictly to calibration phases and between rounds; enforce ZERO mid-rep verbal corrections during flow rounds (Say Fong Kiu Sau, shadowboxing, 60s Pad Slices) and frame exploratory reps as '50% speed play—mistakes are free telemetry.'",
+    "linked_techniques": ["NS-27", "NS-30", "NS-32"]
+  },
+  {
+    "scientist": "Dr. Rex Jung",
+    "domain": "Network Interaction Theory (DMN <-> ECN Toggling)",
+    "qmma_rule": "Jung Alternating Incubation Pacing: creative mastery depends on Salience-gated toggling between focused Executive Control (ECN) and Default Mode incubation (DMN). Replace nonstop 45-min analytic drilling with 3–5m ECN precision sprints -> 60–90s low-demand incubation pauses (quiet shadow-walk, water sip, shake-out) -> 60s unscripted bridge play (DMN) followed by 30s structural self-audit (ECN).",
+    "linked_techniques": ["NS-32"]
+  },
+  {
+    "scientist": "Dr. John Kounios & Dr. Mark Beeman",
+    "domain": "Insight Neuroscience (Alpha Sensory Gating & rASTG Gamma Burst)",
+    "qmma_rule": "Kounios-Beeman Broad-Attention & 30s Alpha Reset: 'Aha!' insight is preceded by a right-occipital alpha (~10 Hz) surge and rASTG gamma (~40 Hz) burst favored by relaxed mood and wide ambient awareness. When a student stalls on a Lau Gar transition or grab counter, pause analytic drilling for 30s of quiet unfocused walking/breathing, then ask one discovery question. Reserve unfocused alpha resets strictly for off-line coaching pauses—never during live incoming strikes.",
+    "linked_techniques": ["NS-27", "NS-32"]
   }
 ]

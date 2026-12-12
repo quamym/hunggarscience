@@ -253,6 +253,9 @@ export default function WorkoutPlayerClient({
         <p className="mt-2 text-sm text-sumi-muted">
           Completion: <strong>{loggedOutcome.completionPct}%</strong> ({earned ? '>= 75% threshold met' : '< 75% partial credit only'}).
         </p>
+        <p className="mt-3 text-xs italic text-sumi-muted">
+          Pause 15s to lock in 1 clean rep you felt today before closing.
+        </p>
         <Link href="/app/today" className="qmma-btn-primary mt-6">
           Return to Today Dashboard
         </Link>
