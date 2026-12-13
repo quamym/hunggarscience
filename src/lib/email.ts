@@ -5,13 +5,21 @@ import {
 } from '@/lib/askTabletop';
 import {
   buildInviteEmailPayload,
+  buildMagicLinkEmailPayload,
+  buildPasswordResetEmailPayload,
   buildWelcomeVideoLinkEmailPayload,
   buildWelcomeVideoUrl,
   escapeEmailHtml,
   normalizeAppUrl,
 } from '@/lib/emailTemplates';
 
-export { buildInviteEmailPayload, buildWelcomeVideoLinkEmailPayload, buildWelcomeVideoUrl };
+export {
+  buildInviteEmailPayload,
+  buildMagicLinkEmailPayload,
+  buildPasswordResetEmailPayload,
+  buildWelcomeVideoLinkEmailPayload,
+  buildWelcomeVideoUrl,
+};
 
 function getResendClient(): { resend: Resend; from: string; appUrl: string } {
   const apiKey = process.env.RESEND_API_KEY;
@@ -67,6 +75,48 @@ export async function sendWelcomeVideoLinkEmail(params: {
   const { resend, from, appUrl } = getResendClient();
   const payload = buildWelcomeVideoLinkEmailPayload({
     displayName: params.displayName,
+    appUrl,
+  });
+
+  const result = await resend.emails.send({
+    from,
+    to: params.to,
+    subject: payload.subject,
+    html: payload.html,
+  });
+  assertResendSuccess(result);
+}
+
+export async function sendMagicLinkEmail(params: {
+  to: string;
+  displayName?: string | null;
+  actionUrl: string;
+}): Promise<void> {
+  const { resend, from, appUrl } = getResendClient();
+  const payload = buildMagicLinkEmailPayload({
+    displayName: params.displayName,
+    actionUrl: params.actionUrl,
+    appUrl,
+  });
+
+  const result = await resend.emails.send({
+    from,
+    to: params.to,
+    subject: payload.subject,
+    html: payload.html,
+  });
+  assertResendSuccess(result);
+}
+
+export async function sendPasswordResetEmail(params: {
+  to: string;
+  displayName?: string | null;
+  actionUrl: string;
+}): Promise<void> {
+  const { resend, from, appUrl } = getResendClient();
+  const payload = buildPasswordResetEmailPayload({
+    displayName: params.displayName,
+    actionUrl: params.actionUrl,
     appUrl,
   });
 

@@ -6,11 +6,18 @@ import {
   AlertTriangle,
   ArrowUpRight,
   CheckCircle2,
+  KeyRound,
+  Mail,
   MailPlus,
   PlayCircle,
   ShieldAlert,
   ShieldCheck,
 } from 'lucide-react';
+import {
+  formatAuthProviderLabel,
+  type AuthLinkMode,
+  type AuthProviderKind,
+} from '@/lib/authFlowCore';
 import {
   selectActiveStudentsForWelcome,
   selectDeduplicatedPendingInvites,
@@ -30,6 +37,7 @@ interface AdminUserRow {
   weeklyStreak: number;
   tracks: string[];
   readyForAge18Unlock: boolean;
+  authProviderKind?: AuthProviderKind;
 }
 
 interface InviteRow {
@@ -59,6 +67,7 @@ export default function AdminUsersClient({
   const [busy, setBusy] = useState(false);
   const [batchBusy, setBatchBusy] = useState(false);
   const [batchResults, setBatchResults] = useState<BatchDispatchResultItem[]>([]);
+  const [sendingAuthKey, setSendingAuthKey] = useState<string | null>(null);
 
   useEffect(() => {
     setInvites(initialInvites);
@@ -271,6 +280,37 @@ export default function AdminUsersClient({
     }
     setFeedback(`Assigned ${trackSlug} (prior tracks moved to concurrent Spiral Loop).`);
     router.refresh();
+  }
+
+  async function handleSendAuthLink(
+    userId: string,
+    userEmail: string,
+    mode: AuthLinkMode
+  ) {
+    const busyKey = `${userId}:${mode}`;
+    setFeedback(null);
+    setSendingAuthKey(busyKey);
+    try {
+      const res = await fetch(`/api/admin/users/${encodeURIComponent(userId)}/auth-link`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode }),
+      });
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok || !data.ok) {
+        setFeedback(data.error || 'Failed to send sign-in link');
+        return;
+      }
+      setFeedback(
+        mode === 'recovery'
+          ? `Sent password setup / reset link to ${userEmail} (valid 1 hour).`
+          : `Sent 1-click sign-in link to ${userEmail} (valid 1 hour).`
+      );
+    } catch (err) {
+      setFeedback(err instanceof Error ? err.message : 'Network error sending auth link');
+    } finally {
+      setSendingAuthKey(null);
+    }
   }
 
   return (
@@ -545,6 +585,11 @@ export default function AdminUsersClient({
                 <td className="py-3 pr-3">
                   <p className="font-semibold text-sumi">{u.displayName}</p>
                   <p className="text-sumi-muted">{u.email}</p>
+                  {u.authProviderKind && (
+                    <span className="mt-1 inline-block rounded border border-inkborder bg-xuan px-1.5 py-0.5 text-[10px] font-medium text-sumi-muted">
+                      Auth: {formatAuthProviderLabel(u.authProviderKind)}
+                    </span>
+                  )}
                 </td>
                 <td className="py-3 pr-3">
                   <span className="rounded bg-xuan px-2 py-0.5 font-semibold">{u.accountStatus}</span>
@@ -597,6 +642,32 @@ export default function AdminUsersClient({
                         >
                           <ArrowUpRight className="h-3 w-3" />
                           +Blue
+                        </button>
+                      </>
+                    )}
+                    {u.accountStatus !== 'SUSPENDED' && (
+                      <>
+                        <button
+                          type="button"
+                          disabled={sendingAuthKey !== null}
+                          onClick={() => void handleSendAuthLink(u.id, u.email, 'magiclink')}
+                          className="inline-flex items-center gap-1 rounded border border-inkborder bg-white px-2 py-1 hover:bg-xuan disabled:opacity-50"
+                        >
+                          <Mail className="h-3 w-3 text-cinnabar" />
+                          {sendingAuthKey === `${u.id}:magiclink`
+                            ? 'Sending...'
+                            : 'Send Sign-In Link'}
+                        </button>
+                        <button
+                          type="button"
+                          disabled={sendingAuthKey !== null}
+                          onClick={() => void handleSendAuthLink(u.id, u.email, 'recovery')}
+                          className="inline-flex items-center gap-1 rounded border border-inkborder bg-white px-2 py-1 hover:bg-xuan disabled:opacity-50"
+                        >
+                          <KeyRound className="h-3 w-3 text-sumi-muted" />
+                          {sendingAuthKey === `${u.id}:recovery`
+                            ? 'Sending...'
+                            : 'Send Set-Password Link'}
                         </button>
                       </>
                     )}

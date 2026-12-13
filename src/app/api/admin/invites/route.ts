@@ -6,7 +6,7 @@ import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { sendInviteEmail } from '@/lib/email';
 
 const createInviteSchema = z.object({
-  email: z.string().email(),
+  email: z.string().trim().email(),
   displayName: z.string().trim().min(1).max(120).optional(),
   sendEmail: z.boolean().default(true),
 });
