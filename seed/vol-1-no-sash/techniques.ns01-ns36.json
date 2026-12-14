@@ -10,7 +10,9 @@
     "engineRole": "mobility_vagal",
     "coreEngineGroup": 1,
     "minSpaceTier": "TIGHT",
-    "requiredGear": ["NONE"],
+    "requiredGear": [
+      "NONE"
+    ],
     "contraindicatedInjuries": [],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
@@ -19,16 +21,25 @@
     "baseDurationSeconds": 120,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_01", "startSec": 120, "label": "Audio #1 @ 02:00 — Bao Quan Li & Polyvagal Switch" },
+    "audioRef": {
+      "overviewId": "AUDIO_01",
+      "startSec": 120,
+      "label": "Audio #1 @ 02:00 — Bao Quan Li & Polyvagal Switch"
+    },
     "cantoneseTerm": "Bao Quan Li",
     "cantonesePhonetic": "Bow Kuen Lai",
     "hanzi": "抱拳禮",
-    "authorities": ["Porges", "LeDoux", "Lazar", "Wulf"],
+    "authorities": [
+      "Porges",
+      "LeDoux",
+      "Lazar",
+      "Wulf"
+    ],
     "cueSummary": [
       "Press right Yang fist into flat left Yin palm 10–12 inches before sternum with buoyant 15°–20° elbows, soft jaw, and loose brow.",
       "Hinge 10°–15° at the hips while keeping eyes locked forward on the horizon/clavicle—never drop gaze to the floor.",
       "Run this 30s nasal reset (4s in / 6–8s out, zero breath-holding) to engage the ventral vagal brake before drills.",
-      "Wulf Cue: Press the sun gently into the moon as if holding a buoyant beach ball against your chest."
+      "Wulf Cue: Float a buoyant beach ball gently against your chest."
     ]
   },
   {
@@ -42,7 +53,9 @@
     "engineRole": "lower_footwork",
     "coreEngineGroup": 2,
     "minSpaceTier": "TIGHT",
-    "requiredGear": ["NONE"],
+    "requiredGear": [
+      "NONE"
+    ],
     "contraindicatedInjuries": [],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
@@ -51,16 +64,25 @@
     "baseDurationSeconds": 150,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_01", "startSec": 540, "label": "Audio #1 @ 09:00 — 4-Gate Guard & Quiet Eye" },
+    "audioRef": {
+      "overviewId": "AUDIO_01",
+      "startSec": 540,
+      "label": "Audio #1 @ 09:00 — 4-Gate Guard & Quiet Eye"
+    },
     "cantoneseTerm": "Jee Ng Sin",
     "cantonesePhonetic": "Jee Ng Seen",
     "hanzi": "子午線",
-    "authorities": ["Vickers", "Hick & Hyman", "Fitts", "Endsley"],
+    "authorities": [
+      "Vickers",
+      "Hick & Hyman",
+      "Fitts",
+      "Endsley"
+    ],
     "cueSummary": [
       "Extend lead bridge hand 10–14 inches forward at chin-to-nose height with elbow 1 fist-width over floating ribs.",
       "Anchor rear guard hand at cheekbone-clavicle along the centerline; drop traps and tuck chin 15°.",
       "Lock Quiet Eye on the sternoclavicular notch with soft panoramic awareness down the shoulder–hip torso axis—never chase eyes/face for kicks.",
-      "Wulf Cue: Point your front forearm bone like a rifle barrel at their collarbone V while resting elbows on invisible pillars."
+      "Wulf Cue: Aim two rifle barrels at their collarbone over invisible pillars."
     ]
   },
   {
@@ -74,8 +96,12 @@
     "engineRole": "lower_footwork",
     "coreEngineGroup": 3,
     "minSpaceTier": "TIGHT",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["KNEE"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "KNEE"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 120,
@@ -83,16 +109,25 @@
     "baseDurationSeconds": 240,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_02", "startSec": 0, "label": "Audio #2 @ 00:00 — Sei Ping Ma & Anti-Valgus Torque" },
+    "audioRef": {
+      "overviewId": "AUDIO_02",
+      "startSec": 0,
+      "label": "Audio #2 @ 00:00 — Sei Ping Ma & Anti-Valgus Torque"
+    },
     "cantoneseTerm": "Sei Ping Ma",
     "cantonesePhonetic": "Say Ping Mah",
     "hanzi": "四平馬",
-    "authorities": ["Kraemer & Zatsiorsky", "McGill", "Myers", "Porges"],
+    "authorities": [
+      "Kraemer & Zatsiorsky",
+      "McGill",
+      "Myers",
+      "Porges"
+    ],
     "cueSummary": [
       "Step to 1.5–2.0x shoulder width with feet 0°–15° and grip via the 3-Point Foot Tripod (heel, 1st & 5th metatarsals).",
       "Hinge hips first into 45°–60° knee flexion; drive knees out over 2nd–3rd toes to eliminate ACL valgus.",
       "Brace 360° core hoop with soft jaw/loose brow (no grimace); chunk 90s into three 30s nasal rounds (4s in / 6–8s out), treating burn as neutral data.",
-      "Wulf Cue: Screw heels inward while spreading floorboards apart with outer shoe edges, sitting on a tall barstool."
+      "Wulf Cue: Spread the floorboards apart while sitting on a tall barstool."
     ]
   },
   {
@@ -106,8 +141,13 @@
     "engineRole": "lower_footwork",
     "coreEngineGroup": 3,
     "minSpaceTier": "TIGHT",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["KNEE", "ANKLE"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "KNEE",
+      "ANKLE"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 90,
@@ -115,16 +155,25 @@
     "baseDurationSeconds": 180,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_02", "startSec": 300, "label": "Audio #2 @ 05:00 — Jee Ng Ma Ground Reaction Force" },
+    "audioRef": {
+      "overviewId": "AUDIO_02",
+      "startSec": 300,
+      "label": "Audio #2 @ 05:00 — Jee Ng Ma Ground Reaction Force"
+    },
     "cantoneseTerm": "Jee Ng Ma",
     "cantonesePhonetic": "Jee Ng Mah",
     "hanzi": "子午馬",
-    "authorities": ["Zatsiorsky", "Verkhoshansky", "McGill", "Wulf"],
+    "authorities": [
+      "Zatsiorsky",
+      "Verkhoshansky",
+      "McGill",
+      "Wulf"
+    ],
     "cueSummary": [
       "Set feet on shoulder-width railroad tracks (never tightrope), 1.5–2.0x shoulder width long.",
       "Load 60% weight over vertical front shin (lead knee over ankle); root 40% weight down rear 45° heel strut.",
       "Keep 10°–15° athletic micro-bend in rear knee and fire rear glute to align heel -> pelvis -> striking shoulder.",
-      "Wulf Cue: Drive your back heel backward through the floor as if pushing a stalled car forward."
+      "Wulf Cue: Push a stalled car forward through your rear heel."
     ]
   },
   {
@@ -138,8 +187,13 @@
     "engineRole": "lower_footwork",
     "coreEngineGroup": 4,
     "minSpaceTier": "TIGHT",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["KNEE", "ANKLE"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "KNEE",
+      "ANKLE"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 60,
@@ -147,16 +201,24 @@
     "baseDurationSeconds": 150,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_02", "startSec": 420, "label": "Audio #2 @ 07:00 — Ding Ji Ma Zero-Latency Unweighting" },
+    "audioRef": {
+      "overviewId": "AUDIO_02",
+      "startSec": 420,
+      "label": "Audio #2 @ 07:00 — Ding Ji Ma Zero-Latency Unweighting"
+    },
     "cantoneseTerm": "Ding Ji Ma",
     "cantonesePhonetic": "Ding Jee Mah",
     "hanzi": "丁字馬",
-    "authorities": ["Zatsiorsky", "Feldman", "Blazevich"],
+    "authorities": [
+      "Zatsiorsky",
+      "Feldman",
+      "Blazevich"
+    ],
     "cueSummary": [
       "Shift 85%–90% weight onto the flexed rear leg with hip stacked directly over rear heel.",
       "Place ball of lead foot lightly on centerline 12–18 inches ahead perpendicular (90° T-shape), heel raised 2 inches.",
       "Keep spine strictly vertical—never lean backward to fake range.",
-      "Wulf Cue: Sit 90% into your back heel pocket as if testing thin ice with the ball of your front foot."
+      "Wulf Cue: Test thin ice lightly with your front shoe tip."
     ]
   },
   {
@@ -170,8 +232,13 @@
     "engineRole": "lower_footwork",
     "coreEngineGroup": 4,
     "minSpaceTier": "TIGHT",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["KNEE", "ANKLE"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "KNEE",
+      "ANKLE"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 60,
@@ -179,16 +246,25 @@
     "baseDurationSeconds": 150,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_02", "startSec": 480, "label": "Audio #2 @ 08:00 — Dok Lap Ma & Kick Checking" },
+    "audioRef": {
+      "overviewId": "AUDIO_02",
+      "startSec": 480,
+      "label": "Audio #2 @ 08:00 — Dok Lap Ma & Kick Checking"
+    },
     "cantoneseTerm": "Dok Lap Ma",
     "cantonesePhonetic": "Dok Laap Mah",
     "hanzi": "獨立馬",
-    "authorities": ["Sherrington", "McGill", "Merzenich", "Wolff"],
+    "authorities": [
+      "Sherrington",
+      "McGill",
+      "Merzenich",
+      "Wolff"
+    ],
     "cueSummary": [
       "Root 100% weight on standing 3-point foot tripod with 10°–15° knee micro-bend and level Trendelenburg-free pelvis.",
       "Drive raised knee to waist height and connect lead elbow to knee to close Middle and Lower Gates.",
       "Hold 10–15s per leg for vestibular-proprioceptive calibration before and after every kick.",
-      "Wulf Cue: Root your standing foot like an oak trunk and close elbow to knee like a drawbridge."
+      "Wulf Cue: Root like an oak trunk; close the drawbridge shut."
     ]
   },
   {
@@ -202,8 +278,12 @@
     "engineRole": "lower_footwork",
     "coreEngineGroup": 5,
     "minSpaceTier": "STANDARD",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["ANKLE"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "ANKLE"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 0,
@@ -211,16 +291,24 @@
     "baseDurationSeconds": 180,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_02", "startSec": 540, "label": "Audio #2 @ 09:00 — Constant-Ceiling Push-Step" },
+    "audioRef": {
+      "overviewId": "AUDIO_02",
+      "startSec": 540,
+      "label": "Audio #2 @ 09:00 — Constant-Ceiling Push-Step"
+    },
     "cantoneseTerm": "Chun Tui Bo",
     "cantonesePhonetic": "Chun Toy Bo",
     "hanzi": "進退步",
-    "authorities": ["Zatsiorsky", "Verkhoshansky", "Vickers"],
+    "authorities": [
+      "Zatsiorsky",
+      "Verkhoshansky",
+      "Vickers"
+    ],
     "cueSummary": [
       "Drive forward off the 45° rear strut; lead foot glides 8–14 inches first, rear foot snaps immediately behind to preserve stance width.",
       "On retreat, push off front foot so rear foot steps back first—never click heels together mid-step.",
       "Eliminate vertical head bobbing (zero popcorning) to conceal approach under looming camouflage.",
-      "Wulf Cue: Glide under a low glass ceiling 1 inch above your hair, shooting your frame forward as one solid block."
+      "Wulf Cue: Glide forward under a glass ceiling one inch overhead."
     ]
   },
   {
@@ -234,8 +322,13 @@
     "engineRole": "lower_footwork",
     "coreEngineGroup": 5,
     "minSpaceTier": "STANDARD",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["KNEE", "ANKLE"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "KNEE",
+      "ANKLE"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 0,
@@ -243,16 +336,24 @@
     "baseDurationSeconds": 180,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_02", "startSec": 620, "label": "Audio #2 @ 10:20 — 45° C-Step Dead-Angle Entry" },
+    "audioRef": {
+      "overviewId": "AUDIO_02",
+      "startSec": 620,
+      "label": "Audio #2 @ 10:20 — 45° C-Step Dead-Angle Entry"
+    },
     "cantoneseTerm": "C-Step",
     "cantonesePhonetic": "Yuet Ngaa Bo",
     "hanzi": "月牙步",
-    "authorities": ["Hick & Hyman", "Endsley", "Zatsiorsky"],
+    "authorities": [
+      "Hick & Hyman",
+      "Endsley",
+      "Zatsiorsky"
+    ],
     "cueSummary": [
       "Skim the stepping foot 2mm off the mat in one fluid crescent arc past the standing ankle (groin shield).",
       "Plant 45° outside the opponent's lead foot without pausing mid-arc, snapping hips from Sei Ping Ma to Jee Ng Ma.",
       "Pair entry with Mook Sau / Ga Kiu deflection to force a 350–500ms opponent re-targeting lag.",
-      "Wulf Cue: Trace one smooth crescent moon with your big toe—brush the standing ankle, then plant 45° outside their front shoe."
+      "Wulf Cue: Trace a crescent moon outside their lead shoe."
     ]
   },
   {
@@ -266,8 +367,12 @@
     "engineRole": "lower_footwork",
     "coreEngineGroup": 6,
     "minSpaceTier": "STANDARD",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["KNEE"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "KNEE"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 0,
@@ -275,16 +380,24 @@
     "baseDurationSeconds": 150,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_02", "startSec": 700, "label": "Audio #2 @ 11:40 — 45° Back-Step & Compass Pivots" },
+    "audioRef": {
+      "overviewId": "AUDIO_02",
+      "startSec": 700,
+      "label": "Audio #2 @ 11:40 — 45° Back-Step & Compass Pivots"
+    },
     "cantoneseTerm": "Juen Ma",
     "cantonesePhonetic": "Juen Mah",
     "hanzi": "轉馬",
-    "authorities": ["Zatsiorsky", "McGill", "Feldman"],
+    "authorities": [
+      "Zatsiorsky",
+      "McGill",
+      "Feldman"
+    ],
     "cueSummary": [
       "Step rear foot 45° offline-backward off the charger's 0° rail into Sei Ping Ma, then snap hips 90° into Jee Ng Ma counter.",
       "For 90°/180° turns, unweight heels 1mm and pivot on balls of feet so knees and toes rotate as one unit.",
       "Snap Quiet Eye gaze to the new target wall 50ms before hips finish rotating (VOR stabilization).",
-      "Wulf Cue: Swing open like an iron vault door, let the charger rush past, then slam the door with your hip turn."
+      "Wulf Cue: Swing like an iron vault door, then slam shut."
     ]
   },
   {
@@ -298,8 +411,13 @@
     "engineRole": "strike_bridge",
     "coreEngineGroup": 7,
     "minSpaceTier": "TIGHT",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["SHOULDER", "WRIST"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "SHOULDER",
+      "WRIST"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 0,
@@ -307,16 +425,25 @@
     "baseDurationSeconds": 180,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_02", "startSec": 780, "label": "Audio #2 @ 13:00 — Ping Choi & Double-Peak Snap" },
+    "audioRef": {
+      "overviewId": "AUDIO_02",
+      "startSec": 780,
+      "label": "Audio #2 @ 13:00 — Ping Choi & Double-Peak Snap"
+    },
     "cantoneseTerm": "Ping Choi",
     "cantonesePhonetic": "Ping Choy",
     "hanzi": "平槌",
-    "authorities": ["Zatsiorsky", "McGill", "Verkhoshansky", "Myers"],
+    "authorities": [
+      "Zatsiorsky",
+      "McGill",
+      "Verkhoshansky",
+      "Myers"
+    ],
     "cueSummary": [
       "Launch from supine rib chamber down centerline with olecranon grazing ribs (zero elbow flare).",
       "Pronate 180° in final 15% of reach, impacting strictly on 2nd & 3rd knuckles (0° straight wrist-radius column).",
       "Rip opposite hand back to ribs (Chau Sau) + 50ms McGill Double-Peak impact lock with sharp 'Hah!' exhale.",
-      "Wulf Cue: Fire your first two knuckles down a narrow PVC pipe while ripping your other elbow back like a lawnmower starter."
+      "Wulf Cue: Fire knuckles down a narrow pipe; rip the starter cord."
     ]
   },
   {
@@ -330,8 +457,13 @@
     "engineRole": "strike_bridge",
     "coreEngineGroup": 7,
     "minSpaceTier": "TIGHT",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["SHOULDER", "WRIST"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "SHOULDER",
+      "WRIST"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 0,
@@ -339,16 +471,24 @@
     "baseDurationSeconds": 180,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_02", "startSec": 900, "label": "Audio #2 @ 15:00 — Chong Kuen Under-Guard Wedge" },
+    "audioRef": {
+      "overviewId": "AUDIO_02",
+      "startSec": 900,
+      "label": "Audio #2 @ 15:00 — Chong Kuen Under-Guard Wedge"
+    },
     "cantoneseTerm": "Chong Kuen",
     "cantonesePhonetic": "Chong Kuen",
     "hanzi": "衝拳",
-    "authorities": ["McGill", "Zatsiorsky", "Baar"],
+    "authorities": [
+      "McGill",
+      "Zatsiorsky",
+      "Baar"
+    ],
     "cueSummary": [
       "Keep forearm fully supinated (palm up) from floating-rib chamber to impact—zero forearm pronation.",
       "Drive along a rising 15°–30° (ribs/solar plexus) or 35°–45° (chin) ramp with elbow locked downward over lats.",
       "Tilt fist 5° forward so 2nd and 3rd knuckles lead without wrist hyperextension.",
-      "Wulf Cue: Slide your elbow along your ribs like a train on a track and drive the flat roof of your upturned fist under their sternum."
+      "Wulf Cue: Ride train tracks upward under their breastbone."
     ]
   },
   {
@@ -362,8 +502,13 @@
     "engineRole": "strike_bridge",
     "coreEngineGroup": 7,
     "minSpaceTier": "TIGHT",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["SHOULDER", "WRIST"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "SHOULDER",
+      "WRIST"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 0,
@@ -371,16 +516,24 @@
     "baseDurationSeconds": 180,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_02", "startSec": 1000, "label": "Audio #2 @ 16:40 — Yat Ji Kuen Parallel Strut" },
+    "audioRef": {
+      "overviewId": "AUDIO_02",
+      "startSec": 1000,
+      "label": "Audio #2 @ 16:40 — Yat Ji Kuen Parallel Strut"
+    },
     "cantoneseTerm": "Yat Ji Kuen",
     "cantonesePhonetic": "Yut Jee Kuen",
     "hanzi": "日字拳",
-    "authorities": ["Zatsiorsky", "Fitts", "Myers"],
+    "authorities": [
+      "Zatsiorsky",
+      "Fitts",
+      "Myers"
+    ],
     "cueSummary": [
       "Orient fist vertically (thumb up, pinky down) keeping radius and ulna uncrossed and parallel.",
       "Sink elbow 45° downward into centerline to split double-forearm guards and deflect incoming straight shots simultaneously.",
       "Tilt top of fist slightly forward (5°–10° ulnar deviation) to align middle/ring knuckles cleanly.",
-      "Wulf Cue: Drive a vertical axe blade down the center seam of their shirt while squeezing a grapefruit under your armpit."
+      "Wulf Cue: Drive a vertical axe blade down their center seam."
     ]
   },
   {
@@ -394,8 +547,13 @@
     "engineRole": "strike_bridge",
     "coreEngineGroup": 8,
     "minSpaceTier": "TIGHT",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["WRIST", "SHOULDER"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "WRIST",
+      "SHOULDER"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 30,
@@ -403,16 +561,24 @@
     "baseDurationSeconds": 180,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_02", "startSec": 1100, "label": "Audio #2 @ 18:20 — Fu Jow Bare-Knuckle Carpal Safety" },
+    "audioRef": {
+      "overviewId": "AUDIO_02",
+      "startSec": 1100,
+      "label": "Audio #2 @ 18:20 — Fu Jow Bare-Knuckle Carpal Safety"
+    },
     "cantoneseTerm": "Fu Jow",
     "cantonesePhonetic": "Foo Jow",
     "hanzi": "虎爪",
-    "authorities": ["Zatsiorsky", "Wolff & Rubin", "Baar"],
+    "authorities": [
+      "Zatsiorsky",
+      "Wolff & Rubin",
+      "Baar"
+    ],
     "cueSummary": [
       "Pull wrist back to 75°–80° maximal dorsiflexion while curling all 5 fingers 90° at PIP/DIP joints.",
-      "Impact strictly with the thick carpal palm heel (zero metacarpal fracture risk against skulls).",
+      "Impact strictly with the thick carpal palm heel (drastically reduces metacarpal fracture risk vs. clenched-fist strikes).",
       "Transition in 0ms from palm-heel percussion into claw seizure and Chau Sau downward rip.",
-      "Wulf Cue: Stamp your palm heel through their chin like a rubber mallet while curling your fingertips like steel talons."
+      "Wulf Cue: Stamp a rubber mallet straight through their chin."
     ]
   },
   {
@@ -426,8 +592,13 @@
     "engineRole": "strike_bridge",
     "coreEngineGroup": 9,
     "minSpaceTier": "TIGHT",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["SHOULDER", "ELBOW"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "SHOULDER",
+      "ELBOW"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 0,
@@ -435,16 +606,24 @@
     "baseDurationSeconds": 150,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_05", "startSec": 60, "label": "Audio #5 @ 01:00 — Mook Sau 45° Slicing Wedge" },
+    "audioRef": {
+      "overviewId": "AUDIO_05",
+      "startSec": 60,
+      "label": "Audio #5 @ 01:00 — Mook Sau 45° Slicing Wedge"
+    },
     "cantoneseTerm": "Mook Sau",
     "cantonesePhonetic": "Mok Sow",
     "hanzi": "木手",
-    "authorities": ["Zatsiorsky", "Wolff", "Hick & Hyman"],
+    "authorities": [
+      "Zatsiorsky",
+      "Wolff",
+      "Hick & Hyman"
+    ],
     "cueSummary": [
       "Drive radial/dorsal forearm obliquely forward-and-outward at 45° across the attacker's outside wrist.",
       "Stay strictly inside the 15cm lateral shoulder box (105°–115° elbow flexion)—never windshield-wiper wide.",
       "Pair simultaneously with rear Chong Kuen or Ping Choi down the newly opened centerline.",
-      "Wulf Cue: Slice a 45° steel wedge forward through their wrist toward their rear shoulder."
+      "Wulf Cue: Slice a 45° steel wedge toward their rear shoulder."
     ]
   },
   {
@@ -458,8 +637,13 @@
     "engineRole": "strike_bridge",
     "coreEngineGroup": 10,
     "minSpaceTier": "TIGHT",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["SHOULDER", "ELBOW"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "SHOULDER",
+      "ELBOW"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 0,
@@ -467,16 +651,24 @@
     "baseDurationSeconds": 150,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_05", "startSec": 180, "label": "Audio #5 @ 03:00 — Long Sau Lower-Gate Scoop" },
+    "audioRef": {
+      "overviewId": "AUDIO_05",
+      "startSec": 180,
+      "label": "Audio #5 @ 03:00 — Long Sau Lower-Gate Scoop"
+    },
     "cantoneseTerm": "Long Sau",
     "cantonesePhonetic": "Long Sow",
     "hanzi": "浪手",
-    "authorities": ["Zatsiorsky", "McGill", "Myers"],
+    "authorities": [
+      "Zatsiorsky",
+      "McGill",
+      "Myers"
+    ],
     "cueSummary": [
       "Sink hips 3–5cm in stance while supinating forearm (palm up) in a tight rising wave from hip to chest.",
       "Keep elbow pinned near the anterior iliac crest to halve shoulder lever-arm torque.",
       "Never hinge the spine forward to chase low strikes; keep head upright behind rear guard.",
-      "Wulf Cue: Drop your hips to launch a rising ocean wave under their elbow or ankle."
+      "Wulf Cue: Launch a rising ocean wave under their elbow."
     ]
   },
   {
@@ -490,8 +682,13 @@
     "engineRole": "strike_bridge",
     "coreEngineGroup": 10,
     "minSpaceTier": "TIGHT",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["WRIST", "ELBOW"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "WRIST",
+      "ELBOW"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 0,
@@ -499,16 +696,24 @@
     "baseDurationSeconds": 150,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_05", "startSec": 300, "label": "Audio #5 @ 05:00 — Fan Sau Gin Sau Rolling Fulcrum" },
+    "audioRef": {
+      "overviewId": "AUDIO_05",
+      "startSec": 300,
+      "label": "Audio #5 @ 05:00 — Fan Sau Gin Sau Rolling Fulcrum"
+    },
     "cantoneseTerm": "Fan Sau Gin Sau",
     "cantonesePhonetic": "Faan Sow Geen Sow",
     "hanzi": "反手切手",
-    "authorities": ["Verkhoshansky", "Zatsiorsky", "Ivry"],
+    "authorities": [
+      "Verkhoshansky",
+      "Zatsiorsky",
+      "Ivry"
+    ],
     "cueSummary": [
       "Pronate dorsal wrist/forearm across the opponent's wrist without breaking bone-to-bone bridge contact.",
-      "Immediately whip the taut ulnar blade 45° downward-inward into carotid/clavicle via Jee Ng Ma hip snap.",
+      "Immediately whip the taut ulnar blade 45° downward-inward into clavicle/deltoid pad via Jee Ng Ma hip snap (partner safety: clavicle/deltoid pad only — 0 neck/carotid contact).",
       "Keep elbow pointed downward along ribcage rails—never chicken-wing to 90° abduction.",
-      "Wulf Cue: Roll the steel bar over their wrist, then cleave straight through the collarbone."
+      "Wulf Cue: Roll the steel bar, then cleave the collarbone pad."
     ]
   },
   {
@@ -522,8 +727,13 @@
     "engineRole": "strike_bridge",
     "coreEngineGroup": 9,
     "minSpaceTier": "TIGHT",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["SHOULDER", "WRIST"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "SHOULDER",
+      "WRIST"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 0,
@@ -531,16 +741,24 @@
     "baseDurationSeconds": 150,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_05", "startSec": 90, "label": "Audio #5 @ 01:30 — Pak Sau 6-Inch Boundary" },
+    "audioRef": {
+      "overviewId": "AUDIO_05",
+      "startSec": 90,
+      "label": "Audio #5 @ 01:30 — Pak Sau 6-Inch Boundary"
+    },
     "cantoneseTerm": "Pak Sau",
     "cantonesePhonetic": "Paak Sow",
     "hanzi": "拍手",
-    "authorities": ["Fitts", "Hick & Hyman", "Ivry"],
+    "authorities": [
+      "Fitts",
+      "Hick & Hyman",
+      "Ivry"
+    ],
     "cueSummary": [
       "Check straight punches diagonally across the centerline by <= 6 inches (15cm) at the wrist/distal forearm.",
       "Never cross past your opposite shoulder boundary box (prevents falling for feints).",
       "Fire simultaneous rear Chong Kuen or Yat Ji Kuen (Pak Da) in the same 80ms motor pulse.",
-      "Wulf Cue: Slap their wrist 6 inches across the nose-line—never chase past your opposite shoulder."
+      "Wulf Cue: Slap the wrist six inches across the nose-line."
     ]
   },
   {
@@ -554,8 +772,13 @@
     "engineRole": "strike_bridge",
     "coreEngineGroup": 9,
     "minSpaceTier": "TIGHT",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["SHOULDER", "ELBOW"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "SHOULDER",
+      "ELBOW"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 0,
@@ -563,16 +786,25 @@
     "baseDurationSeconds": 150,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_05", "startSec": 420, "label": "Audio #5 @ 07:00 — Ga Kiu 45° Roof Truss" },
+    "audioRef": {
+      "overviewId": "AUDIO_05",
+      "startSec": 420,
+      "label": "Audio #5 @ 07:00 — Ga Kiu 45° Roof Truss"
+    },
     "cantoneseTerm": "Ga Kiu",
     "cantonesePhonetic": "Gaa Kiu",
     "hanzi": "架橋",
-    "authorities": ["Zatsiorsky", "McGill", "Wolff", "Graziano"],
+    "authorities": [
+      "Zatsiorsky",
+      "McGill",
+      "Wolff",
+      "Graziano"
+    ],
     "cueSummary": [
       "Pitch forearm upward and forward at a 45° sloped roof angle 15–20cm ahead of forehead (elbow lower than wrist).",
       "Pronate forearm so thick brachioradialis muscle belly meets the incoming overhead swing.",
       "Simultaneously step in and fire rising Chong Kuen into the attacker's exposed solar plexus.",
-      "Wulf Cue: Pitch a 45° steel roof beam forward into their biceps—never hold a flat horizontal bar."
+      "Wulf Cue: Pitch a 45° steel roof beam into their limb."
     ]
   },
   {
@@ -586,8 +818,13 @@
     "engineRole": "strike_bridge",
     "coreEngineGroup": 10,
     "minSpaceTier": "TIGHT",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["WRIST", "SHOULDER"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "WRIST",
+      "SHOULDER"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 0,
@@ -595,16 +832,24 @@
     "baseDurationSeconds": 150,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_05", "startSec": 510, "label": "Audio #5 @ 08:30 — Sap Sau Closed-Truss Wedge" },
+    "audioRef": {
+      "overviewId": "AUDIO_05",
+      "startSec": 510,
+      "label": "Audio #5 @ 08:30 — Sap Sau Closed-Truss Wedge"
+    },
     "cantoneseTerm": "Sap Sau",
     "cantonesePhonetic": "Sup Sow",
     "hanzi": "十字手",
-    "authorities": ["McGill", "Zatsiorsky", "Feldman"],
+    "authorities": [
+      "McGill",
+      "Zatsiorsky",
+      "Feldman"
+    ],
     "cueSummary": [
       "Drive both forearms forward to intersect at distal radii (20–25cm in front of torso) with elbows 1.5 fists from ribs.",
       "Hold the X-wedge only for 0.2s at impact—immediately scissor-trap with bottom hand and strike with top hand.",
       "Use high Sap Sau to split two-hand chokes/grabs and low Sap Sau to catch/uproot heavy front kicks.",
-      "Wulf Cue: Wedge the steel X forward into their limb, then scissor-trap and strike in one breath."
+      "Wulf Cue: Wedge the steel X forward, then scissor-trap cleanly."
     ]
   },
   {
@@ -618,8 +863,13 @@
     "engineRole": "strike_bridge",
     "coreEngineGroup": 11,
     "minSpaceTier": "STANDARD",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["KNEE", "ANKLE"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "KNEE",
+      "ANKLE"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 0,
@@ -627,16 +877,24 @@
     "baseDurationSeconds": 180,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_02", "startSec": 1260, "label": "Audio #2 @ 21:00 — Jik Tek Double-Pendulum Whip" },
+    "audioRef": {
+      "overviewId": "AUDIO_02",
+      "startSec": 1260,
+      "label": "Audio #2 @ 21:00 — Jik Tek Double-Pendulum Whip"
+    },
     "cantoneseTerm": "Jik Tek",
     "cantonesePhonetic": "Jik Tek",
     "hanzi": "直踢",
-    "authorities": ["Zatsiorsky", "Verkhoshansky", "Blazevich"],
+    "authorities": [
+      "Zatsiorsky",
+      "Verkhoshansky",
+      "Blazevich"
+    ],
     "cueSummary": [
       "Chamber kicking knee to waist height on a stable Dok Lap Ma standing leg (15° knee micro-bend).",
       "Fire ball-of-foot (Koshe) snap or dorsiflexed heel thrust while keeping 4-Gate Guard glued in front of chin.",
       "Execute active hamstring recoil back through 1s Dok Lap Ma check before planting into Jee Ng Ma.",
-      "Wulf Cue: Spear the ball of your foot or heel straight through their belt buckle, then snap back to stance."
+      "Wulf Cue: Spear the belt buckle straight through, then snap back."
     ]
   },
   {
@@ -650,8 +908,13 @@
     "engineRole": "strike_bridge",
     "coreEngineGroup": 11,
     "minSpaceTier": "STANDARD",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["KNEE", "ANKLE"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "KNEE",
+      "ANKLE"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 0,
@@ -659,16 +922,24 @@
     "baseDurationSeconds": 180,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_02", "startSec": 1410, "label": "Audio #2 @ 23:30 — Chai Tek Oblique Stopping Stomp" },
+    "audioRef": {
+      "overviewId": "AUDIO_02",
+      "startSec": 1410,
+      "label": "Audio #2 @ 23:30 — Chai Tek Oblique Stopping Stomp"
+    },
     "cantoneseTerm": "Chai Tek",
     "cantonesePhonetic": "Chai Tek",
     "hanzi": "踩踢",
-    "authorities": ["Zatsiorsky", "Hick & Hyman", "McGill"],
+    "authorities": [
+      "Zatsiorsky",
+      "Hick & Hyman",
+      "McGill"
+    ],
     "cueSummary": [
       "Chamber knee across centerline and drive heel/lateral edge downward-forward at 45° below mid-thigh height.",
       "Keep torso vertical and guard high to prevent upper-gate counter openings.",
       "Partner safety: target mid-shin or upper thigh/hip crease (kua)—never stomp a partner's locked patella at speed.",
-      "Wulf Cue: Stomp a 45° posthole straight down through their lead shin or hip crease."
+      "Wulf Cue: Stomp a 45° posthole straight through their lead shin."
     ]
   },
   {
@@ -682,8 +953,12 @@
     "engineRole": "mobility_vagal",
     "coreEngineGroup": 12,
     "minSpaceTier": "TIGHT",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["SHOULDER"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "SHOULDER"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 0,
@@ -691,16 +966,26 @@
     "baseDurationSeconds": 240,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_03", "startSec": 320, "label": "Audio #3 @ 05:20 — Eyes-Open CARs & Zero Stretch Deficit" },
+    "audioRef": {
+      "overviewId": "AUDIO_03",
+      "startSec": 320,
+      "label": "Audio #3 @ 05:20 — Eyes-Open CARs & Zero Stretch Deficit"
+    },
     "cantoneseTerm": "Gwan Jit Wut Dung",
     "cantonesePhonetic": "Gwaan Jit Woot Dung",
     "hanzi": "關節活動",
-    "authorities": ["Sherrington", "Merzenich", "Myers", "Spina", "Behm & Chaouachi"],
+    "authorities": [
+      "Sherrington",
+      "Merzenich",
+      "Myers",
+      "Spina",
+      "Behm & Chaouachi"
+    ],
     "cueSummary": [
       "Open with 90s upright Bao Quan Li nasal centering, then keep eyes open during Cervical CARs (3 reps/direction) for VOR calibration.",
       "Check plumb-line CoG stack with relaxed shoulders and 20% core irradiation during scapular, shoulder, and thoracic CARs.",
       "Perform 10 sagittal and 10 frontal dynamic leg swings (30%->85% ROM)—zero cold static stretches before class.",
-      "Wulf Cue: Carve the outermost pain-free boundary of each joint capsule as if stirring thick honey."
+      "Wulf Cue: Stir thick honey along each joint's outer rim."
     ]
   },
   {
@@ -714,8 +999,12 @@
     "engineRole": "mobility_vagal",
     "coreEngineGroup": 18,
     "minSpaceTier": "TIGHT",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["KNEE"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "KNEE"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 60,
@@ -723,16 +1012,25 @@
     "baseDurationSeconds": 240,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_03", "startSec": 1020, "label": "Audio #3 @ 17:00 — 90/90 Hip PNF CRAC Cooldown" },
+    "audioRef": {
+      "overviewId": "AUDIO_03",
+      "startSec": 1020,
+      "label": "Audio #3 @ 17:00 — 90/90 Hip PNF CRAC Cooldown"
+    },
     "cantoneseTerm": "Foon Gwan Jit Fong Sung",
     "cantonesePhonetic": "Foon Gwaan Jit Fong Sung",
     "hanzi": "髖關節放鬆",
-    "authorities": ["Sherrington", "Blazevich", "McGill", "Sharman"],
+    "authorities": [
+      "Sherrington",
+      "Blazevich",
+      "McGill",
+      "Sharman"
+    ],
     "cueSummary": [
       "Run strictly in Phase 7 cooldown once tissue temperature is elevated (+2.5°C)—never cold at Min 0.",
       "In seated 90/90 with tall spine, press lead shin down 6s at 50% (Contract), exhale 2s (Relax), pull deeper 10s (CRAC).",
       "Pair with slow Active Cossack prying keeping heels flat and knees tracking over 2nd toes.",
-      "Wulf Cue: Keep your spine tall like a flagpole and drive your shin through the floorboards before sinking deeper."
+      "Wulf Cue: Stand like a flagpole; drive the shin through floorboards."
     ]
   },
   {
@@ -746,8 +1044,12 @@
     "engineRole": "mobility_vagal",
     "coreEngineGroup": 18,
     "minSpaceTier": "TIGHT",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["LOWER_BACK"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "LOWER_BACK"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 60,
@@ -755,16 +1057,26 @@
     "baseDurationSeconds": 180,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_03", "startSec": 1160, "label": "Audio #3 @ 19:20 — Spine-Safe Hamstring PNF" },
+    "audioRef": {
+      "overviewId": "AUDIO_03",
+      "startSec": 1160,
+      "label": "Audio #3 @ 19:20 — Spine-Safe Hamstring PNF"
+    },
     "cantoneseTerm": "Hau Tei Gan Fong Sung",
     "cantonesePhonetic": "How Toy Gun Fong Sung",
     "hanzi": "後腿筋放鬆",
-    "authorities": ["Sherrington", "Blazevich", "Myers", "McGill", "Sharman"],
+    "authorities": [
+      "Sherrington",
+      "Blazevich",
+      "Myers",
+      "McGill",
+      "Sharman"
+    ],
     "cueSummary": [
       "Unlock lead knee 5° and lock pelvis in slight anterior tilt—never round the lumbar spine to grab toes.",
       "Hinge from hip crease until mid-belly hamstring tension appears; drive heel down 6s at 50%, relax 2s, pull 10s.",
       "Execute strictly in Phase 7 post-workout to build ballistic kick deceleration armor.",
-      "Wulf Cue: Shine your belt buckle toward your kneecap with a flat back—never round your spine."
+      "Wulf Cue: Shine the belt buckle forward with a flat plank."
     ]
   },
   {
@@ -778,8 +1090,13 @@
     "engineRole": "mobility_vagal",
     "coreEngineGroup": 13,
     "minSpaceTier": "STANDARD",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["SHOULDER", "LOWER_BACK"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "SHOULDER",
+      "LOWER_BACK"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 0,
@@ -787,16 +1104,23 @@
     "baseDurationSeconds": 180,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_03", "startSec": 680, "label": "Audio #3 @ 11:20 — Breakfalls & Impulse Dispersion" },
+    "audioRef": {
+      "overviewId": "AUDIO_03",
+      "startSec": 680,
+      "label": "Audio #3 @ 11:20 — Breakfalls & Impulse Dispersion"
+    },
     "cantoneseTerm": "Dit Da Sau San",
     "cantonesePhonetic": "Deet Dah Sow Sun",
     "hanzi": "跌打受身",
-    "authorities": ["Zatsiorsky", "McGill"],
+    "authorities": [
+      "Zatsiorsky",
+      "McGill"
+    ],
     "cueSummary": [
       "Clamp chin tightly to sternum (eyes on belt knot) and clench jaw to prevent occipital whiplash.",
       "Squat first to cut drop height, roll along curved lats/upper back (zero cervical contact), never post straight arms.",
       "Slap mat simultaneously with whole palm and forearm at 30°–45° hip angle just before shoulders land.",
-      "Wulf Cue: Bite your collar, turn your spine into a rolling wheel, and whip the mat before your shoulders touch."
+      "Wulf Cue: Roll like a wheel and whip the mat loudly."
     ]
   },
   {
@@ -810,8 +1134,13 @@
     "engineRole": "mobility_vagal",
     "coreEngineGroup": 13,
     "minSpaceTier": "STANDARD",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["KNEE", "WRIST"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "KNEE",
+      "WRIST"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 0,
@@ -819,16 +1148,24 @@
     "baseDurationSeconds": 180,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_03", "startSec": 840, "label": "Audio #3 @ 14:00 — <2.5s Tripod Technical Stand-Up" },
+    "audioRef": {
+      "overviewId": "AUDIO_03",
+      "startSec": 840,
+      "label": "Audio #3 @ 14:00 — <2.5s Tripod Technical Stand-Up"
+    },
     "cantoneseTerm": "Qi Shen",
     "cantonesePhonetic": "Hay Sun",
     "hanzi": "起身",
-    "authorities": ["McGill", "Endsley", "LeDoux"],
+    "authorities": [
+      "McGill",
+      "Endsley",
+      "LeDoux"
+    ],
     "cueSummary": [
       "Prop on rear posted palm + opposite flat foot with lead Ga Kiu/Fu Jow forearm shield guarding face.",
       "Check crowding threat with Chai Tek up-kick, then bridge hips high on 2-point diagonal tripod.",
       "Thread kicking leg straight backward behind posted hand to rise directly into Jee Ng Ma (+1.2m range) in <2.5s.",
-      "Wulf Cue: Shield your brow, lift your hips on palm-and-foot, and thread your bottom leg straight back into Bow stance."
+      "Wulf Cue: Lift the bridge high and thread straight to Bow."
     ]
   },
   {
@@ -842,8 +1179,13 @@
     "engineRole": "haptic_reaction",
     "coreEngineGroup": 14,
     "minSpaceTier": "STANDARD",
-    "requiredGear": ["PARTNER"],
-    "contraindicatedInjuries": ["SHOULDER", "ELBOW"],
+    "requiredGear": [
+      "PARTNER"
+    ],
+    "contraindicatedInjuries": [
+      "SHOULDER",
+      "ELBOW"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 0,
@@ -851,16 +1193,25 @@
     "baseDurationSeconds": 240,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_05", "startSec": 600, "label": "Audio #5 @ 10:00 — Say Fong Kiu Sau Tactile Loop" },
+    "audioRef": {
+      "overviewId": "AUDIO_05",
+      "startSec": 600,
+      "label": "Audio #5 @ 10:00 — Say Fong Kiu Sau Tactile Loop"
+    },
     "cantoneseTerm": "Say Fong Kiu Sau",
     "cantonesePhonetic": "Say Fong Kiu Sow",
     "hanzi": "四方橋手",
-    "authorities": ["Feldman & Zatsiorsky", "Merzenich", "Johansson & Flanagan", "Latash"],
+    "authorities": [
+      "Feldman & Zatsiorsky",
+      "Merzenich",
+      "Johansson & Flanagan",
+      "Latash"
+    ],
     "cueSummary": [
       "Maintain light 5–10N tactile forearm pressure (never stiff Dead Bridge) across Pak, Mook, Ga Kiu, and Long Sau.",
       "Keep broad ambient awareness across all 5 Coordinates (Maai 1.0–1.2m, Angle 15°–45°, Level, Centerline, Bridge Point)—zero mid-rep coaching.",
       "Aim energy continuously toward partner's sternum to exploit 35–90 ms (~35–50 ms spinal; ~60–90 ms transcortical long-loop) tactile reflexes.",
-      "Wulf Cue: Become a spring-loaded revolving door—yield where they push hard, flow straight through where empty."
+      "Wulf Cue: Spin like a spring-loaded revolving door around pressure."
     ]
   },
   {
@@ -874,8 +1225,13 @@
     "engineRole": "haptic_reaction",
     "coreEngineGroup": 15,
     "minSpaceTier": "STANDARD",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["SHOULDER", "KNEE"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "SHOULDER",
+      "KNEE"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 0,
@@ -883,16 +1239,26 @@
     "baseDurationSeconds": 300,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_05", "startSec": 760, "label": "Audio #5 @ 12:40 — Pad Engine #1 4-Beat Schema" },
+    "audioRef": {
+      "overviewId": "AUDIO_05",
+      "startSec": 760,
+      "label": "Audio #5 @ 12:40 — Pad Engine #1 4-Beat Schema"
+    },
     "cantoneseTerm": "Sei Lin Waan Da",
     "cantonesePhonetic": "Say Leen Waan Dah",
     "hanzi": "四連環打",
-    "authorities": ["Zatsiorsky", "Ivry", "Verkhoshansky", "Porges", "Schmidt"],
+    "authorities": [
+      "Zatsiorsky",
+      "Ivry",
+      "Verkhoshansky",
+      "Porges",
+      "Schmidt"
+    ],
     "cueSummary": [
       "Execute Ping Choi (head) -> Chong Kuen (body) -> Yat Ji Kuen (center) -> Jik Tek (kick) in <1.4s wave on focus mitts or solo shadow.",
       "Advance base with NS-07 Push-Step on Beat 1 so spine remains vertical for Beat 4 rear-leg Jik Tek.",
       "Cycle McGill Double-Peak tension-relax-tension across all 4 beats and recoil cleanly to 4-Gate Guard.",
-      "Wulf Cue: Crack four consecutive drumbeats—High, Low, Center, Kick—with one continuous wave from the floor."
+      "Wulf Cue: Crack four drumbeats—High, Low, Center, Kick—in one wave."
     ]
   },
   {
@@ -906,8 +1272,13 @@
     "engineRole": "haptic_reaction",
     "coreEngineGroup": 15,
     "minSpaceTier": "STANDARD",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["WRIST", "KNEE"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "WRIST",
+      "KNEE"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 0,
@@ -915,16 +1286,24 @@
     "baseDurationSeconds": 240,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_05", "startSec": 820, "label": "Audio #5 @ 13:40 — Pad Engine #2 Offline Stop-and-Drop" },
+    "audioRef": {
+      "overviewId": "AUDIO_05",
+      "startSec": 820,
+      "label": "Audio #5 @ 13:40 — Pad Engine #2 Offline Stop-and-Drop"
+    },
     "cantoneseTerm": "C-Bo Fu Jow Chai Tek",
     "cantonesePhonetic": "C-Bo Foo Jow Chai Tek",
     "hanzi": "斜步虎爪踩踢",
-    "authorities": ["Zatsiorsky", "Hick & Hyman", "Davids"],
+    "authorities": [
+      "Zatsiorsky",
+      "Hick & Hyman",
+      "Davids"
+    ],
     "cueSummary": [
       "Against a straight lunge (partner pad or shadow marker), C-Step 45° outside while hooking wrist and firing 80° dorsiflexed Fu Jow to chin.",
       "Immediately follow with 45° downward Chai Tek stomp into lead thigh/shin pad (never locked partner patella).",
       "Land plant foot squarely into Jee Ng Ma 45° behind their punching shoulder.",
-      "Wulf Cue: Step off the railroad tracks, palm-jack their chin back, and stomp through their front post."
+      "Wulf Cue: Step off the tracks, jack the chin, stomp through."
     ]
   },
   {
@@ -938,8 +1317,12 @@
     "engineRole": "haptic_reaction",
     "coreEngineGroup": 15,
     "minSpaceTier": "STANDARD",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["SHOULDER"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "SHOULDER"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 0,
@@ -947,16 +1330,25 @@
     "baseDurationSeconds": 300,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_05", "startSec": 880, "label": "Audio #5 @ 14:40 — 4-Gate Random Matrix" },
+    "audioRef": {
+      "overviewId": "AUDIO_05",
+      "startSec": 880,
+      "label": "Audio #5 @ 14:40 — 4-Gate Random Matrix"
+    },
     "cantoneseTerm": "Sei Moon Kiu Sau",
     "cantonesePhonetic": "Say Moon Kiu Sow",
     "hanzi": "四門橋手",
-    "authorities": ["Vickers", "Hick & Hyman", "LeDoux", "Guadagnoli & Lee"],
+    "authorities": [
+      "Vickers",
+      "Hick & Hyman",
+      "LeDoux",
+      "Guadagnoli & Lee"
+    ],
     "cueSummary": [
       "Anchor Quiet Eye on the sternoclavicular-to-pelvic axis (or mirror/audio call-outs solo); commit to a good-enough 4-Gate first frame (<250ms).",
       "Q1 Upper-In -> Pak + Chong Kuen; Q2 Upper-Out -> Mook + Ping Choi; Q3 Overhead -> Ga Kiu + Low Chong; Q4 Low -> Long + Yat Ji.",
       "Run 70/30 probability-biased, randomized partner feeds at 50%–60% speed from realistic Maai guard (Contextual Interference +35%).",
-      "Wulf Cue: Anchor your eyes on their breastbone and let the matching gate wedge snap shut with an automatic counter."
+      "Wulf Cue: Lock eyes on their breastbone; snap the matching wedge."
     ]
   },
   {
@@ -970,8 +1362,13 @@
     "engineRole": "haptic_reaction",
     "coreEngineGroup": 16,
     "minSpaceTier": "STANDARD",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["LOWER_BACK", "SHOULDER"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "LOWER_BACK",
+      "SHOULDER"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 0,
@@ -979,16 +1376,26 @@
     "baseDurationSeconds": 240,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_05", "startSec": 1080, "label": "Audio #5 @ 18:00 — Perceptual Speed, Helmet & Sprawl" },
+    "audioRef": {
+      "overviewId": "AUDIO_05",
+      "startSec": 1080,
+      "label": "Audio #5 @ 18:00 — Perceptual Speed, Helmet & Sprawl"
+    },
     "cantoneseTerm": "Gaan Jeet Fan Lin",
     "cantonesePhonetic": "Gaan Jeet Fun Leen",
     "hanzi": "感知截擊訓練",
-    "authorities": ["Vickers", "McGill", "LeDoux", "Graziano", "Kahneman"],
+    "authorities": [
+      "Vickers",
+      "McGill",
+      "LeDoux",
+      "Graziano",
+      "Kahneman"
+    ],
     "cueSummary": [
       "Run Touch-Hands, 1.2m Maai Mirror, and 70/30 probability Go-No-Go cues without telegraphing; name arousal calmly ('noticing apprehension').",
       "Convert close ambush startle into 3-Point Ga Kiu Helmet Wedge and drive forward into clinch control.",
       "Frame clavicles (Short-Stop) and sprawl 1.0m back on level-change; keep calm nasal cadence (4s in / 6–8s out)—zero breath-holds or restriction masks.",
-      "Wulf Cue: Guard the 1.2-meter invisible tripwire; fire when open, frame-and-sprawl the instant their head drops."
+      "Wulf Cue: Guard the 1.2-meter tripwire; fire or sprawl instantly."
     ]
   },
   {
@@ -1002,8 +1409,12 @@
     "engineRole": "taolu",
     "coreEngineGroup": 17,
     "minSpaceTier": "STANDARD",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["KNEE"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "KNEE"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 60,
@@ -1011,16 +1422,27 @@
     "baseDurationSeconds": 420,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_06", "startSec": 240, "label": "Audio #6 @ 04:00 — Lau Gar Kuen 3-Section Blueprint" },
+    "audioRef": {
+      "overviewId": "AUDIO_06",
+      "startSec": 240,
+      "label": "Audio #6 @ 04:00 — Lau Gar Kuen 3-Section Blueprint"
+    },
     "cantoneseTerm": "Lau Gar Kuen",
     "cantonesePhonetic": "Low Gaa Kuen",
     "hanzi": "劉家拳",
-    "authorities": ["Suzuki", "Davids", "Ratey", "Merzenich", "Miller & Cowan", "Tolman"],
+    "authorities": [
+      "Suzuki",
+      "Davids",
+      "Ratey",
+      "Merzenich",
+      "Miller & Cowan",
+      "Tolman"
+    ],
     "cueSummary": [
       "Chunk into 3 sections and 4–6 move tactical phrases (Sec 1 Linear/Sap Sau, Sec 2 Compass Hack, Sec 3 Long Sau/Kicks).",
       "Execute 3-Beat Compass Macro-Chunk: Sei Ping Ma (Block) -> Jee Ng Ma (Strike) -> Sei Ping Ma (Yat Ji Kuen).",
       "Snap gaze to each compass wall 50ms pre-pivot; alternate 3–5m focus runs with 60–90s quiet walk/breathing pauses (30s Alpha Reset if stuck, off-line only).",
-      "Wulf Cue: Treat every compass turn as a live attacker—block in Horse, strike in Bow, lock centerline with Sun Fist."
+      "Wulf Cue: Meet every compass angle with Horse, Bow, Sun Fist."
     ]
   },
   {
@@ -1034,8 +1456,13 @@
     "engineRole": "conditioning",
     "coreEngineGroup": 18,
     "minSpaceTier": "STANDARD",
-    "requiredGear": ["PARTNER"],
-    "contraindicatedInjuries": ["WRIST", "ELBOW"],
+    "requiredGear": [
+      "PARTNER"
+    ],
+    "contraindicatedInjuries": [
+      "WRIST",
+      "ELBOW"
+    ],
     "isDaSamSing": true,
     "defaultDaSamSingCycles": 48,
     "isometricSeconds": 0,
@@ -1043,16 +1470,25 @@
     "baseDurationSeconds": 180,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_04", "startSec": 0, "label": "Audio #4 @ 00:00 — Rubin 48-Cycle Da Sam Sing Protocol" },
+    "audioRef": {
+      "overviewId": "AUDIO_04",
+      "startSec": 0,
+      "label": "Audio #4 @ 00:00 — Rubin 48-Cycle Da Sam Sing Protocol"
+    },
     "cantoneseTerm": "Da Sam Sing",
     "cantonesePhonetic": "Dah Sahm Sing",
     "hanzi": "打三星",
-    "authorities": ["Wolff & Rubin", "Frost", "Robling & Turner", "Melzack & Wall"],
+    "authorities": [
+      "Wolff & Rubin",
+      "Frost",
+      "Robling & Turner",
+      "Melzack & Wall"
+    ],
     "cueSummary": [
       "Contact strictly mid-diaphysis muscular bellies (never distal wrist styloids) at 30%–40% progressive force.",
-      "Run Set 1 = 24 cycles (12L + 12R = 72 contacts), rest 90s to reset osteocytes, then Set 2 = 24 cycles (48 total).",
+      "Run Set 1 = 24 cycles (12L + 12R = 72 contacts), rest 90s between clusters (full osteocyte resensitization needs 4-8h + >=48h spacing), then Set 2 = 24 cycles (48 total).",
       "Hard Cap: <= 48 cycles/session, <= 3x/week, >= 48h spacing; partner muscular contact only (never walls/poles).",
-      "Wulf Cue: Let contact come from hips dropping into the floor—two heavy oak timbers meeting, never glass rods."
+      "Wulf Cue: Meet two heavy oak timbers—never brittle glass rods."
     ]
   },
   {
@@ -1066,8 +1502,13 @@
     "engineRole": "conditioning",
     "coreEngineGroup": 18,
     "minSpaceTier": "STANDARD",
-    "requiredGear": ["HEAVY_BAG"],
-    "contraindicatedInjuries": ["WRIST", "SHOULDER"],
+    "requiredGear": [
+      "HEAVY_BAG"
+    ],
+    "contraindicatedInjuries": [
+      "WRIST",
+      "SHOULDER"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 0,
@@ -1075,16 +1516,26 @@
     "baseDurationSeconds": 300,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_04", "startSec": 780, "label": "Audio #4 @ 13:00 — Heavy Bag Effective Mass & N3L Audit" },
+    "audioRef": {
+      "overviewId": "AUDIO_04",
+      "startSec": 780,
+      "label": "Audio #4 @ 13:00 — Heavy Bag Effective Mass & N3L Audit"
+    },
     "cantoneseTerm": "Sa Baau Fan Lin",
     "cantonesePhonetic": "Saa Bow Fun Leen",
     "hanzi": "沙包訓練",
-    "authorities": ["Zatsiorsky", "McGill", "Wolff", "Noakes", "Baar"],
+    "authorities": [
+      "Zatsiorsky",
+      "McGill",
+      "Wolff",
+      "Noakes",
+      "Baar"
+    ],
     "cueSummary": [
       "Round 1 Static Sei Ping Ma check: if >=45kg bag bounces your heels or shoulders back, fix root or wrist alignment.",
       "Round 2 Dynamic Jee Ng Ma Push-Step/C-Step entries; Round 3 Bridge-frame incoming swing into 4-Beat Combo.",
       "Aim for 50ms Double-Peak crack folding the bag in place rather than >200ms shoving swings.",
-      "Wulf Cue: Fold the heavy bag in half around your knuckles without letting your heels budge a millimeter."
+      "Wulf Cue: Fold the heavy bag in half without moving heels."
     ]
   },
   {
@@ -1098,8 +1549,13 @@
     "engineRole": "conditioning",
     "coreEngineGroup": 18,
     "minSpaceTier": "TIGHT",
-    "requiredGear": ["NONE"],
-    "contraindicatedInjuries": ["WRIST", "LOWER_BACK"],
+    "requiredGear": [
+      "NONE"
+    ],
+    "contraindicatedInjuries": [
+      "WRIST",
+      "LOWER_BACK"
+    ],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
     "isometricSeconds": 120,
@@ -1107,16 +1563,24 @@
     "baseDurationSeconds": 300,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_04", "startSec": 480, "label": "Audio #4 @ 08:00 — Baar Tendon Cap & McGill Big Three" },
+    "audioRef": {
+      "overviewId": "AUDIO_04",
+      "startSec": 480,
+      "label": "Audio #4 @ 08:00 — Baar Tendon Cap & McGill Big Three"
+    },
     "cantoneseTerm": "Tuet Sau Gwat Jong",
     "cantonesePhonetic": "Tuet Sow Gwut Jong",
     "hanzi": "腕骨核心裝甲",
-    "authorities": ["McGill", "Baar", "Kraemer & Zatsiorsky"],
+    "authorities": [
+      "McGill",
+      "Baar",
+      "Kraemer & Zatsiorsky"
+    ],
     "cueSummary": [
       "2-Knuckle Fist Plank/Push-Up: keep 5mm air gap under 4th/5th knuckles so 100% weight rests on index/middle column.",
       "Fu Jow Crush: 3 x 10s isometric fingertip clamps at 70%–80% effort (counts toward <=10m Baar isometric cap).",
       "McGill Big Three + Dead Bug (Curl-Up with lumbar arch hands, Side Bridge, Bird-Dog)—ZERO sit-ups or crunches.",
-      "Wulf Cue: Turn your wrists into straight iron pillars and lock your ribcage to your pelvis like a welded steel cylinder."
+      "Wulf Cue: Lock straight iron pillars onto a welded steel cylinder."
     ]
   },
   {
@@ -1130,7 +1594,9 @@
     "engineRole": "mobility_vagal",
     "coreEngineGroup": 18,
     "minSpaceTier": "TIGHT",
-    "requiredGear": ["NONE"],
+    "requiredGear": [
+      "NONE"
+    ],
     "contraindicatedInjuries": [],
     "isDaSamSing": false,
     "defaultDaSamSingCycles": 0,
@@ -1139,16 +1605,27 @@
     "baseDurationSeconds": 240,
     "assetStatus": "UNSCRIPTED",
     "videoUrl": null,
-    "audioRef": { "overviewId": "AUDIO_04", "startSec": 1140, "label": "Audio #4 @ 19:00 — PEACE & LOVE & 1:2 Porges Reset" },
+    "audioRef": {
+      "overviewId": "AUDIO_04",
+      "startSec": 1140,
+      "label": "Audio #4 @ 19:00 — PEACE & LOVE & 1:2 Porges Reset"
+    },
     "cantoneseTerm": "Dit Da Sau Gung",
     "cantonesePhonetic": "Deet Dah Sow Gung",
     "hanzi": "跌打收功",
-    "authorities": ["Spelman", "Porges", "Lazar", "Walker", "Dubois & Esculier", "Huberman"],
+    "authorities": [
+      "Spelman",
+      "Porges",
+      "Lazar",
+      "Walker",
+      "Dubois & Esculier",
+      "Huberman"
+    ],
     "cueSummary": [
-      "Run 5s Dit Da check: Formula A (warm rub toward heart) if hyperemic only; Formula B + 48h PEACE & LOVE if bruised (no ice/NSAIDs).",
+      "Run 5s Dit Da check: Formula A (Cooling post-impact, intact skin + soap wash, 0% Asarum/Raw Aconite); Formula B (Warming maintenance only); Formula C (weekly 40C soak); 48h PEACE & LOVE (zero ice/NSAIDs/friction) on acute bruises.",
       "Execute 10–12 cycles of Porges 1:2 Physiological Sigh: 4s nasal double-inhale / 8s relaxed open-glottis exhale (zero breath-hold straining).",
       "Pause 15s to savor one clean rep you felt today (Hanson H.E.A.L.), then run Lazar body scan (<2% EMG) and Bao Quan Li.",
-      "Wulf Cue: Breathe in for four, pour the tension out through the soles of your feet for eight, and leave the fight inside the kwoon."
+      "Wulf Cue: Pour tension out through the floor; leave it there."
     ]
   }
 ]

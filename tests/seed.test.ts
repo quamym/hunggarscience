@@ -84,6 +84,34 @@ test('Vol 1 seed bundle has exact 5 Gates, 30 Lessons, 18 Core Blocks, 36 Techni
   );
   assert.equal(sumSec, 14528);
   assert.equal(bundle.audioOverviews.total_duration_seconds, 14528);
+
+  // Verify audio timestamp bounds (< duration_seconds) for all 30 lessons and 36 techniques
+  const overviewDurations = new Map(
+    bundle.audioOverviews.overviews.map((o) => [o.overview_id, o.duration_seconds]),
+  );
+  for (const lesson of bundle.manifest.lessons) {
+    const dur = overviewDurations.get(lesson.audio_overview_key);
+    assert.ok(dur !== undefined, `Lesson ${lesson.lesson_number} unknown audio_overview_key: ${lesson.audio_overview_key}`);
+    assert.ok(
+      lesson.audio_timestamp_hint_sec >= 0 && lesson.audio_timestamp_hint_sec < dur,
+      `Lesson ${lesson.lesson_number} audio_timestamp_hint_sec (${lesson.audio_timestamp_hint_sec}) out of bounds for ${lesson.audio_overview_key} (${dur}s)`,
+    );
+  }
+  for (const tech of bundle.techniques) {
+    const dur = overviewDurations.get(tech.audioRef.overviewId);
+    assert.ok(dur !== undefined, `${tech.techniqueId} unknown overviewId: ${tech.audioRef.overviewId}`);
+    assert.ok(
+      tech.audioRef.startSec >= 0 && tech.audioRef.startSec < dur,
+      `${tech.techniqueId} audioRef.startSec (${tech.audioRef.startSec}) out of bounds for ${tech.audioRef.overviewId} (${dur}s)`,
+    );
+    const wulf = tech.cueSummary.find((c) => c.startsWith('Wulf Cue:'));
+    assert.ok(wulf, `${tech.techniqueId} missing Wulf Cue`);
+    const words = wulf.replace(/^Wulf Cue:\s*/, '').trim().split(/\s+/).filter(Boolean);
+    assert.ok(
+      words.length <= 10,
+      `${tech.techniqueId} Wulf Cue must be <=10 words (got ${words.length}: "${wulf}")`,
+    );
+  }
 });
 
 test('seedCurriculum dry-run executes cleanly without DB credentials', async () => {

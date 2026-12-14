@@ -2,235 +2,406 @@
   {
     "scientist": "Dr. Matthew Walker",
     "domain": "Sleep Architecture & Motor Consolidation",
-    "qmma_rule": "Walker Sleep Gate (< 6.0h): suppresses high-CNS Phases 5–7 and Da Sam Sing to prevent sloppy motor encoding and injury.",
-    "linked_techniques": ["NS-36"]
+    "qmma_rule": "Walker Sleep Gate (< 6.0h): suppresses high-CNS Phases 5–6 (preserving Phase 7 NS-36 vagal recovery) and Da Sam Sing to prevent sloppy motor encoding and injury.",
+    "linked_techniques": [
+      "NS-36"
+    ]
   },
   {
     "scientist": "Dr. Clinton Rubin (with Wolff, Frost, Turner & Robling)",
     "domain": "Mechanobiology & Osteogenic Saturation",
     "qmma_rule": "Rubin 48-Cycle Cap & 48h Spacing: osteocytes desensitize after ~40–50 cycles; Da Sam Sing is capped at 2 x 24 = 48 cycles with >=48h recovery.",
-    "linked_techniques": ["NS-33"]
+    "linked_techniques": [
+      "NS-33"
+    ]
   },
   {
     "scientist": "Dr. Keith Baar",
     "domain": "Tendon & Ligament Remodeling (ERK1/2 -> Scleraxis)",
     "qmma_rule": "Baar <= 10-Min Isometric Cap: cumulative isometric tendon loading (stances, 2-knuckle planks, Fu Jow crush) is strictly capped at <= 600s per session.",
-    "linked_techniques": ["NS-03", "NS-11", "NS-13", "NS-35"]
+    "linked_techniques": [
+      "NS-03",
+      "NS-11",
+      "NS-13",
+      "NS-35"
+    ]
   },
   {
     "scientist": "Dr. Stuart McGill",
     "domain": "Spine Biomechanics & Double-Peak Muscle Activation",
     "qmma_rule": "McGill Zero-Crunch Rule: 0 dynamic spinal-flexion crunches/sit-ups; replaced by 360° hoop bracing and the McGill Big Three + Dead Bug.",
-    "linked_techniques": ["NS-03", "NS-10", "NS-12", "NS-24", "NS-35"]
+    "linked_techniques": [
+      "NS-03",
+      "NS-10",
+      "NS-12",
+      "NS-24",
+      "NS-35"
+    ]
   },
   {
     "scientist": "Dr. Michael Merzenich",
     "domain": "Neuroplasticity & 21-Day Retention Decay",
     "qmma_rule": "Merzenich 21-Day Spiral: newly wired motor circuits decay after >72h without exposure; workout engine rotates drills across a rolling 21-day spiral.",
-    "linked_techniques": ["NS-05", "NS-06", "NS-22", "NS-27", "NS-32"]
+    "linked_techniques": [
+      "NS-05",
+      "NS-06",
+      "NS-22",
+      "NS-27",
+      "NS-32"
+    ]
   },
   {
     "scientist": "Dr. Stephen W. Porges",
     "domain": "Polyvagal Theory & Autonomic Dissociation",
     "qmma_rule": "Opening Bao Quan Li vagal switch and closing 1:2 Physiological Sigh (4s in / 8s out) keep ventral vagal regulation active under load.",
-    "linked_techniques": ["NS-01", "NS-03", "NS-28", "NS-36"]
+    "linked_techniques": [
+      "NS-01",
+      "NS-03",
+      "NS-28",
+      "NS-36"
+    ]
   },
   {
     "scientist": "Dr. Gabriele Wulf",
     "domain": "External Focus of Attention (OPTIMAL Theory)",
     "qmma_rule": "Every NS-01–NS-36 technique pairs biomechanics with a concise <=10-word external-focus visual/environmental cue.",
-    "linked_techniques": ["NS-01", "NS-04", "NS-10", "NS-32", "NS-36"]
+    "linked_techniques": [
+      "NS-01",
+      "NS-04",
+      "NS-10",
+      "NS-32",
+      "NS-36"
+    ]
   },
   {
     "scientist": "Dr. Joan N. Vickers",
     "domain": "Quiet Eye Visuomotor Control",
     "qmma_rule": "Foveal gaze anchors on the opponent's sternoclavicular notch to eliminate saccadic suppression and read proximal shoulder/hip cues 80–120ms early.",
-    "linked_techniques": ["NS-02", "NS-07", "NS-30", "NS-31"]
+    "linked_techniques": [
+      "NS-02",
+      "NS-07",
+      "NS-30",
+      "NS-31"
+    ]
   },
   {
     "scientist": "Dr. Vladimir Zatsiorsky",
     "domain": "Kinetic Chain Summation & Effective Mass",
     "qmma_rule": "Ground Reaction Force (Jie Di Li) and proximal-to-distal momentum transfer maximize striking impulse while protecting distal joints.",
-    "linked_techniques": ["NS-04", "NS-07", "NS-10", "NS-25", "NS-34"]
+    "linked_techniques": [
+      "NS-04",
+      "NS-07",
+      "NS-10",
+      "NS-25",
+      "NS-34"
+    ]
   },
   {
     "scientist": "Drs. Roland Johansson & Randall Flanagan",
     "domain": "Cutaneous Mechanoreception & Tactile Loops",
     "qmma_rule": "Pre-connected Kiu Sau forearm bridging leverages 35–90 ms (~35–50 ms spinal; ~60–90 ms transcortical long-loop) tactile-motor reflexes—more than twice as fast as 180–220ms visual reaction.",
-    "linked_techniques": ["NS-14", "NS-27"]
+    "linked_techniques": [
+      "NS-14",
+      "NS-27"
+    ]
   },
   {
     "scientist": "Drs. Mark Guadagnoli & Timothy Lee",
     "domain": "Challenge Point & Contextual Interference",
     "qmma_rule": "Gates 1–2 use blocked practice, Gate 3 uses serial alternation, and Gates 4–5 use randomized 4-Gate feeds for +35% retention.",
-    "linked_techniques": ["NS-30", "NS-32"]
+    "linked_techniques": [
+      "NS-30",
+      "NS-32"
+    ]
   },
   {
     "scientist": "Drs. Blaise Dubois & Jean-François Esculier",
     "domain": "PEACE & LOVE Soft-Tissue Recovery",
-    "qmma_rule": "Avoid ice and COX-2 NSAIDs that blunt osteoblast/tenocyte repair; withhold vigorous Formula A massage for 48h on acute bruises.",
-    "linked_techniques": ["NS-36"]
+    "qmma_rule": "Avoid ice and COX-2 NSAIDs that blunt osteoblast/tenocyte repair; enforce 48h PEACE & LOVE (zero Formula A cooling massage or friction) on acute bruises, using Formula B warming maintenance only after resolution.",
+    "linked_techniques": [
+      "NS-36"
+    ]
   },
   {
     "scientist": "Dr. Melanie Sharman et al.",
     "domain": "PNF CRAC Autogenic & Reciprocal Inhibition",
     "qmma_rule": "Contract-Relax-Antagonist-Contract (NS-23/24) runs strictly in Phase 7 cooldown once tissue temperature is elevated.",
-    "linked_techniques": ["NS-23", "NS-24"]
+    "linked_techniques": [
+      "NS-23",
+      "NS-24"
+    ]
   },
   {
     "scientist": "Dr. Yuri Verkhoshansky",
     "domain": "Stretch-Shortening Cycle (SSC), Amortization & Rate of Force Development",
     "qmma_rule": "Verkhoshansky <0.15s Amortization & Elastic Recoil: rapid stance-to-strike transitions, snap kicks, and pad engines exploit eccentric-to-concentric elastic coupling without sluggish wind-up.",
-    "linked_techniques": ["NS-04", "NS-07", "NS-10", "NS-16", "NS-20", "NS-28"]
+    "linked_techniques": [
+      "NS-04",
+      "NS-07",
+      "NS-10",
+      "NS-16",
+      "NS-20",
+      "NS-28"
+    ]
   },
   {
     "scientist": "Dr. Richard B. Ivry",
     "domain": "Bimanual Coordination & Simultaneous Defense-Offense (Lian Chiu)",
     "qmma_rule": "Ivry Single-Clap Coupling (<30–50ms): Pak-Da and Fan Sau Gin Sau fuse trapping and striking into one interhemispheric bimanual action, eliminating sequential block-then-counter latency.",
-    "linked_techniques": ["NS-16", "NS-17", "NS-28"]
+    "linked_techniques": [
+      "NS-16",
+      "NS-17",
+      "NS-28"
+    ]
   },
   {
     "scientist": "Thomas Myers",
     "domain": "Anatomy Trains Myofascial Meridians & Biotensegrity",
     "qmma_rule": "Myers Continuous Fascial Lines: rooted stances, corkscrew punches, and CARs load the Superficial Back, Front, Spiral, and Arm Lines as one continuous biotensegrity sling—followed by oscillatory fascial rehydration.",
-    "linked_techniques": ["NS-03", "NS-10", "NS-12", "NS-15", "NS-22", "NS-24"]
+    "linked_techniques": [
+      "NS-03",
+      "NS-10",
+      "NS-12",
+      "NS-15",
+      "NS-22",
+      "NS-24"
+    ]
   },
   {
     "scientist": "Sir Charles Scott Sherrington & Dr. Anthony J. Blazevich",
     "domain": "Ia/Ib Neural Inhibition & Eccentric Sarcomerogenesis",
     "qmma_rule": "Sherrington-Blazevich Active Mobility Rule: replace ballistic bouncing and cold passive stretching with 2 x 6s CRAC PNF (60–80% MVC) and 4s eccentric end-range lowering to add sarcomeres in series while preserving joint capsule integrity.",
-    "linked_techniques": ["NS-05", "NS-06", "NS-20", "NS-22", "NS-23", "NS-24"]
+    "linked_techniques": [
+      "NS-05",
+      "NS-06",
+      "NS-20",
+      "NS-22",
+      "NS-23",
+      "NS-24"
+    ]
   },
   {
     "scientist": "Dr. Timothy D. Noakes",
     "domain": "Tri-Phasic Bioenergetics, Thirst Hydration & Central Governor Model (CGM)",
     "qmma_rule": "Noakes Metabolic Pacing, Thirst & Central Governor Rule: fatigue is a brain-regulated protective pacing emotion forecasting remaining work. Pair 30–60s pad/bag rounds and thirst-driven hydration with CGM's 3 cognitive levers—(1) micro-chunking (split 90s Sei Ping Ma into three 30s breath checkpoints and Lau Gar Kuen into 4–6 move phrases), (2) instructional self-talk ('Root, exhale, sink—next bridge'), and (3) emotional regulation treating burn as neutral data. Never push blindly to total muscle failure.",
-    "linked_techniques": ["NS-03", "NS-28", "NS-29", "NS-32", "NS-34"]
+    "linked_techniques": [
+      "NS-03",
+      "NS-28",
+      "NS-29",
+      "NS-32",
+      "NS-34"
+    ]
   },
   {
     "scientist": "Dr. Joseph E. LeDoux & Lt. Col. Dave Grossman",
     "domain": "Dual-Stream Amygdala Threat Processing & Combat Heart-Rate Capping",
     "qmma_rule": "LeDoux-Grossman Threat Gate (115–145 BPM): convert the 12ms subcortical flinch into structural bridges and Helmet/Sprawl frames, never hold breath above 150 BPM, and run 5-min post-drill reconsolidation (90s 1:2 sigh + 3 victorious reps) within 6h.",
-    "linked_techniques": ["NS-01", "NS-26", "NS-30", "NS-31"]
+    "linked_techniques": [
+      "NS-01",
+      "NS-26",
+      "NS-30",
+      "NS-31"
+    ]
   },
   {
     "scientist": "Dr. Gregory W. Terman",
     "domain": "PAG Opioid & Endocannabinoid Stress-Induced Analgesia (SIA)",
     "qmma_rule": "Terman Progressive Nociceptive Habituation: controlled, intermittent 3-Star Da Sam Sing (2 x 24 cycles) and heavy-bag contact condition descending PAG pain-gating without violating Rubin's osteogenic cap or causing acute tissue injury.",
-    "linked_techniques": ["NS-33", "NS-34"]
+    "linked_techniques": [
+      "NS-33",
+      "NS-34"
+    ]
   },
   {
     "scientist": "Dr. Donald Meichenbaum",
     "domain": "Three-Phase Stress Inoculation Training (SIT) & Anti-Freeze Reappraisal",
     "qmma_rule": "Meichenbaum SIT Phase 1–3 Progression: pair overt tactical self-talk ('Root, Exhale, Frame') with progressive pad/flinch drills and randomized 4-Gate feeds to overwrite tonic immobility (freeze traps) under elevated heart rate.",
-    "linked_techniques": ["NS-26", "NS-30", "NS-31"]
+    "linked_techniques": [
+      "NS-26",
+      "NS-30",
+      "NS-31"
+    ]
   },
   {
     "scientist": "Dr. Mica R. Endsley",
     "domain": "Three-Tier Situational Awareness (SA L1–L3) & SAGAT Freeze-Probes",
     "qmma_rule": "Endsley SA & SAGAT Micro-Freezes: track the 3 Range Gates, attacker weight distribution, and 45° blind-spot angles during guard, C-Step, and Technical Stand-Up drills, audited with 'FREEZE — Eyes Shut!' spatial recall probes.",
-    "linked_techniques": ["NS-02", "NS-08", "NS-26", "NS-30", "NS-32"]
+    "linked_techniques": [
+      "NS-02",
+      "NS-08",
+      "NS-26",
+      "NS-30",
+      "NS-32"
+    ]
   },
   {
     "scientist": "Dr. John J. Ratey",
     "domain": "Exercise-Induced BDNF/ANP/GABA Neuro-Priming & Open-Skill Plasticity",
     "qmma_rule": "Ratey 10–12 Min Neuro-Primer (65–78% HRmax): dynamic CARs, footwork, and pad movement prime BDNF, dopamine, and anti-panic ANP/GABA right before complex Lau Gar Kuen encoding and unscripted open-skill partner feeds.",
-    "linked_techniques": ["NS-22", "NS-28", "NS-30", "NS-32"]
+    "linked_techniques": [
+      "NS-22",
+      "NS-28",
+      "NS-30",
+      "NS-32"
+    ]
   },
   {
     "scientist": "Dr. Kevin Spelman",
     "domain": "8-Pathway Phytochemistry & Po Chi Lam Dit Da Jow Toxicology",
-    "qmma_rule": "Spelman Po Chi Lam Safety Lock (0% Asarum / 0% Raw Aconite): apply Formula A only on intact skin with 2–3 min centripetal Tui Fa after Da Sam Sing, enforce 48h PEACE & LOVE (zero warming Jow/friction) on acute Heat-Bi hematomas, and ban nephrotoxic Asarum and raw Aconite.",
-    "linked_techniques": ["NS-33", "NS-36"]
+    "qmma_rule": "Spelman Po Chi Lam Safety Lock (0% Asarum / 0% Raw Aconite): Formula A (Cooling post-impact, intact skin + soap wash, 0% Asarum/Raw Aconite), Formula B (Warming maintenance only), Formula C (weekly 40C soak), plus 48h PEACE & LOVE (zero ice/NSAIDs/friction) on acute bruises.",
+    "linked_techniques": [
+      "NS-33",
+      "NS-36"
+    ]
   },
   {
     "scientist": "Dr. Wendy A. Suzuki",
     "domain": "Hippocampal Associative Encoding, 'Changing Cells' & Dentate Gyrus Neurogenesis",
     "qmma_rule": "Suzuki 4-Compass & Sequence Hacks: train Lau Gar Kuen across 90° N/E/S/W compass rotations, bilateral mirror runs, and randomized section callouts to prevent wall-mirror dependency and drive hippocampal BDNF neurogenesis.",
-    "linked_techniques": ["NS-09", "NS-32"]
+    "linked_techniques": [
+      "NS-09",
+      "NS-32"
+    ]
   },
   {
     "scientist": "Drs. Keith Davids & Rob Gray",
     "domain": "Ecological Dynamics, Constraints-Led Approach (CLA) & Slice Sparring",
     "qmma_rule": "Davids-Gray 3-Stage Ecological Funnel: never divorce Taolu from live resistance—extract Lau Gar Kuen slices through Solo Calibration -> Partner Task Constraint -> 60s Live Pad Slices A/B/C for direct perception-action transfer.",
-    "linked_techniques": ["NS-29", "NS-30", "NS-32"]
+    "linked_techniques": [
+      "NS-29",
+      "NS-30",
+      "NS-32"
+    ]
   },
   {
     "scientist": "Dr. Sara W. Lazar",
     "domain": "Contemplative Neuroplasticity, Insula/PFC Cortical Thickening & DMN Quieting",
     "qmma_rule": "Lazar Interoceptive Zuo Chan Protocol: embed insular body-scanning during Bao Quan Li and Sei Ping Ma plus 3–5 min closing Zuo Chan to downregulate right-amygdala reactivity and thicken BA 9/10 prefrontal cortex.",
-    "linked_techniques": ["NS-01", "NS-03", "NS-36"]
+    "linked_techniques": [
+      "NS-01",
+      "NS-03",
+      "NS-36"
+    ]
   },
   {
     "scientist": "Dr. Richard J. Davidson",
     "domain": "Affective Neuroscience, 6 Emotional Styles, Healthy Minds ACIP & Wu De Circuitry",
     "qmma_rule": "Davidson Healthy Minds (ACIP) & Wu De Rule: well-being is a trainable neuroplastic skill across 4 pillars—Awareness (form meta-awareness quieting DMN drift), Connection (partner safety in Say Fong Kiu Sau), Insight (observing self-critical thoughts as transient narratives), and Purpose (longevity/protector ethos over ego). Run frequent 30s 'Mundane-to-Mat' Bao Quan Li + nasal resets (no 45-min lotus dogma), contextual force-dialing, and annual out-of-class 24-item ESQ tracking across all 6 Emotional Styles.",
-    "linked_techniques": ["NS-01", "NS-27", "NS-32", "NS-36"]
+    "linked_techniques": [
+      "NS-01",
+      "NS-27",
+      "NS-32",
+      "NS-36"
+    ]
   },
   {
     "scientist": "Dr. E. Paul Zehr",
     "domain": "Spinal Central Pattern Generators (CPGs), Interlimb Coupling, Cross-Education & Wolff's Law Horizon",
     "qmma_rule": "Zehr Kinetic Linking & Remodeling Ceiling: spinal CPGs and interlimb reflex coupling reward whole-body multi-limb movement over isolated drills, while unilateral skilled training transfers partially to the contralateral limb (cross-education). Respect the cumulative trauma horizon alongside Rubin's <=48 Da Sam Sing cycles (>=48h spacing) and Walker <6.0h deloads—prune 'no pain, no gain' daily bone-banging dogma.",
-    "linked_techniques": ["NS-03", "NS-07", "NS-33", "NS-35"]
+    "linked_techniques": [
+      "NS-03",
+      "NS-07",
+      "NS-33",
+      "NS-35"
+    ]
   },
   {
     "scientist": "André Roca & Dr. A. Mark Williams",
     "domain": "Perceptual-Cognitive Expertise, Contextual Probability & Occlusion Paradigms",
     "qmma_rule": "Roca-Williams Interacting Anticipation Triad: expert defense is not sterile light-board speed; it emerges from postural/kinematic cues + pattern recognition + situational probabilities under representative task constraints. Use probability-biased partner feeds (e.g., 70/30) and temporal/spatial occlusion from realistic Maai guard—prune isolated beep/light reaction drills divorced from opponent posture.",
-    "linked_techniques": ["NS-30", "NS-31"]
+    "linked_techniques": [
+      "NS-30",
+      "NS-31"
+    ]
   },
   {
     "scientist": "Dr. Alex W. Tong",
     "domain": "Neurological Warm-Up, Skeletal Stacking & Zero Mechanical Slack",
     "qmma_rule": "Tong Neurological Priming & Plumb-Line Stack: open every session with a 3–5m brain warm-up (90s upright Bao Quan Li nasal centering + 2–3m progressive CARs & CoG stack check) to elevate nerve conduction velocity and cut synaptic latency. Relaxed shoulders and neutral skeletal stacking eliminate tonic co-contraction ('Zero Mechanical Slack')—prune mystical warm-up lore divorced from physiology.",
-    "linked_techniques": ["NS-01", "NS-03", "NS-22"]
+    "linked_techniques": [
+      "NS-01",
+      "NS-03",
+      "NS-22"
+    ]
   },
   {
     "scientist": "Incognito et al. (2024)",
     "domain": "Kick Target Anticipation & Proximal Torso/Pelvic Kinematics",
     "qmma_rule": "Incognito Torso-Pelvis Gaze Rule (N=76: 32 experienced >5y vs. 36 non-athletes): head/face occlusion did not impair kick-target anticipation; trajectory reads come from trunk, hip/pelvis, and proximal shoulder kinematics. Keep soft panoramic peripheral awareness down the sternoclavicular-to-pelvic torso axis whenever kicking range is active—prune traditional advice to watch the opponent's eyes or face (eyes feint; pelvis cannot).",
-    "linked_techniques": ["NS-02", "NS-20", "NS-21", "NS-30", "NS-31"]
+    "linked_techniques": [
+      "NS-02",
+      "NS-20",
+      "NS-21",
+      "NS-30",
+      "NS-31"
+    ]
   },
   {
     "scientist": "Dr. Martin P. Paulus",
     "domain": "Interoception, Anterior Insular Cortex & Stress Attenuation",
     "qmma_rule": "Paulus Interoceptive Reappraisal & Hard Safety Lock: label elevated heart rate, air hunger, or quad burn as neutral body telemetry to attenuate right anterior insular panic signaling during NS-03 holds and NS-31 stress inoculation (145–160 BPM). Hard Safety Lock: zero pre-drill hyperventilation (\"power breathing\"), zero prolonged closed-glottis Valsalva, zero hypoxic holds or breathing-restriction masks during contact/sprawls, and calm nasal cadence (4s in / 6–8s out) with zero breath-hold contests for minors (<18).",
-    "linked_techniques": ["NS-01", "NS-03", "NS-31", "NS-36"]
+    "linked_techniques": [
+      "NS-01",
+      "NS-03",
+      "NS-31",
+      "NS-36"
+    ]
   },
   {
     "scientist": "Dr. Philip N. Ainslie",
     "domain": "Cerebral Blood Flow (CBF), PaCO2/O2 Chemoreflex & Ventilatory Safety",
     "qmma_rule": "Ainslie CO2 Cerebral Blood-Flow Rule & Hard Safety Lock: hypocapnic hyperventilation drops PaCO2 and triggers sharp cerebral vasoconstriction (dizziness, tunnel vision, 'adrenaline brain fog') while blunting the CO2 alarm. Use calm nasal cadence (4s in / 6–8s out) during stance holds and between sparring/pad bursts, plus slow pressurized open-glottis exhales instead of breath-holding. Hard Safety Lock: zero pre-drill hyperventilation (\"power breathing\"), zero prolonged closed-glottis Valsalva, zero hypoxic holds or breathing-restriction masks during contact/sprawls, and calm nasal cadence (4s in / 6–8s out) with zero breath-hold contests for minors (<18).",
-    "linked_techniques": ["NS-31", "NS-36"]
+    "linked_techniques": [
+      "NS-31",
+      "NS-36"
+    ]
   },
   {
     "scientist": "Dr. Rick Hanson",
     "domain": "Experience-Dependent Neuroplasticity & Negativity-Bias Offset (H.E.A.L.)",
     "qmma_rule": "Hanson 15s Somatic Win Lock (H.E.A.L.): counter evolutionary negativity bias ('Velcro for the bad, Teflon for the good') after sparring, form runs, or workout completion by pausing 10–20s to physically feel one clean rep, balanced root, or calm exhale (Have -> Enrich -> Absorb) before reviewing technical errors (Link). Avoid both error rumination and toxic positivity that skips correction.",
-    "linked_techniques": ["NS-32", "NS-36"]
+    "linked_techniques": [
+      "NS-32",
+      "NS-36"
+    ]
   },
   {
     "scientist": "Dr. Alex Korb",
     "domain": "Prefrontal-Limbic Down-Regulation, Satisficing & Facial Biofeedback",
     "qmma_rule": "Korb Upward Spiral & 'Soft Jaw, Loose Brow' Rule: (1) commit early to a 'good-enough first frame' (satisficing) to break sparring freeze; (2) use plain affect labeling ('noticing apprehension') before high-arousal drills or Gate filming to recruit PFC over amygdala reactivity; and (3) keep upright posture, unclenched jaw, and soft brow during heavy Sei Ping Ma holds—prune fierce grimace/clenched-teeth scowls that amplify cortisol and wasted tension.",
-    "linked_techniques": ["NS-01", "NS-03", "NS-30", "NS-31", "NS-33"]
+    "linked_techniques": [
+      "NS-01",
+      "NS-03",
+      "NS-30",
+      "NS-31",
+      "NS-33"
+    ]
   },
   {
     "scientist": "Dr. Charles Limb",
     "domain": "DLPFC/MPFC Improvisation Dissociation & Transient Hypofrontality",
     "qmma_rule": "Limb Critique-Free Flow Block Rule: creative motor flow requires DLPFC deactivation (quieting the inner critic) alongside MPFC activation. Confine technical coaching (1 Wulf external cue) strictly to calibration phases and between rounds; enforce ZERO mid-rep verbal corrections during flow rounds (Say Fong Kiu Sau, shadowboxing, 60s Pad Slices) and frame exploratory reps as '50% speed play—mistakes are free telemetry.'",
-    "linked_techniques": ["NS-27", "NS-30", "NS-32"]
+    "linked_techniques": [
+      "NS-27",
+      "NS-30",
+      "NS-32"
+    ]
   },
   {
     "scientist": "Dr. Rex Jung",
     "domain": "Network Interaction Theory (DMN <-> ECN Toggling)",
     "qmma_rule": "Jung Alternating Incubation Pacing: creative mastery depends on Salience-gated toggling between focused Executive Control (ECN) and Default Mode incubation (DMN). Replace nonstop 45-min analytic drilling with 3–5m ECN precision sprints -> 60–90s low-demand incubation pauses (quiet shadow-walk, water sip, shake-out) -> 60s unscripted bridge play (DMN) followed by 30s structural self-audit (ECN).",
-    "linked_techniques": ["NS-32"]
+    "linked_techniques": [
+      "NS-32"
+    ]
   },
   {
     "scientist": "Dr. John Kounios & Dr. Mark Beeman",
     "domain": "Insight Neuroscience (Alpha Sensory Gating & rASTG Gamma Burst)",
     "qmma_rule": "Kounios-Beeman Broad-Attention & 30s Alpha Reset: 'Aha!' insight is preceded by a right-occipital alpha (~10 Hz) surge and rASTG gamma (~40 Hz) burst favored by relaxed mood and wide ambient awareness. When a student stalls on a Lau Gar transition or grab counter, pause analytic drilling for 30s of quiet unfocused walking/breathing, then ask one discovery question. Reserve unfocused alpha resets strictly for off-line coaching pauses—never during live incoming strikes.",
-    "linked_techniques": ["NS-27", "NS-32"]
+    "linked_techniques": [
+      "NS-27",
+      "NS-32"
+    ]
   }
 ]
