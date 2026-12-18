@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { HelpCircle, X } from 'lucide-react';
 
 interface HelpBubbleProps {
@@ -19,8 +20,20 @@ export default function HelpBubble({
   variant = 'light',
 }: HelpBubbleProps) {
   const [open, setOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const containerRef = useRef<HTMLSpanElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const popoverId = useId();
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(max-width: 639px)');
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener?.('change', sync);
+    return () => mq.removeEventListener?.('change', sync);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -28,12 +41,17 @@ export default function HelpBubble({
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') {
         setOpen(false);
+        triggerRef.current?.focus();
       }
     }
 
     function handlePointerDown(e: MouseEvent | TouchEvent) {
       const target = e.target as Node | null;
-      if (containerRef.current && target && !containerRef.current.contains(target)) {
+      if (
+        target &&
+        !containerRef.current?.contains(target) &&
+        !dialogRef.current?.contains(target)
+      ) {
         setOpen(false);
       }
     }
@@ -52,9 +70,41 @@ export default function HelpBubble({
   const placementClass =
     placement === 'top' ? 'sm:bottom-full sm:mb-1.5' : 'sm:top-full sm:mt-1.5';
 
+  const popoverNode = open ? (
+    <div
+      ref={dialogRef}
+      id={popoverId}
+      role="dialog"
+      aria-label={title ? `Help: ${title}` : 'Help explanation'}
+      onClick={(e) => e.stopPropagation()}
+      className={`fixed inset-x-4 bottom-24 z-50 rounded-xl border border-inkborder bg-xuan-card p-3.5 text-left text-xs leading-relaxed text-sumi shadow-xl sm:absolute sm:inset-x-auto sm:bottom-auto sm:w-72 ${alignClass} ${placementClass}`}
+    >
+      <div className="flex items-start justify-between gap-2">
+        <p className="font-serif text-xs font-bold text-sumi">
+          {title || 'How This Works'}
+        </p>
+        <button
+          type="button"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            setOpen(false);
+            triggerRef.current?.focus();
+          }}
+          aria-label="Close help"
+          className="-mr-1 -mt-1 rounded p-1 text-sumi-muted hover:bg-xuan hover:text-sumi"
+        >
+          <X className="h-3.5 w-3.5" />
+        </button>
+      </div>
+      <p className="mt-1.5 text-xs leading-relaxed text-sumi-muted">{text}</p>
+    </div>
+  ) : null;
+
   return (
     <span ref={containerRef} className="relative inline-flex items-center align-middle">
       <button
+        ref={triggerRef}
         type="button"
         onClick={(e) => {
           e.preventDefault();
@@ -83,34 +133,10 @@ export default function HelpBubble({
         </span>
       </button>
 
-      {open && (
-        <div
-          id={popoverId}
-          role="dialog"
-          aria-label={title ? `Help: ${title}` : 'Help explanation'}
-          onClick={(e) => e.stopPropagation()}
-          className={`fixed inset-x-4 bottom-24 z-50 rounded-xl border border-inkborder bg-xuan-card p-3.5 text-left text-xs leading-relaxed text-sumi shadow-xl sm:inset-x-auto sm:bottom-auto sm:w-72 ${alignClass} ${placementClass}`}
-        >
-          <div className="flex items-start justify-between gap-2">
-            <p className="font-serif text-xs font-bold text-sumi">
-              {title || 'How This Works'}
-            </p>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                setOpen(false);
-              }}
-              aria-label="Close help"
-              className="-mr-1 -mt-1 rounded p-1 text-sumi-muted hover:bg-xuan hover:text-sumi"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
-          </div>
-          <p className="mt-1.5 text-xs leading-relaxed text-sumi-muted">{text}</p>
-        </div>
-      )}
+      {popoverNode &&
+        (isMobile && typeof document !== 'undefined'
+          ? createPortal(popoverNode, document.body)
+          : popoverNode)}
     </span>
   );
 }

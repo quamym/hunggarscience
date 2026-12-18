@@ -7,6 +7,11 @@ import {
   buildTechniqueProgressUpserts,
   computeMasteryTierFromExposures,
   computeNextTechniqueProgress,
+  deriveCompletedPhaseIndices,
+  hydrateSpiralStateFromRows,
+  migrateSavedWorkoutCompletionState,
+  toggleBlockCompletion,
+  togglePhaseCompletion,
   trackIdToSlug,
   type ExistingTechniqueProgress,
 } from '../src/lib/workouts/technique-progress.ts';
@@ -235,4 +240,80 @@ test('complete route wires student_technique_progress upsert with atomic complet
   assert.ok(routeSrc.includes("onConflict: 'user_id,technique_code'"));
   assert.ok(routeSrc.includes(".is('completed_at', null)"));
   assert.ok(routeSrc.includes("from('sash_tracks')"));
+  assert.ok(routeSrc.includes('hydrateSpiralStateFromRows'));
+  assert.ok(routeSrc.includes('completedBlockIds'));
+  assert.ok(routeSrc.includes('deriveCompletedPhaseIndices'));
+  assert.ok(routeSrc.includes('logErr'));
+  assert.ok(routeSrc.includes('userUpdateErr'));
+  assert.ok(routeSrc.includes('progressUpsertErr'));
+  assert.ok(routeSrc.includes('enrollmentUpdateErr'));
+});
+
+test('per-block completion credits only completed blocks and derives phase completion only when all phase blocks finish', () => {
+  const blocks = [
+    { blockId: 'b-p1', phaseIndex: 1 as const, trackId: 'VOL_1_NO_SASH' as const, techniqueId: 'NS-01' },
+    { blockId: 'b-p2a', phaseIndex: 2 as const, trackId: 'VOL_1_NO_SASH' as const, techniqueId: 'NS-03' },
+    { blockId: 'b-p2b', phaseIndex: 2 as const, trackId: 'VOL_1_NO_SASH' as const, techniqueId: 'NS-07' },
+    { blockId: 'b-p7', phaseIndex: 7 as const, trackId: 'VOL_1_NO_SASH' as const, techniqueId: 'NS-36' },
+  ];
+
+  // Completing only b-p2a leaves Phase 2 incomplete
+  assert.deepEqual(deriveCompletedPhaseIndices(blocks, ['b-p1', 'b-p2a']), [1]);
+  // Completing both b-p2a and b-p2b marks Phase 2 complete
+  assert.deepEqual(deriveCompletedPhaseIndices(blocks, ['b-p1', 'b-p2a', 'b-p2b']), [1, 2]);
+
+  // toggleBlockCompletion & togglePhaseCompletion work cleanly
+  assert.deepEqual(toggleBlockCompletion(['b-p1'], 'b-p2a'), ['b-p1', 'b-p2a']);
+  assert.deepEqual(toggleBlockCompletion(['b-p1', 'b-p2a'], 'b-p2a'), ['b-p1']);
+  assert.deepEqual(togglePhaseCompletion(blocks, ['b-p1', 'b-p2a'], 2), ['b-p1', 'b-p2a', 'b-p2b']);
+  assert.deepEqual(togglePhaseCompletion(blocks, ['b-p1', 'b-p2a', 'b-p2b'], 2), ['b-p1']);
+
+  // Legacy localStorage checkedPhases migration expands full phases to block IDs
+  assert.deepEqual(
+    migrateSavedWorkoutCompletionState(blocks, { checkedPhases: [1, 7] }),
+    ['b-p1', 'b-p7']
+  );
+  assert.deepEqual(
+    migrateSavedWorkoutCompletionState(blocks, { completedBlockIds: ['b-p2a', 'stale-id', 'b-p2a'] }),
+    ['b-p2a']
+  );
+
+  // When completedBlockIds is supplied, skipped sibling NS-07 is NOT credited
+  const partialPhaseRows = buildTechniqueProgressUpserts({
+    userId: 'user-4',
+    blocks,
+    completedBlockIds: ['b-p1', 'b-p2a', 'b-p7'],
+    completedPhaseIndices: [1, 7],
+    trackIdBySlug: TRACK_UUIDS,
+    existingByCode: {},
+    completedAtIso: '2026-12-10T12:00:00.000Z',
+    sessionCompletedAt: null,
+    streakEligible: true,
+  });
+  assert.deepEqual(
+    partialPhaseRows.map((r) => r.technique_code),
+    ['NS-01', 'NS-03', 'NS-36']
+  );
+
+  // hydrateSpiralStateFromRows preserves mastery tier labels & track mapping
+  const spiral = hydrateSpiralStateFromRows([
+    {
+      technique_code: 'NS-11',
+      last_practiced_at: '2026-12-01T00:00:00Z',
+      exposures_21d: 5,
+      mastery_tier: 4,
+      sash_tracks: { slug: 'no-sash' },
+    },
+    {
+      technique_code: 'WS-02',
+      last_practiced_at: null,
+      exposures_21d: 2,
+      mastery_tier: 2,
+      sash_tracks: { slug: 'white-sash' },
+    },
+  ]);
+  assert.equal(spiral['NS-11'].masteryTier, 'RETAINED');
+  assert.equal(spiral['NS-11'].sequenceOrder, 11);
+  assert.equal(spiral['WS-02'].trackId, 'VOL_2_WHITE_SASH');
+  assert.equal(spiral['WS-02'].masteryTier, 'BUILDING');
 });

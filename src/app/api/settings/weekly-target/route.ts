@@ -2,6 +2,10 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { auditLog, requireActiveStudent } from '@/lib/guards';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
+import {
+  isAtGateBoundaryForWeeklyTarget,
+  type GateBoundaryInfo,
+} from '@/lib/weeklyTargetCore';
 
 const targetSchema = z.object({
   weeklyTargetSessions: z.number().int().min(1).max(7),
@@ -33,26 +37,56 @@ export async function PATCH(req: NextRequest) {
 
     let atGateBoundary = false;
     if (enrollment) {
-      if (enrollment.current_gate_number === 1 && enrollment.current_lesson_number === 1) {
-        atGateBoundary = true;
-      } else {
-        const { data: prevGate } = await admin
+      if (enrollment.current_gate_number === 1) {
+        const { data: currentGate } = await admin
           .from('gates')
-          .select('id, unlock_after_lesson_number')
+          .select('id, gate_number, unlock_after_lesson_number')
           .eq('track_id', enrollment.track_id)
-          .eq('gate_number', enrollment.current_gate_number - 1)
-          .maybeSingle();
+          .eq('gate_number', 1)
+          .maybeSingle<GateBoundaryInfo>();
 
-        if (prevGate && enrollment.current_lesson_number === prevGate.unlock_after_lesson_number + 1) {
+        atGateBoundary = isAtGateBoundaryForWeeklyTarget({
+          enrollment,
+          currentGate,
+          prevGate: null,
+          hasPrevGatePass: false,
+        });
+      } else {
+        const [{ data: currentGate }, { data: prevGate }] = await Promise.all([
+          admin
+            .from('gates')
+            .select('id, gate_number, unlock_after_lesson_number')
+            .eq('track_id', enrollment.track_id)
+            .eq('gate_number', enrollment.current_gate_number)
+            .maybeSingle<GateBoundaryInfo>(),
+          admin
+            .from('gates')
+            .select('id, gate_number, unlock_after_lesson_number')
+            .eq('track_id', enrollment.track_id)
+            .eq('gate_number', enrollment.current_gate_number - 1)
+            .maybeSingle<GateBoundaryInfo>(),
+        ]);
+
+        let hasPrevGatePass = false;
+        if (prevGate) {
           const { data: passRow } = await admin
             .from('gate_submissions')
             .select('id')
             .eq('user_id', user.id)
             .eq('gate_id', prevGate.id)
             .eq('status', 'PASS')
+            .order('submitted_at', { ascending: false })
+            .limit(1)
             .maybeSingle();
-          atGateBoundary = Boolean(passRow);
+          hasPrevGatePass = Boolean(passRow);
         }
+
+        atGateBoundary = isAtGateBoundaryForWeeklyTarget({
+          enrollment,
+          currentGate,
+          prevGate,
+          hasPrevGatePass,
+        });
       }
     }
 
@@ -66,10 +100,14 @@ export async function PATCH(req: NextRequest) {
       );
     }
 
-    await admin
+    const { error: targetUpdateErr } = await admin
       .from('users')
       .update({ pending_weekly_target: parsed.data.weeklyTargetSessions })
       .eq('id', user.id);
+
+    if (targetUpdateErr) {
+      return NextResponse.json({ error: targetUpdateErr.message }, { status: 500 });
+    }
 
     await auditLog({
       actorId: user.id,

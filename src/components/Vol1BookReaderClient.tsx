@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import TechniqueBiomechButton from '@/components/TechniqueBiomechButton';
+import { useModalA11y } from '@/components/useModalA11y';
 import vol1BookRaw from '@/data/vol1Book.json';
 import audioOverviewsSeed from '../../seed/vol-1-no-sash/audio_overviews.json';
 
@@ -139,6 +140,7 @@ export default function Vol1BookReaderClient({
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileTocOpen, setMobileTocOpen] = useState(false);
   const [lightboxFig, setLightboxFig] = useState<BookFigure | null>(null);
+  const { closeButtonRef } = useModalA11y(Boolean(lightboxFig), () => setLightboxFig(null));
 
   useEffect(() => {
     if (initialTabId && validTabIds.has(initialTabId)) {
@@ -252,32 +254,31 @@ export default function Vol1BookReaderClient({
             : 'border-inkborder bg-white shadow-sm'
         }`}
       >
-        {fig.bespokePlate && (
-          <div className="flex items-center justify-between border-b border-brass/30 bg-brass/10 px-4 py-1.5">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-cinnabar">
-              QMMA Bespoke Scientific Plate
-            </span>
-            <button
-              type="button"
-              onClick={() => setLightboxFig(fig)}
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-sumi hover:text-cinnabar"
-            >
-              <Maximize2 className="h-3 w-3" />
-              Zoom
-            </button>
-          </div>
-        )}
         <button
           type="button"
           onClick={() => setLightboxFig(fig)}
-          className="group relative block w-full cursor-zoom-in bg-xuan-card p-2 text-left"
+          aria-label={`Enlarge figure: ${fig.alt}`}
+          className="group relative block w-full cursor-zoom-in text-left"
         >
-          <img
-            src={fig.src}
-            alt={fig.alt}
-            loading="lazy"
-            className="mx-auto max-h-[540px] w-auto rounded-lg object-contain transition group-hover:opacity-95"
-          />
+          {fig.bespokePlate && (
+            <span className="flex items-center justify-between border-b border-brass/30 bg-brass/10 px-4 py-1.5">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-cinnabar">
+                QMMA Bespoke Scientific Plate
+              </span>
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-sumi group-hover:text-cinnabar">
+                <Maximize2 className="h-3 w-3" />
+                Zoom
+              </span>
+            </span>
+          )}
+          <span className="block bg-xuan-card p-2">
+            <img
+              src={fig.src}
+              alt={fig.alt}
+              loading="lazy"
+              className="mx-auto max-h-[540px] w-auto rounded-lg object-contain transition group-hover:opacity-95"
+            />
+          </span>
         </button>
         {(fig.caption || fig.alt) && (
           <figcaption className="border-t border-inkborder/70 bg-xuan/70 px-4 py-2 text-xs leading-relaxed text-sumi-muted">
@@ -619,6 +620,7 @@ export default function Vol1BookReaderClient({
                 {lightboxFig.caption || lightboxFig.alt}
               </p>
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={() => setLightboxFig(null)}
                 className="rounded-lg border border-inkborder bg-white p-1.5 text-sumi hover:bg-xuan"

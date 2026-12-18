@@ -54,6 +54,8 @@ export async function POST(
         .from('guardian_consents')
         .select('id')
         .eq('minor_user_id', student.id)
+        .order('created_at', { ascending: false })
+        .limit(1)
         .maybeSingle();
 
       if (consent) {

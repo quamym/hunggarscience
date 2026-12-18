@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 import NavShell from '@/components/NavShell';
 import TodayDashboardClient from '@/components/TodayDashboardClient';
-import { getAuthenticatedProfile } from '@/lib/guards';
+import { requireStudentPageAccess } from '@/lib/studentPageGuard';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { CURRENT_WAIVER_VERSION } from '@/lib/waivers';
 import { shouldRedirectToWelcome } from '@/lib/welcomeRouting';
@@ -10,14 +10,11 @@ import { getLocalWeekStartIso } from '@/engine/streakRules';
 export const dynamic = 'force-dynamic';
 
 export default async function TodayPage() {
-  const { user, authId } = await getAuthenticatedProfile();
-  if (!authId || !user) {
-    redirect('/login?next=/app/today');
-  }
-
-  if (user.account_status === 'ONBOARDING_PENDING' || user.account_status === 'GUARDIAN_PENDING') {
-    redirect('/onboarding/waivers');
-  }
+  const user = await requireStudentPageAccess({
+    currentPath: '/app/today',
+    allowPaused: true,
+    checkWelcome: true,
+  });
 
   if (user.signed_waiver_version !== CURRENT_WAIVER_VERSION) {
     redirect('/onboarding/waivers');

@@ -1,26 +1,17 @@
-import { redirect } from 'next/navigation';
 import NavShell from '@/components/NavShell';
 import AskTabletopClient from '@/components/AskTabletopClient';
 import type { StudentQuestionRecord } from '@/lib/askTabletopCore';
-import { getAuthenticatedProfile } from '@/lib/guards';
+import { requireStudentPageAccess } from '@/lib/studentPageGuard';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
-import { CURRENT_WAIVER_VERSION } from '@/lib/waivers';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AskTabletopPage() {
-  const { user, authId } = await getAuthenticatedProfile();
-  if (!authId || !user) {
-    redirect('/login?next=/app/ask');
-  }
-
-  if (user.account_status === 'ONBOARDING_PENDING' || user.account_status === 'GUARDIAN_PENDING') {
-    redirect('/onboarding/waivers');
-  }
-
-  if (user.signed_waiver_version !== CURRENT_WAIVER_VERSION) {
-    redirect('/onboarding/waivers');
-  }
+  const user = await requireStudentPageAccess({
+    currentPath: '/app/ask',
+    allowPaused: true,
+    checkWelcome: false,
+  });
 
   const admin = getSupabaseAdmin();
 

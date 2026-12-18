@@ -2,6 +2,11 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { auditLog, hashClientIp, sha256Hex } from '@/lib/guards';
+import {
+  buildGuardianConsentUserUpdate,
+  evaluateGuardianTokenAccess,
+  type GuardianTargetUserRecord,
+} from '@/lib/studentAccessCore';
 import { ALL_WAIVERS_MASK, CURRENT_WAIVER_VERSION } from '@/lib/waivers';
 
 const guardianSignSchema = z.object({
@@ -49,8 +54,12 @@ export async function GET(
     return NextResponse.json({ error: 'Invalid guardian portal token' }, { status: 404 });
   }
 
-  if (!consent.signed_at && new Date(consent.token_expires_at).getTime() < Date.now()) {
-    return NextResponse.json({ error: 'Guardian token expired' }, { status: 403 });
+  const getAccess = evaluateGuardianTokenAccess(consent, 'GET');
+  if (!getAccess.ok) {
+    return NextResponse.json(
+      { error: getAccess.error, code: getAccess.code },
+      { status: getAccess.status }
+    );
   }
 
   return NextResponse.json({
@@ -96,15 +105,40 @@ export async function POST(
       return NextResponse.json({ error: 'Invalid guardian portal token' }, { status: 404 });
     }
 
-    if (new Date(consent.token_expires_at).getTime() < Date.now() && !consent.signed_at) {
-      return NextResponse.json({ error: 'Guardian portal link expired' }, { status: 403 });
+    const postAccess = evaluateGuardianTokenAccess(consent, 'POST');
+    if (!postAccess.ok) {
+      return NextResponse.json(
+        { error: postAccess.error, code: postAccess.code },
+        { status: postAccess.status }
+      );
+    }
+
+    const { data: minorUser, error: minorFetchErr } = await admin
+      .from('users')
+      .select(
+        'id, account_status, is_minor, blue_sash_locked, default_upload_visibility, cohort_feed_allowed, challenge_mode_allowed'
+      )
+      .eq('id', consent.minor_user_id)
+      .maybeSingle<GuardianTargetUserRecord & { id: string }>();
+
+    if (minorFetchErr) {
+      return NextResponse.json({ error: minorFetchErr.message }, { status: 500 });
+    }
+    if (!minorUser) {
+      return NextResponse.json({ error: 'Student account not found' }, { status: 404 });
+    }
+    if (minorUser.account_status === 'SUSPENDED') {
+      return NextResponse.json(
+        { error: 'Student account is suspended', code: 'SUSPENDED' },
+        { status: 403 }
+      );
     }
 
     const nowIso = new Date().toISOString();
     const clientIp = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || '0.0.0.0';
     const userAgent = req.headers.get('user-agent') || 'unknown';
 
-    await admin
+    const { data: claimedConsent, error: consentUpdateErr } = await admin
       .from('guardian_consents')
       .update({
         allow_cohort_feed: parsed.data.allow_cohort_feed,
@@ -113,9 +147,26 @@ export async function POST(
         typed_legal_name: parsed.data.typed_legal_name,
         signed_at: nowIso,
       })
-      .eq('id', consent.id);
+      .eq('id', consent.id)
+      .is('signed_at', null)
+      .eq('shifu_override_verified', false)
+      .select('id')
+      .maybeSingle();
 
-    await admin.from('waiver_acceptances').insert({
+    if (consentUpdateErr) {
+      return NextResponse.json({ error: consentUpdateErr.message }, { status: 500 });
+    }
+    if (!claimedConsent) {
+      return NextResponse.json(
+        {
+          error: 'Guardian consent has already been verified for this portal link.',
+          code: 'CONSENT_ALREADY_RECORDED',
+        },
+        { status: 409 }
+      );
+    }
+
+    const { error: waiverErr } = await admin.from('waiver_acceptances').insert({
       user_id: consent.minor_user_id,
       signer_role: 'GUARDIAN',
       guardian_consent_id: consent.id,
@@ -125,17 +176,22 @@ export async function POST(
       ip_hash: hashClientIp(clientIp),
       user_agent: userAgent,
     });
+    if (waiverErr) {
+      return NextResponse.json({ error: waiverErr.message }, { status: 500 });
+    }
 
-    await admin
+    const userUpdatePayload = buildGuardianConsentUserUpdate(minorUser, {
+      allowCohortFeed: parsed.data.allow_cohort_feed,
+      allowChallengeMode: parsed.data.allow_challenge_mode,
+    });
+
+    const { error: userUpdateErr } = await admin
       .from('users')
-      .update({
-        account_status: 'ACTIVE',
-        cohort_feed_allowed: parsed.data.allow_cohort_feed,
-        challenge_mode_allowed: parsed.data.allow_challenge_mode,
-        default_upload_visibility: 'PRIVATE_1_TO_1',
-        blue_sash_locked: true,
-      })
+      .update(userUpdatePayload)
       .eq('id', consent.minor_user_id);
+    if (userUpdateErr) {
+      return NextResponse.json({ error: userUpdateErr.message }, { status: 500 });
+    }
 
     await auditLog({
       actorId: consent.minor_user_id,

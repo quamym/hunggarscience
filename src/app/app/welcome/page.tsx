@@ -2,8 +2,8 @@ import { redirect } from 'next/navigation';
 import NavShell from '@/components/NavShell';
 import WelcomeClient from '@/components/WelcomeClient';
 import { getAuthenticatedProfile } from '@/lib/guards';
+import { resolveStudentPageRedirect } from '@/lib/studentAccessCore';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
-import { CURRENT_WAIVER_VERSION } from '@/lib/waivers';
 import { resolveWelcomeMedia, type WelcomeMediaPayload } from '@/lib/welcomeMedia';
 
 export const dynamic = 'force-dynamic';
@@ -14,22 +14,19 @@ export default async function WelcomePage({
   searchParams: Promise<{ replay?: string }>;
 }) {
   const sp = await searchParams;
+  const nextTarget = sp.replay === '1' ? '/app/welcome?replay=1' : '/app/welcome';
   const { user, authId } = await getAuthenticatedProfile();
   if (!authId || !user) {
-    const nextTarget = sp.replay === '1' ? '/app/welcome?replay=1' : '/app/welcome';
     redirect('/login?next=' + encodeURIComponent(nextTarget));
   }
 
-  if (user.account_status === 'ONBOARDING_PENDING' || user.account_status === 'GUARDIAN_PENDING') {
-    redirect('/onboarding/waivers');
-  }
-
-  if (user.signed_waiver_version !== CURRENT_WAIVER_VERSION) {
-    redirect('/onboarding/waivers');
-  }
-
-  if (user.account_status !== 'ACTIVE' && user.account_status !== 'PAUSED') {
-    redirect('/onboarding/waivers');
+  const redirectTo = resolveStudentPageRedirect(user, {
+    currentPath: nextTarget,
+    allowPaused: true,
+    checkWelcome: false,
+  });
+  if (redirectTo) {
+    redirect(redirectTo);
   }
 
   const admin = getSupabaseAdmin();

@@ -7,8 +7,11 @@ import { resolveDrillSwap } from '@/engine/workoutBuilder';
 import { getLocalWeekStartIso, isSessionStreakEligible } from '@/engine/streakRules';
 import {
   buildTechniqueProgressUpserts,
+  deriveCompletedPhaseIndices,
+  hydrateSpiralStateFromRows,
   trackIdToSlug,
   type ExistingTechniqueProgress,
+  type SpiralProgressRow,
 } from '@/lib/workouts/technique-progress';
 import type {
   GeneratedWorkout,
@@ -28,7 +31,8 @@ const swapSchema = z.object({
 
 const completeSchema = z.object({
   action: z.literal('complete').default('complete'),
-  completedPhaseIndices: z.array(z.number().int().min(1).max(7)),
+  completedPhaseIndices: z.array(z.number().int().min(1).max(7)).default([]),
+  completedBlockIds: z.array(z.string().min(1)).optional(),
   actualDurationSeconds: z.number().int().min(0).max(14400).default(0),
   safetyOverrideLogged: z.boolean().default(false),
   safetyOverrideReason: z.string().max(400).optional(),
@@ -84,7 +88,22 @@ export async function PATCH(
       }
 
       const unlockedTracks = storedPayload.requestContext?.unlockedTracks ?? ['VOL_1_NO_SASH'];
-      const catalog = await loadPublishedCatalog(admin, unlockedTracks);
+      const [catalog, spiralRes] = await Promise.all([
+        loadPublishedCatalog(admin, unlockedTracks),
+        admin
+          .from('student_technique_progress')
+          .select('technique_code, last_practiced_at, exposures_21d, mastery_tier, sash_tracks!inner(slug)')
+          .eq('user_id', user.id),
+      ]);
+
+      if (spiralRes.error) {
+        return NextResponse.json({ error: spiralRes.error.message }, { status: 500 });
+      }
+
+      const spiralState = hydrateSpiralStateFromRows(
+        (spiralRes.data ?? []) as unknown as SpiralProgressRow[]
+      );
+
       const swapReq: WorkoutRequest = {
         studentId: user.id,
         durationMinutes: session.duration_minutes as 30 | 60 | 90,
@@ -103,7 +122,7 @@ export async function PATCH(
         historyContext: {
           lastDaSamSingAtUtc: user.last_da_sam_sing_at,
           noSashLoopCursor: user.no_sash_loop_cursor ?? 0,
-          spiralState: {},
+          spiralState,
         },
       };
 
@@ -140,7 +159,7 @@ export async function PATCH(
         totalDaSamSingCycles: updatedDss,
       };
 
-      await admin
+      const { error: swapUpdateErr } = await admin
         .from('workout_sessions')
         .update({
           generated_blocks_json: {
@@ -151,6 +170,10 @@ export async function PATCH(
           total_da_sam_sing_cycles: updatedDss,
         })
         .eq('id', sessionId);
+
+      if (swapUpdateErr) {
+        return NextResponse.json({ error: swapUpdateErr.message }, { status: 500 });
+      }
 
       return NextResponse.json({ ok: true, replacement, workout: updatedWorkout });
     }
@@ -163,7 +186,11 @@ export async function PATCH(
     const blocks = storedPayload.blocks ?? [];
     const scheduledPhases = Array.from(new Set(blocks.map((b) => b.phaseIndex)));
     const totalPhasesCount = Math.max(1, scheduledPhases.length);
-    const completedSet = new Set(parsed.data.completedPhaseIndices);
+    const effectiveCompletedPhases =
+      parsed.data.completedBlockIds !== undefined
+        ? deriveCompletedPhaseIndices(blocks, parsed.data.completedBlockIds)
+        : parsed.data.completedPhaseIndices;
+    const completedSet = new Set(effectiveCompletedPhases);
     const completedPhasesCount = scheduledPhases.filter((p) => completedSet.has(p)).length;
     const completionPct = Number(((completedPhasesCount / totalPhasesCount) * 100).toFixed(2));
     const streakEligible = isSessionStreakEligible(completedPhasesCount, totalPhasesCount);
@@ -193,7 +220,7 @@ export async function PATCH(
       return NextResponse.json({ error: 'Workout already logged' }, { status: 409 });
     }
 
-    await admin.from('workout_logs').insert({
+    const { error: logErr } = await admin.from('workout_logs').insert({
       session_id: sessionId,
       user_id: user.id,
       week_start_local: weekStartLocal,
@@ -208,6 +235,15 @@ export async function PATCH(
       logged_at: nowIso,
     });
 
+    if (logErr) {
+      await admin
+        .from('workout_sessions')
+        .update({ credit_status: 'IN_PROGRESS', completed_at: null })
+        .eq('id', sessionId)
+        .eq('user_id', user.id);
+      return NextResponse.json({ error: logErr.message }, { status: 500 });
+    }
+
     let techniquesUpdated = 0;
 
     if (streakEligible) {
@@ -217,7 +253,13 @@ export async function PATCH(
       if ((storedPayload.totalDaSamSingCycles ?? 0) > 0) {
         userUpdates.last_da_sam_sing_at = nowIso;
       }
-      await admin.from('users').update(userUpdates).eq('id', user.id);
+      const { error: userUpdateErr } = await admin
+        .from('users')
+        .update(userUpdates)
+        .eq('id', user.id);
+      if (userUpdateErr) {
+        return NextResponse.json({ error: userUpdateErr.message }, { status: 500 });
+      }
 
       // Upsert Merzenich 21-day spiral state in public.student_technique_progress
       const neededSlugs = Array.from(
@@ -228,7 +270,7 @@ export async function PATCH(
       );
 
       if (candidateCodes.length > 0) {
-        const [{ data: trackRows }, { data: existingProgressRows }] = await Promise.all([
+        const [tracksRes, progressRes] = await Promise.all([
           admin.from('sash_tracks').select('id, slug').in('slug', neededSlugs),
           admin
             .from('student_technique_progress')
@@ -237,20 +279,28 @@ export async function PATCH(
             .in('technique_code', candidateCodes),
         ]);
 
+        if (tracksRes.error) {
+          return NextResponse.json({ error: tracksRes.error.message }, { status: 500 });
+        }
+        if (progressRes.error) {
+          return NextResponse.json({ error: progressRes.error.message }, { status: 500 });
+        }
+
         const trackIdBySlug: Record<string, string> = {};
-        for (const row of trackRows ?? []) {
+        for (const row of tracksRes.data ?? []) {
           trackIdBySlug[row.slug] = row.id;
         }
 
         const existingByCode: Record<string, ExistingTechniqueProgress> = {};
-        for (const row of existingProgressRows ?? []) {
+        for (const row of progressRes.data ?? []) {
           existingByCode[row.technique_code] = row as ExistingTechniqueProgress;
         }
 
         const progressUpserts = buildTechniqueProgressUpserts({
           userId: user.id,
           blocks,
-          completedPhaseIndices: parsed.data.completedPhaseIndices,
+          completedBlockIds: parsed.data.completedBlockIds,
+          completedPhaseIndices: effectiveCompletedPhases,
           trackIdBySlug,
           existingByCode,
           completedAtIso: nowIso,
@@ -259,20 +309,27 @@ export async function PATCH(
         });
 
         if (progressUpserts.length > 0) {
-          await admin
+          const { error: progressUpsertErr } = await admin
             .from('student_technique_progress')
             .upsert(progressUpserts, { onConflict: 'user_id,technique_code' });
+          if (progressUpsertErr) {
+            return NextResponse.json({ error: progressUpsertErr.message }, { status: 500 });
+          }
           techniquesUpdated = progressUpserts.length;
         }
       }
 
       // Auto-advance within-Gate lesson pointer if not yet at Gate boundary
-      const { data: enrollment } = await admin
+      const { data: enrollment, error: enrollmentFetchErr } = await admin
         .from('student_track_enrollments')
         .select('id, track_id, current_gate_number, current_lesson_number')
         .eq('user_id', user.id)
         .eq('track_role', 'PRIMARY_ADVANCE')
         .maybeSingle();
+
+      if (enrollmentFetchErr) {
+        return NextResponse.json({ error: enrollmentFetchErr.message }, { status: 500 });
+      }
 
       if (enrollment) {
         const { data: currentGate } = await admin
@@ -295,10 +352,13 @@ export async function PATCH(
         }
 
         if (enrollment.current_lesson_number < gateCapLesson) {
-          await admin
+          const { error: enrollmentUpdateErr } = await admin
             .from('student_track_enrollments')
             .update({ current_lesson_number: enrollment.current_lesson_number + 1 })
             .eq('id', enrollment.id);
+          if (enrollmentUpdateErr) {
+            return NextResponse.json({ error: enrollmentUpdateErr.message }, { status: 500 });
+          }
         }
       }
     }

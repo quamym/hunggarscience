@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { ShieldCheck, Flame, Lock, Headphones } from 'lucide-react';
 import { getAuthenticatedProfile } from '@/lib/guards';
+import { buildSuspendedLoginRedirectPath } from '@/lib/studentAccessCore';
 import { AUDIO_OVERVIEW_COUNT } from '@/lib/tutorialCopy';
 import { CURRENT_WAIVER_VERSION } from '@/lib/waivers';
 import { shouldRedirectToWelcome } from '@/lib/welcomeRouting';
@@ -12,6 +13,7 @@ export default async function HomePage() {
   const { user } = await getAuthenticatedProfile();
 
   if (user) {
+    if (user.account_status === 'SUSPENDED') redirect(buildSuspendedLoginRedirectPath());
     if (user.role === 'ADMIN_SHIFU') redirect('/admin/queue');
     if (
       user.account_status === 'ONBOARDING_PENDING' ||

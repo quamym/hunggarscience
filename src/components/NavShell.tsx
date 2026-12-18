@@ -47,7 +47,7 @@ export default function NavShell({
 
   return (
     <div className="min-h-screen bg-xuan pb-24 text-sumi">
-      <header className="sticky top-0 z-30 border-b border-inkborder bg-xuan-card/95 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-inkborder bg-xuan-card/95">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
           <Link href={role === 'ADMIN_SHIFU' ? '/admin/queue' : '/app/today'} className="flex items-center gap-3">
             <img

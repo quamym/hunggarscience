@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { BookOpen, Image as ImageIcon, X } from 'lucide-react';
+import { useModalA11y } from '@/components/useModalA11y';
 import { getTechniqueVisual } from '@/lib/techniqueVisuals';
 
 interface TechniqueVisualAidButtonProps {
@@ -15,6 +16,7 @@ export default function TechniqueVisualAidButton({
   title,
 }: TechniqueVisualAidButtonProps) {
   const [open, setOpen] = useState(false);
+  const { closeButtonRef } = useModalA11y(open, () => setOpen(false));
   const visual = getTechniqueVisual(code);
   if (!visual) return null;
 
@@ -58,6 +60,7 @@ export default function TechniqueVisualAidButton({
                   <span>Open Chapter</span>
                 </Link>
                 <button
+                  ref={closeButtonRef}
                   type="button"
                   onClick={() => setOpen(false)}
                   className="rounded-lg border border-inkborder bg-white p-1.5 text-sumi hover:bg-xuan"

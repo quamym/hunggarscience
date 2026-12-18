@@ -3,7 +3,13 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
-import { auditLog, calculateAgeFromDob, hashClientIp, sha256Hex } from '@/lib/guards';
+import {
+  auditLog,
+  calculateAgeFromDob,
+  hashClientIp,
+  sha256Hex,
+} from '@/lib/guards';
+import { validateOnboardingSubmitAccountStatus } from '@/lib/studentAccessCore';
 import { ALL_WAIVERS_MASK, CURRENT_WAIVER_VERSION } from '@/lib/waivers';
 import { sendGuardianConsentEmail } from '@/lib/email';
 
@@ -51,6 +57,14 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Invite acceptance required first' }, { status: 403 });
     }
 
+    const statusCheck = validateOnboardingSubmitAccountStatus(profile.account_status);
+    if (!statusCheck.ok) {
+      return NextResponse.json(
+        { error: statusCheck.error, code: statusCheck.code },
+        { status: statusCheck.status }
+      );
+    }
+
     // Prevent student self-tampering if DOB was already recorded
     const effectiveDob = profile.date_of_birth ?? parsed.data.date_of_birth;
     const age = calculateAgeFromDob(effectiveDob);
@@ -77,7 +91,7 @@ export async function POST(req: NextRequest) {
     const clientIp = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || '0.0.0.0';
     const userAgent = req.headers.get('user-agent') || 'unknown';
 
-    await admin.from('waiver_acceptances').insert({
+    const { error: waiverInsertErr } = await admin.from('waiver_acceptances').insert({
       user_id: profile.id,
       signer_role: 'STUDENT',
       waiver_bundle_version: CURRENT_WAIVER_VERSION,
@@ -86,16 +100,25 @@ export async function POST(req: NextRequest) {
       ip_hash: hashClientIp(clientIp),
       user_agent: userAgent,
     });
+    if (waiverInsertErr) {
+      return NextResponse.json({ error: waiverInsertErr.message }, { status: 500 });
+    }
 
     let nextStatus: 'ACTIVE' | 'GUARDIAN_PENDING' = 'ACTIVE';
     let guardianPortalSent = false;
 
     if (isMinor && parsed.data.guardian_name && parsed.data.guardian_email) {
-      const { data: existingConsent } = await admin
+      const { data: existingConsent, error: consentLookupErr } = await admin
         .from('guardian_consents')
         .select('id, signed_at, shifu_override_verified')
         .eq('minor_user_id', profile.id)
+        .order('created_at', { ascending: false })
+        .limit(1)
         .maybeSingle();
+
+      if (consentLookupErr) {
+        return NextResponse.json({ error: consentLookupErr.message }, { status: 500 });
+      }
 
       const alreadyVerified = Boolean(
         existingConsent?.signed_at || existingConsent?.shifu_override_verified
@@ -107,13 +130,28 @@ export async function POST(req: NextRequest) {
         const tokenHash = sha256Hex(rawToken);
         const expiresAt = new Date(Date.now() + 14 * 86_400_000).toISOString();
 
-        await admin.from('guardian_consents').insert({
-          minor_user_id: profile.id,
+        const guardianPayload = {
           guardian_name: parsed.data.guardian_name,
           guardian_email: parsed.data.guardian_email.toLowerCase(),
           portal_token_hash: tokenHash,
           token_expires_at: expiresAt,
-        });
+        };
+
+        const { error: consentWriteErr } = existingConsent
+          ? await admin
+              .from('guardian_consents')
+              .update(guardianPayload)
+              .eq('id', existingConsent.id)
+              .is('signed_at', null)
+              .eq('shifu_override_verified', false)
+          : await admin.from('guardian_consents').insert({
+              minor_user_id: profile.id,
+              ...guardianPayload,
+            });
+
+        if (consentWriteErr) {
+          return NextResponse.json({ error: consentWriteErr.message }, { status: 500 });
+        }
 
         const appUrl = (process.env.NEXT_PUBLIC_APP_URL || 'https://hunggarscience.com').replace(
           /\/$/,
@@ -129,7 +167,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    await admin
+    const { error: userUpdateErr } = await admin
       .from('users')
       .update({
         date_of_birth: effectiveDob,
@@ -145,6 +183,10 @@ export async function POST(req: NextRequest) {
         account_status: nextStatus,
       })
       .eq('id', profile.id);
+
+    if (userUpdateErr) {
+      return NextResponse.json({ error: userUpdateErr.message }, { status: 500 });
+    }
 
     // Ensure Day-1 enrollment in Vol 1: No Sash
     const { data: noSashTrack } = await admin

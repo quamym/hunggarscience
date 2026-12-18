@@ -15,6 +15,7 @@ import type {
 const MAX_ISOMETRIC_SECONDS = 600; // Baar 10-minute tendon cap
 const MAX_DA_SAM_SING_CYCLES = 48; // Rubin 2x24 osteocyte saturation cap
 const DA_SAM_SING_COOLDOWN_HOURS = 48;
+const FIXED_NO_SASH_ANCHORS = new Set(['NS-01', 'NS-22', 'NS-36']);
 
 const SPACE_RANK: Record<SpaceTier, number> = {
   TIGHT: 1,
@@ -818,19 +819,36 @@ export function buildWorkout(
     0,
   );
 
-  // Advance No Sash front-to-back loop cursor
-  let maxNoSashSeq = req.historyContext.noSashLoopCursor;
+  // Advance No Sash front-to-back loop cursor modularly across Phase 2–6 rotating drills
+  // (excluding fixed Phase 1/7 anchors NS-01, NS-22, and NS-36 so cursor never locks at 0).
+  const currentCursor = ((Math.trunc(req.historyContext.noSashLoopCursor) % 36) + 36) % 36;
+  let minForwardDist = Infinity;
   for (const block of blocks) {
-    if (block.trackId === 'VOL_1_NO_SASH') {
-      const entry = req.historyContext.spiralState[block.techniqueId];
-      const match = /^NS-(\d+)$/.exec(block.techniqueId);
-      const seq = entry?.sequenceOrder ?? (match ? Number(match[1]) : 0);
-      if (seq > maxNoSashSeq) {
-        maxNoSashSeq = seq;
-      }
+    if (
+      block.trackId !== 'VOL_1_NO_SASH' ||
+      block.phaseIndex < 2 ||
+      block.phaseIndex > 6 ||
+      FIXED_NO_SASH_ANCHORS.has(block.techniqueId)
+    ) {
+      continue;
+    }
+    const entry = req.historyContext.spiralState[block.techniqueId];
+    const match = /^NS-(\d+)$/.exec(block.techniqueId);
+    const seq = entry?.sequenceOrder ?? (match ? Number(match[1]) : 0);
+    if (!Number.isFinite(seq) || seq <= 0) {
+      continue;
+    }
+    const pos = ((Math.trunc(seq) - 1) % 36 + 36) % 36;
+    const dist = ((pos - currentCursor) % 36 + 36) % 36;
+    if (dist < minForwardDist) {
+      minForwardDist = dist;
     }
   }
-  const nextNoSashLoopCursor = maxNoSashSeq % 36;
+  let nextNoSashLoopCursor = currentCursor;
+  if (Number.isFinite(minForwardDist)) {
+    const candidate = (currentCursor + minForwardDist + 1) % 36;
+    nextNoSashLoopCursor = candidate === currentCursor ? (currentCursor + 1) % 36 : candidate;
+  }
 
   let fallbackMode: FallbackMode = 'NONE';
   if (ceilings.sleepCapped) {
@@ -864,7 +882,7 @@ export function resolveDrillSwap(
   }
 
   const targetBlock = workout.blocks.find((b) => b.blockId === targetBlockId);
-  if (!targetBlock) {
+  if (!targetBlock || !targetBlock.swapEligible) {
     return null;
   }
 

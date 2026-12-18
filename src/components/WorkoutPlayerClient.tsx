@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   AlertTriangle,
@@ -12,6 +12,8 @@ import {
   Play,
   RefreshCw,
   SkipForward,
+  Volume2,
+  VolumeX,
   Wind,
 } from 'lucide-react';
 import HelpBubble from '@/components/HelpBubble';
@@ -19,6 +21,12 @@ import TechniqueBiomechButton from '@/components/TechniqueBiomechButton';
 import VisualAidFigure from '@/components/VisualAidFigure';
 import { getPhaseVisual, getTechniqueVisual } from '@/lib/techniqueVisuals';
 import { HELP_BUBBLES } from '@/lib/tutorialCopy';
+import {
+  deriveCompletedPhaseIndices,
+  migrateSavedWorkoutCompletionState,
+  toggleBlockCompletion,
+  togglePhaseCompletion,
+} from '@/lib/workouts/technique-progress';
 import type { GeneratedWorkout, WorkoutBlock } from '@/engine/types';
 
 interface WorkoutPlayerProps {
@@ -48,6 +56,34 @@ const PHASE_SHORT: Record<number, string> = {
   7: 'PNF & Vagal',
 };
 
+function playGentleCompletionChime() {
+  try {
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(528, now);
+    osc.frequency.exponentialRampToValueAtTime(660, now + 0.18);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.12, now + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.7);
+    osc.onended = () => {
+      void ctx.close().catch(() => {});
+    };
+  } catch {
+    // AudioContext unavailable or blocked; fail silently
+  }
+}
+
 export default function WorkoutPlayerClient({
   sessionId,
   initialMode,
@@ -59,13 +95,16 @@ export default function WorkoutPlayerClient({
   const [workout, setWorkout] = useState<GeneratedWorkout>(initialWorkout);
   const [mode, setMode] = useState<'MODE_A' | 'MODE_B'>(initialMode);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [checkedPhases, setCheckedPhases] = useState<number[]>([]);
+  const [completedBlockIds, setCompletedBlockIds] = useState<string[]>([]);
   const [running, setRunning] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState<number>(
     initialWorkout.blocks[0]?.targetSeconds ?? 180
   );
+  const prevSecondsLeftRef = useRef<number>(initialWorkout.blocks[0]?.targetSeconds ?? 180);
   const [totalElapsedSec, setTotalElapsedSec] = useState(0);
   const [breathPacerOn, setBreathPacerOn] = useState(true);
+  const [timerChimeOn, setTimerChimeOn] = useState(true);
+  const hydratedStorageKeyRef = useRef<string | null>(null);
   const [breathTick, setBreathTick] = useState(0); // 12s cycle: 0..3 Inhale (4s), 4..11 Exhale (8s)
   const [swappingBlockId, setSwappingBlockId] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -91,6 +130,10 @@ export default function WorkoutPlayerClient({
     () => Array.from(new Set(blocks.map((b) => b.phaseIndex))).sort((a, b) => a - b),
     [blocks]
   );
+  const checkedPhases = useMemo(
+    () => deriveCompletedPhaseIndices(blocks, completedBlockIds),
+    [blocks, completedBlockIds]
+  );
   const blocksByPhase = useMemo(() => {
     const groups: Array<{ phaseIndex: number; items: WorkoutBlock[]; totalMin: number }> = [];
     for (const p of scheduledPhases) {
@@ -108,40 +151,54 @@ export default function WorkoutPlayerClient({
     return Math.round((checkedPhases.length / scheduledPhases.length) * 100);
   }, [checkedPhases, scheduledPhases]);
 
-  // Hydrate resilient localStorage state on mount
+  // Hydrate resilient localStorage state once per session mount (migrating legacy checkedPhases -> completedBlockIds)
   useEffect(() => {
+    if (hydratedStorageKeyRef.current === storageKey) return;
+    hydratedStorageKeyRef.current = storageKey;
     try {
       const raw = window.localStorage.getItem(storageKey);
       if (!raw) return;
       const saved = JSON.parse(raw) as {
         activeIndex?: number;
-        checkedPhases?: number[];
+        completedBlockIds?: unknown;
+        checkedPhases?: unknown;
         totalElapsedSec?: number;
         mode?: 'MODE_A' | 'MODE_B';
       };
       if (typeof saved.activeIndex === 'number' && saved.activeIndex < blocks.length) {
+        const nextSec = blocks[saved.activeIndex]?.targetSeconds ?? 180;
         setActiveIndex(saved.activeIndex);
-        setSecondsLeft(blocks[saved.activeIndex]?.targetSeconds ?? 180);
+        setSecondsLeft(nextSec);
+        prevSecondsLeftRef.current = nextSec;
       }
-      if (Array.isArray(saved.checkedPhases)) setCheckedPhases(saved.checkedPhases);
+      const migratedBlocks = migrateSavedWorkoutCompletionState(blocks, saved);
+      if (migratedBlocks.length > 0) {
+        setCompletedBlockIds(migratedBlocks);
+      }
       if (typeof saved.totalElapsedSec === 'number') setTotalElapsedSec(saved.totalElapsedSec);
       if (saved.mode) setMode(saved.mode);
     } catch {
       // Ignore corrupt local state
     }
-  }, [storageKey, blocks.length]);
+  }, [storageKey, blocks]);
 
   // Persist local state on interaction/ticks
   useEffect(() => {
     try {
       window.localStorage.setItem(
         storageKey,
-        JSON.stringify({ activeIndex, checkedPhases, totalElapsedSec, mode })
+        JSON.stringify({
+          activeIndex,
+          completedBlockIds,
+          checkedPhases,
+          totalElapsedSec,
+          mode,
+        })
       );
     } catch {
       // Non-fatal
     }
-  }, [storageKey, activeIndex, checkedPhases, totalElapsedSec, mode]);
+  }, [storageKey, activeIndex, completedBlockIds, checkedPhases, totalElapsedSec, mode]);
 
   // 1s Mode A Timer & 1:2 Breath Pacer
   useEffect(() => {
@@ -154,15 +211,33 @@ export default function WorkoutPlayerClient({
     return () => window.clearInterval(id);
   }, [running, loggedOutcome]);
 
+  // Play gentle completion chime once when Mode A timer hits 00:00
+  useEffect(() => {
+    if (
+      prevSecondsLeftRef.current > 0 &&
+      secondsLeft === 0 &&
+      running &&
+      mode === 'MODE_A' &&
+      timerChimeOn
+    ) {
+      playGentleCompletionChime();
+    }
+    prevSecondsLeftRef.current = secondsLeft;
+  }, [secondsLeft, running, mode, timerChimeOn]);
+
+  function toggleBlockCheck(blockId: string) {
+    setCompletedBlockIds((prev) => toggleBlockCompletion(prev, blockId));
+  }
+
   function togglePhaseCheck(phaseIndex: number) {
-    setCheckedPhases((prev) =>
-      prev.includes(phaseIndex) ? prev.filter((p) => p !== phaseIndex) : [...prev, phaseIndex]
-    );
+    setCompletedBlockIds((prev) => togglePhaseCompletion(blocks, prev, phaseIndex));
   }
 
   function advanceBlock(markCurrentDone: boolean) {
-    if (markCurrentDone && currentBlock && !checkedPhases.includes(currentBlock.phaseIndex)) {
-      setCheckedPhases((prev) => [...prev, currentBlock.phaseIndex]);
+    if (markCurrentDone && currentBlock) {
+      setCompletedBlockIds((prev) =>
+        prev.includes(currentBlock.blockId) ? prev : [...prev, currentBlock.blockId]
+      );
     }
     if (activeIndex + 1 < blocks.length) {
       const nextIdx = activeIndex + 1;
@@ -182,12 +257,24 @@ export default function WorkoutPlayerClient({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'swap', targetBlockId: blockId }),
       });
-      const data = (await res.json()) as { workout?: GeneratedWorkout; error?: string };
+      const data = (await res.json()) as {
+        replacement?: WorkoutBlock;
+        workout?: GeneratedWorkout;
+        error?: string;
+      };
       if (!res.ok || !data.workout) {
         setErrorMsg(data.error || 'No eligible safe swap found');
         return;
       }
       setWorkout(data.workout);
+      setCompletedBlockIds((prev) => prev.filter((id) => id !== blockId));
+      if (currentBlock?.blockId === blockId) {
+        const nextSec =
+          data.replacement?.targetSeconds ??
+          data.workout.blocks[activeIndex]?.targetSeconds ??
+          currentBlock.targetSeconds;
+        setSecondsLeft(nextSec);
+      }
     } catch {
       setErrorMsg('Failed to swap drill');
     } finally {
@@ -198,6 +285,7 @@ export default function WorkoutPlayerClient({
   async function handleFinishWorkout(markAll = false) {
     setErrorMsg(null);
     setSubmitting(true);
+    const blockIdsToSubmit = markAll ? blocks.map((b) => b.blockId) : completedBlockIds;
     const phasesToSubmit = markAll ? scheduledPhases : checkedPhases;
     try {
       const res = await fetch(`/api/workouts/${encodeURIComponent(sessionId)}/complete`, {
@@ -205,6 +293,7 @@ export default function WorkoutPlayerClient({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'complete',
+          completedBlockIds: blockIdsToSubmit,
           completedPhaseIndices: phasesToSubmit,
           actualDurationSeconds: totalElapsedSec,
         }),
@@ -413,11 +502,13 @@ export default function WorkoutPlayerClient({
                 >
                   {formatClock(secondsLeft)}
                 </p>
-                {secondsLeft === 0 && (
-                  <p className="text-[11px] font-semibold uppercase tracking-wide text-jade">
-                    Block timer complete
-                  </p>
-                )}
+                <div aria-live="polite" aria-atomic="true" className="min-h-[1rem]">
+                  {secondsLeft === 0 && (
+                    <p className="text-[11px] font-semibold uppercase tracking-wide text-jade">
+                      Block timer complete{currentBlock ? ` — ${currentBlock.title}` : ''}
+                    </p>
+                  )}
+                </div>
               </div>
             </div>
 
@@ -506,13 +597,29 @@ export default function WorkoutPlayerClient({
                   variant="dark"
                 />
               </div>
-              <button
-                type="button"
-                onClick={() => setBreathPacerOn(!breathPacerOn)}
-                className="text-xs underline text-xuan-card/70"
-              >
-                {breathPacerOn ? 'Mute Pacer' : 'Enable Pacer'}
-              </button>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setTimerChimeOn((prev) => !prev)}
+                  aria-pressed={timerChimeOn}
+                  aria-label={timerChimeOn ? 'Mute timer completion chime' : 'Enable timer completion chime'}
+                  className="inline-flex items-center gap-1 text-xs underline text-xuan-card/70 hover:text-xuan-card"
+                >
+                  {timerChimeOn ? (
+                    <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  ) : (
+                    <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                  <span>{timerChimeOn ? 'Chime On' : 'Chime Off'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBreathPacerOn(!breathPacerOn)}
+                  className="text-xs underline text-xuan-card/70 hover:text-xuan-card"
+                >
+                  {breathPacerOn ? 'Pause Pacer' : 'Show Pacer'}
+                </button>
+              </div>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
@@ -574,7 +681,7 @@ export default function WorkoutPlayerClient({
             <div className="flex-1 space-y-2 overflow-y-auto pr-1">
               {blocks.map((blk, idx) => {
                 const isActive = idx === activeIndex;
-                const phaseDone = checkedPhases.includes(blk.phaseIndex);
+                const blockDone = completedBlockIds.includes(blk.blockId);
                 const mins = Math.max(1, Math.round(blk.targetSeconds / 60));
                 return (
                   <div
@@ -582,7 +689,7 @@ export default function WorkoutPlayerClient({
                     className={`rounded-lg border p-2.5 text-xs transition ${
                       isActive
                         ? 'border-cinnabar bg-cinnabar/5 shadow-sm'
-                        : phaseDone
+                        : blockDone
                         ? 'border-jade/30 bg-jade/5'
                         : 'border-inkborder bg-white hover:bg-xuan'
                     }`}
@@ -599,7 +706,7 @@ export default function WorkoutPlayerClient({
                         <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase text-cinnabar">
                           <span>P{blk.phaseIndex} · {blk.techniqueId}</span>
                           <span className="text-sumi-muted">• {mins}m</span>
-                          {phaseDone && <span className="text-jade">✓ Done</span>}
+                          {blockDone && <span className="text-jade">✓ Done</span>}
                         </div>
                         <p className="mt-0.5 font-serif text-sm font-bold text-sumi leading-snug">
                           {blk.title}
@@ -607,9 +714,9 @@ export default function WorkoutPlayerClient({
                       </button>
                       <input
                         type="checkbox"
-                        aria-label={`Mark Phase ${blk.phaseIndex} complete`}
-                        checked={phaseDone}
-                        onChange={() => togglePhaseCheck(blk.phaseIndex)}
+                        aria-label={`Mark ${blk.techniqueId} ${blk.title} complete`}
+                        checked={blockDone}
+                        onChange={() => toggleBlockCheck(blk.blockId)}
                         className="mt-1 h-4 w-4 shrink-0 accent-jade"
                       />
                     </div>
@@ -661,14 +768,32 @@ export default function WorkoutPlayerClient({
                 <div className="space-y-3">
                   {grp.items.map((block) => {
                     const techVisual = getTechniqueVisual(block.techniqueId);
+                    const blockDone = completedBlockIds.includes(block.blockId);
                     return (
-                    <div key={block.blockId} className="rounded-lg border border-inkborder bg-white p-3.5">
+                    <div
+                      key={block.blockId}
+                      className={`rounded-lg border p-3.5 transition ${
+                        blockDone ? 'border-jade/40 bg-jade/5' : 'border-inkborder bg-white'
+                      }`}
+                    >
                       <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_220px] md:items-start">
                         <div className="flex items-start justify-between gap-3">
                           <div>
-                            <p className="font-mono text-xs font-semibold text-cinnabar">
-                              {block.techniqueId} • {Math.max(1, Math.round(block.targetSeconds / 60))}m
-                            </p>
+                            <label className="mb-1 inline-flex cursor-pointer items-center gap-2">
+                              <input
+                                type="checkbox"
+                                checked={blockDone}
+                                onChange={() => toggleBlockCheck(block.blockId)}
+                                aria-label={`Mark ${block.techniqueId} ${block.title} complete`}
+                                className="h-4 w-4 accent-jade"
+                              />
+                              <span className="font-mono text-xs font-semibold text-cinnabar">
+                                {block.techniqueId} • {Math.max(1, Math.round(block.targetSeconds / 60))}m
+                              </span>
+                              {blockDone && (
+                                <span className="text-[11px] font-semibold text-jade">✓ Done</span>
+                              )}
+                            </label>
                             <h3 className="font-serif text-lg font-bold text-sumi">
                               {block.title}
                             </h3>

@@ -4,7 +4,11 @@ import { requireActiveStudent } from '@/lib/guards';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { loadPublishedCatalog } from '@/lib/catalog';
 import { buildWorkout } from '@/engine/workoutBuilder';
-import type { SpiralHistoryEntry, TrackId, WorkoutRequest } from '@/engine/types';
+import type { TrackId, WorkoutRequest } from '@/engine/types';
+import {
+  hydrateSpiralStateFromRows,
+  type SpiralProgressRow,
+} from '@/lib/workouts/technique-progress';
 
 const generateWorkoutSchema = z.object({
   durationMinutes: z.union([z.literal(30), z.literal(60), z.literal(90)]),
@@ -67,26 +71,9 @@ export async function POST(req: NextRequest) {
       .select('technique_code, last_practiced_at, exposures_21d, mastery_tier, sash_tracks!inner(slug)')
       .eq('user_id', user.id);
 
-    const spiralState: Record<string, SpiralHistoryEntry> = {};
-    for (const row of spiralRows ?? []) {
-      const r = row as unknown as {
-        technique_code: string;
-        last_practiced_at: string | null;
-        exposures_21d: number;
-        mastery_tier: number;
-        sash_tracks?: { slug?: string };
-      };
-      const tierLabel = r.mastery_tier >= 4 ? 'RETAINED' : r.mastery_tier >= 2 ? 'BUILDING' : 'NEW';
-      const seqNum = Number(r.technique_code.replace(/\D/g, '')) || 1;
-      spiralState[r.technique_code] = {
-        techniqueId: r.technique_code,
-        trackId: r.sash_tracks?.slug === 'white-sash' ? 'VOL_2_WHITE_SASH' : 'VOL_1_NO_SASH',
-        lastPracticedAtUtc: r.last_practiced_at,
-        exposuresLast21d: r.exposures_21d,
-        masteryTier: tierLabel,
-        sequenceOrder: seqNum,
-      };
-    }
+    const spiralState = hydrateSpiralStateFromRows(
+      (spiralRows ?? []) as unknown as SpiralProgressRow[]
+    );
 
     const catalog = await loadPublishedCatalog(admin, unlockedTracks);
     const nowUtc = new Date().toISOString();

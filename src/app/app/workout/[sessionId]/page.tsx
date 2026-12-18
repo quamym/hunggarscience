@@ -1,7 +1,7 @@
-import { notFound, redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import NavShell from '@/components/NavShell';
 import WorkoutPlayerClient from '@/components/WorkoutPlayerClient';
-import { getAuthenticatedProfile } from '@/lib/guards';
+import { requireStudentPageAccess } from '@/lib/studentPageGuard';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import type { GeneratedWorkout } from '@/engine/types';
 
@@ -12,12 +12,13 @@ export default async function WorkoutSessionPage({
 }: {
   params: Promise<{ sessionId: string }>;
 }) {
-  const { user, authId } = await getAuthenticatedProfile();
-  if (!authId || !user) {
-    redirect('/login');
-  }
-
   const { sessionId } = await params;
+  const user = await requireStudentPageAccess({
+    currentPath: `/app/workout/${sessionId}`,
+    allowPaused: false,
+    pausedRedirectTo: '/app/today',
+    checkWelcome: false,
+  });
   const admin = getSupabaseAdmin();
 
   const [{ data: session }, { data: enrollments }] = await Promise.all([

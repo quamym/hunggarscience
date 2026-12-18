@@ -1,23 +1,22 @@
 import Link from 'next/link';
-import { redirect } from 'next/navigation';
 import { Lock, CheckCircle2, ShieldAlert, Video } from 'lucide-react';
 import HelpBubble from '@/components/HelpBubble';
 import NavShell from '@/components/NavShell';
 import TechniqueBiomechButton from '@/components/TechniqueBiomechButton';
 import TechniqueVisualAidButton from '@/components/TechniqueVisualAidButton';
 import CurriculumMediaBar from '@/components/CurriculumMediaBar';
-import { getAuthenticatedProfile } from '@/lib/guards';
+import { requireStudentPageAccess } from '@/lib/studentPageGuard';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { AUDIO_OVERVIEW_COUNT, HELP_BUBBLES } from '@/lib/tutorialCopy';
 
 export const dynamic = 'force-dynamic';
 
 export default async function CurriculumPage() {
-  const { user, authId } = await getAuthenticatedProfile();
-  if (!authId || !user) redirect('/login?next=/app/curriculum');
-  if (user.account_status !== 'ACTIVE' && user.account_status !== 'PAUSED') {
-    redirect('/onboarding/waivers');
-  }
+  const user = await requireStudentPageAccess({
+    currentPath: '/app/curriculum',
+    allowPaused: true,
+    checkWelcome: false,
+  });
 
   const admin = getSupabaseAdmin();
 

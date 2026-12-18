@@ -1,7 +1,7 @@
-import { notFound, redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import NavShell from '@/components/NavShell';
 import GateUploadClient from '@/components/GateUploadClient';
-import { getAuthenticatedProfile } from '@/lib/guards';
+import { requireStudentPageAccess } from '@/lib/studentPageGuard';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 
 export const dynamic = 'force-dynamic';
@@ -11,11 +11,13 @@ export default async function GatePage({
 }: {
   params: Promise<{ gateId: string }>;
 }) {
-  const { user, authId } = await getAuthenticatedProfile();
-  if (!authId || !user) redirect('/login');
-  if (user.account_status !== 'ACTIVE') redirect('/app/today');
-
   const { gateId } = await params;
+  const user = await requireStudentPageAccess({
+    currentPath: `/app/gate/${gateId}`,
+    allowPaused: false,
+    pausedRedirectTo: '/app/today',
+    checkWelcome: false,
+  });
   const admin = getSupabaseAdmin();
 
   const { data: gate } = await admin

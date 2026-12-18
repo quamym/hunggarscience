@@ -154,6 +154,23 @@ export default function AudioMiniPlayer() {
     audio.currentTime = Math.max(0, Math.min(audio.duration || 99999, audio.currentTime + deltaSeconds));
   }
 
+  function seekTo(nextTime: number) {
+    const audio = audioRef.current;
+    const clamped = Math.max(0, Math.min(duration || 0, nextTime));
+    setCurrentTime(clamped);
+    if (audio && Number.isFinite(clamped)) {
+      audio.currentTime = clamped;
+      try {
+        window.localStorage.setItem(
+          `${STORAGE_PREFIX}${activeTrack.key}`,
+          String(Math.floor(clamped))
+        );
+      } catch {
+        // Non-fatal storage error
+      }
+    }
+  }
+
   function cycleSpeed() {
     const next: 1 | 1.25 | 1.5 = speed === 1 ? 1.25 : speed === 1.25 ? 1.5 : 1;
     setSpeed(next);
@@ -173,14 +190,28 @@ export default function AudioMiniPlayer() {
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-inkborder bg-sumi-ebony text-xuan-card shadow-lg">
       <audio
         ref={audioRef}
+        onLoadedMetadata={() => {
+          const audio = audioRef.current;
+          if (!audio) return;
+          setDuration(audio.duration || 0);
+        }}
+        onDurationChange={() => {
+          const audio = audioRef.current;
+          if (!audio) return;
+          setDuration(audio.duration || 0);
+        }}
         onTimeUpdate={() => {
           const audio = audioRef.current;
           if (!audio) return;
           setCurrentTime(audio.currentTime);
-          window.localStorage.setItem(
-            `${STORAGE_PREFIX}${activeTrack.key}`,
-            String(Math.floor(audio.currentTime))
-          );
+          try {
+            window.localStorage.setItem(
+              `${STORAGE_PREFIX}${activeTrack.key}`,
+              String(Math.floor(audio.currentTime))
+            );
+          } catch {
+            // Non-fatal storage error
+          }
         }}
         onEnded={() => setPlaying(false)}
         onError={() => {
@@ -205,9 +236,23 @@ export default function AudioMiniPlayer() {
                 </option>
               ))}
             </select>
-            <p className="truncate font-mono text-[11px] text-xuan-card/70">
-              {errorMsg ? errorMsg : `${formatSec(currentTime)} / ${formatSec(duration)}`}
-            </p>
+            <div className="mt-0.5 flex items-center gap-2">
+              <input
+                type="range"
+                min={0}
+                max={duration > 0 ? Math.floor(duration) : 0}
+                step={1}
+                value={duration > 0 ? Math.min(Math.floor(currentTime), Math.floor(duration)) : 0}
+                disabled={duration <= 0}
+                onChange={(e) => seekTo(Number(e.target.value))}
+                aria-label={`Seek ${activeTrack?.title ?? 'audio track'}`}
+                aria-valuetext={`${formatSec(currentTime)} of ${formatSec(duration)}`}
+                className="h-1.5 w-24 cursor-pointer accent-cinnabar disabled:cursor-not-allowed disabled:opacity-40 sm:w-40"
+              />
+              <p className="truncate font-mono text-[11px] text-xuan-card/70">
+                {errorMsg ? errorMsg : `${formatSec(currentTime)} / ${formatSec(duration)}`}
+              </p>
+            </div>
           </div>
         </div>
 
@@ -243,6 +288,7 @@ export default function AudioMiniPlayer() {
           <button
             type="button"
             onClick={cycleSpeed}
+            aria-label={`Playback speed ${speed}x`}
             className="ml-1 rounded border border-xuan-card/20 px-2 py-1 font-mono text-xs font-semibold text-brass hover:bg-sumi"
           >
             {speed}x

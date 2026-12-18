@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { BookOpen, Maximize2, X } from 'lucide-react';
+import { useModalA11y } from '@/components/useModalA11y';
 
 interface VisualAidFigureProps {
   src: string;
@@ -24,6 +25,7 @@ export default function VisualAidFigure({
   darkSurface = false,
 }: VisualAidFigureProps) {
   const [open, setOpen] = useState(false);
+  const { closeButtonRef } = useModalA11y(open, () => setOpen(false));
 
   return (
     <>
@@ -34,42 +36,40 @@ export default function VisualAidFigure({
             : 'border-inkborder bg-xuan-card text-sumi'
         }`}
       >
-        {badge && (
-          <div className="flex items-center justify-between border-b border-inkborder bg-xuan px-3 py-1">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-cinnabar">
-              {badge}
-            </span>
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-sumi-muted hover:text-cinnabar"
-            >
-              <Maximize2 className="h-3 w-3" />
-              <span>Enlarge</span>
-            </button>
-          </div>
-        )}
-
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="group relative block w-full cursor-zoom-in bg-xuan p-1.5 text-left"
+          className="group block w-full cursor-zoom-in text-left"
           aria-label={`Enlarge visual aid: ${alt}`}
         >
-          <img
-            src={src}
-            alt={alt}
-            loading="lazy"
-            className={`mx-auto w-full rounded-lg object-contain transition group-hover:opacity-95 ${
-              compact ? 'max-h-40 sm:max-h-44' : 'max-h-60 sm:max-h-72'
-            }`}
-          />
-          {!badge && (
-            <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full border border-inkborder bg-xuan-card/90 px-2 py-0.5 text-[10px] font-semibold text-sumi shadow-sm">
-              <Maximize2 className="h-2.5 w-2.5 text-cinnabar" />
-              Zoom
+          {badge && (
+            <span className="flex items-center justify-between border-b border-inkborder bg-xuan px-3 py-1">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-cinnabar">
+                {badge}
+              </span>
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-sumi-muted group-hover:text-cinnabar">
+                <Maximize2 className="h-3 w-3" />
+                <span>Enlarge</span>
+              </span>
             </span>
           )}
+
+          <span className="relative block bg-xuan p-1.5">
+            <img
+              src={src}
+              alt={alt}
+              loading="lazy"
+              className={`mx-auto w-full rounded-lg object-contain transition group-hover:opacity-95 ${
+                compact ? 'max-h-40 sm:max-h-44' : 'max-h-60 sm:max-h-72'
+              }`}
+            />
+            {!badge && (
+              <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full border border-inkborder bg-xuan-card/90 px-2 py-0.5 text-[10px] font-semibold text-sumi shadow-sm">
+                <Maximize2 className="h-2.5 w-2.5 text-cinnabar" />
+                Zoom
+              </span>
+            )}
+          </span>
         </button>
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-inkborder/80 bg-white px-3 py-1.5 text-[11px]">
@@ -116,6 +116,7 @@ export default function VisualAidFigure({
                   </Link>
                 )}
                 <button
+                  ref={closeButtonRef}
                   type="button"
                   onClick={() => setOpen(false)}
                   className="rounded-lg border border-inkborder bg-white p-1.5 text-sumi hover:bg-xuan"

@@ -5,9 +5,8 @@ import {
   sanitizeNextPath,
 } from '@/lib/authFlowCore';
 import { getAuthenticatedProfile } from '@/lib/guards';
+import { resolveAuthCallbackDecision } from '@/lib/studentAccessCore';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
-import { CURRENT_WAIVER_VERSION } from '@/lib/waivers';
-import { shouldRedirectToWelcome } from '@/lib/welcomeRouting';
 
 function redirectToLoginWithError(
   origin: string,
@@ -87,19 +86,14 @@ export async function GET(req: NextRequest) {
 
   const { user, authEmail } = await getAuthenticatedProfile();
 
-  if (user && (safeNext === '/app/today' || safeNext === '/')) {
-    if (user.role === 'ADMIN_SHIFU') {
-      safeNext = '/admin/queue';
-    } else if (
-      user.account_status === 'ONBOARDING_PENDING' ||
-      user.account_status === 'GUARDIAN_PENDING' ||
-      user.signed_waiver_version !== CURRENT_WAIVER_VERSION
-    ) {
-      safeNext = '/onboarding/waivers';
-    } else if (shouldRedirectToWelcome(user)) {
-      safeNext = '/app/welcome';
+  if (user) {
+    const decision = resolveAuthCallbackDecision(user, safeNext);
+    if (decision.action === 'signout_suspended') {
+      await supabase.auth.signOut();
+      return NextResponse.redirect(`${origin}${decision.redirectPath}`);
     }
-  } else if (!user && !safeNext.startsWith('/invite/')) {
+    safeNext = decision.redirectPath;
+  } else if (!safeNext.startsWith('/invite/')) {
     await supabase.auth.signOut();
     const emailNote = authEmail ? ` (${authEmail})` : '';
     return redirectToLoginWithError(

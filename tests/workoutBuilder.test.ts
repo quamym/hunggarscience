@@ -457,7 +457,95 @@ test('Invariant 9: Merzenich 21-day spiral prioritizes stale drills & advances l
     wkt.blocks.some((b) => b.techniqueId === 'NS-11'),
     'Expected stale under-exposed NS-11 to be selected via Merzenich 21-day spiral',
   );
-  assert.ok(wkt.nextNoSashLoopCursor !== 10 || wkt.blocks.length > 0);
+  assert.notEqual(
+    wkt.nextNoSashLoopCursor,
+    10,
+    'Expected nextNoSashLoopCursor to advance past cursor 10 without masking',
+  );
+  assert.ok(wkt.nextNoSashLoopCursor >= 0 && wkt.nextNoSashLoopCursor < 36);
+
+  // Sequential workouts must advance steadily across 0..35 and wrap past 35 without locking at 0 (NS-36 anchor)
+  const visitedCursors: number[] = [];
+  let cursor = 0;
+  for (let step = 0; step < 12; step += 1) {
+    const seqWkt = buildWorkout(
+      makeBaseRequest({
+        durationMinutes: 60,
+        historyContext: {
+          lastDaSamSingAtUtc: null,
+          noSashLoopCursor: cursor,
+          spiralState: {},
+        },
+      }),
+      VOL1_CATALOG,
+      nowUtc,
+    );
+    assert.notEqual(
+      seqWkt.nextNoSashLoopCursor,
+      cursor,
+      `Step ${step}: cursor froze at ${cursor}`,
+    );
+    assert.ok(seqWkt.nextNoSashLoopCursor >= 0 && seqWkt.nextNoSashLoopCursor < 36);
+    visitedCursors.push(seqWkt.nextNoSashLoopCursor);
+    cursor = seqWkt.nextNoSashLoopCursor;
+  }
+  assert.ok(new Set(visitedCursors).size >= 10, `Expected steady cursor advancement, got ${visitedCursors.join(',')}`);
+
+  // Boundary wrap check around cursor=34 -> 35 -> wraps cleanly past NS-36 Phase 7 anchor
+  const wkt34 = buildWorkout(
+    makeBaseRequest({
+      durationMinutes: 60,
+      historyContext: {
+        lastDaSamSingAtUtc: null,
+        noSashLoopCursor: 34,
+        spiralState: {},
+      },
+    }),
+    VOL1_CATALOG,
+    nowUtc,
+  );
+  assert.equal(wkt34.nextNoSashLoopCursor, 35);
+
+  const wkt35 = buildWorkout(
+    makeBaseRequest({
+      durationMinutes: 60,
+      historyContext: {
+        lastDaSamSingAtUtc: null,
+        noSashLoopCursor: 35,
+        spiralState: {},
+      },
+    }),
+    VOL1_CATALOG,
+    nowUtc,
+  );
+  assert.notEqual(wkt35.nextNoSashLoopCursor, 0, 'Phase 7 NS-36 must not hijack cursor back to 0');
+  assert.notEqual(wkt35.nextNoSashLoopCursor, 35);
+});
+
+test('resolveDrillSwap rejects non-swapEligible blocks (Phase 1/7 anchors and forged flags)', () => {
+  const nowUtc = '2026-11-30T12:00:00Z';
+  const req = makeBaseRequest({ durationMinutes: 60 });
+  const wkt = buildWorkout(req, VOL1_CATALOG, nowUtc);
+
+  const phase1Anchor = wkt.blocks.find((b) => b.phaseIndex === 1);
+  const phase7Anchor = wkt.blocks.find((b) => b.phaseIndex === 7);
+  assert.ok(phase1Anchor && !phase1Anchor.swapEligible);
+  assert.ok(phase7Anchor && !phase7Anchor.swapEligible);
+  assert.equal(resolveDrillSwap(wkt, phase1Anchor.blockId, req, VOL1_CATALOG, nowUtc), null);
+  assert.equal(resolveDrillSwap(wkt, phase7Anchor.blockId, req, VOL1_CATALOG, nowUtc), null);
+
+  const phase2LockedWorkout = {
+    ...wkt,
+    blocks: wkt.blocks.map((b) =>
+      b.phaseIndex === 2 ? { ...b, swapEligible: false } : b,
+    ),
+  };
+  const lockedPhase2 = phase2LockedWorkout.blocks.find((b) => b.phaseIndex === 2);
+  assert.ok(lockedPhase2);
+  assert.equal(
+    resolveDrillSwap(phase2LockedWorkout, lockedPhase2.blockId, req, VOL1_CATALOG, nowUtc),
+    null,
+  );
 });
 
 test('Invariant 10: Full 7-phase workout structure across 30/60/90m solo and full-gear configs', () => {
