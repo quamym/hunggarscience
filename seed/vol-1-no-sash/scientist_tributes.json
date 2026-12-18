@@ -18,7 +18,7 @@
   {
     "scientist": "Dr. Keith Baar",
     "domain": "Tendon & Ligament Remodeling (ERK1/2 -> Scleraxis)",
-    "qmma_rule": "Baar <= 10-Min Isometric Cap: cumulative isometric tendon loading (stances, 2-knuckle planks, Fu Jow crush) is strictly capped at <= 600s per session.",
+    "qmma_rule": "Baar <= 10-Min Isometric Cap: cumulative isometric tendon loading (stances, 2-knuckle planks, Fu Jow crush) is strictly capped at <= 600s per session as the primary mechanical stimulus alongside food-first complete daily protein. Per Shaw et al. (2017) vs. Aussieker et al. (2023–2025) MCPS null RCTs, any gelatin/collagen + Vitamin C protocol is framed strictly as an 18+ optional adult note with zero <18 supplement prescriptions.",
     "linked_techniques": [
       "NS-03",
       "NS-11",
@@ -63,8 +63,8 @@
   },
   {
     "scientist": "Dr. Gabriele Wulf",
-    "domain": "External Focus of Attention (OPTIMAL Theory)",
-    "qmma_rule": "Every NS-01–NS-36 technique pairs biomechanics with a concise <=10-word external-focus visual/environmental cue.",
+    "domain": "External Focus of Attention (Constrained Action Hypothesis)",
+    "qmma_rule": "Every NS-01–NS-36 technique pairs biomechanics with a concise <=10-word external-focus visual/environmental cue grounded in Wulf's Constrained Action Hypothesis, Cowan's 4 ± 1 working-memory capacity, and Beilock's de-chunking model (calibrated per McKay et al. 2024 Bayesian OPTIMAL reanalysis—avoiding inflated motivational claims or blanket numeric strike penalties).",
     "linked_techniques": [
       "NS-01",
       "NS-04",
@@ -117,7 +117,7 @@
   {
     "scientist": "Drs. Blaise Dubois & Jean-François Esculier",
     "domain": "PEACE & LOVE Soft-Tissue Recovery",
-    "qmma_rule": "Avoid ice and COX-2 NSAIDs that blunt osteoblast/tenocyte repair; enforce 48h PEACE & LOVE (zero Formula A cooling massage or friction) on acute bruises, using Formula B warming maintenance only after resolution.",
+    "qmma_rule": "Avoid ice and COX-2 NSAIDs that blunt macrophage/tenocyte remodeling; enforce 48h PEACE & LOVE on acute bruises (0% deep massage/friction; gentle pat-on Formula A Cooling on intact skin after soap wash, 0% Asarum/Raw Aconite), reserving Formula B Warming (>48h/pre-training) and Formula C (weekly 40°C soak) strictly for intact non-acute tissue.",
     "linked_techniques": [
       "NS-36"
     ]
@@ -390,7 +390,7 @@
   {
     "scientist": "Dr. Rex Jung",
     "domain": "Network Interaction Theory (DMN <-> ECN Toggling)",
-    "qmma_rule": "Jung Alternating Incubation Pacing: creative mastery depends on Salience-gated toggling between focused Executive Control (ECN) and Default Mode incubation (DMN). Replace nonstop 45-min analytic drilling with 3–5m ECN precision sprints -> 60–90s low-demand incubation pauses (quiet shadow-walk, water sip, shake-out) -> 60s unscripted bridge play (DMN) followed by 30s structural self-audit (ECN).",
+    "qmma_rule": "Jung Alternating Incubation Pacing: creative mastery depends on Salience-gated toggling between focused Executive Control (ECN) and Default Mode incubation (DMN), integrating acute pre-planning/fatigue-reset effects (PNAS 2025) alongside longitudinal structural plasticity (JNeurosci 2025; npj Sci Learn 2024–2025). Replace nonstop 45-min analytic drilling with 3–5m ECN precision sprints -> 60–90s low-demand incubation pauses (quiet shadow-walk, water sip, shake-out) -> 60s unscripted bridge play (DMN) followed by 30s structural self-audit (ECN).",
     "linked_techniques": [
       "NS-32"
     ]

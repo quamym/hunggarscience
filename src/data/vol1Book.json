@@ -1145,11 +1145,11 @@
                   "text": " Step-by-step mechanics, Lam Sai Wing-style form cues, and one "
                 },
                 {
-                  "text": "OPTIMAL External Focus cue",
+                  "text": "pure External Focus cue",
                   "bold": true
                 },
                 {
-                  "text": " (Dr. Gabriele Wulf) so your brain aims at the target—not your own elbows."
+                  "text": " (<= 10 words, Dr. Gabriele Wulf) so your brain aims at the target—not your own elbows."
                 }
               ]
             },
@@ -2006,7 +2006,7 @@
               "level": 0,
               "runs": [
                 {
-                  "text": "External Focus (Dr. Gabriele Wulf’s OPTIMAL Theory):",
+                  "text": "External Focus (Dr. Gabriele Wulf’s Constrained Action principle, calibrated via McKay et al., 2024):",
                   "bold": true
                 },
                 {
@@ -2017,7 +2017,7 @@
                   "italic": true
                 },
                 {
-                  "text": " ignore your arm completely—focus 100% on snapping your knuckles into an imaginary target two inches past a wall in front of you. Notice how your punch immediately felt faster, looser, and sharper? That is OPTIMAL motor learning in action, and it is how we coach every single rep in this book."
+                  "text": " ignore your arm completely—focus 100% on snapping your knuckles into an imaginary target two inches past a wall in front of you. Notice how your punch immediately felt faster, looser, and sharper? That is pure-external cue brevity in action (freeing explicit monitoring per Beilock while staying inside Cowan's 4 ± 1 limit), and it is how we coach every single rep in this book."
                 }
               ]
             }
@@ -2140,7 +2140,7 @@
                 {
                   "runs": [
                     {
-                      "text": "Provides the 90-Minute & 60-Minute Class Time-Budget Math, 60-Second Mat-Chat Micro-Drops (zero cold sit-down lectures), Secular Sun Toi Etiquette, and Dr. Gabriele Wulf’s OPTIMAL External Focus Coaching System."
+                      "text": "Provides the 90-Minute & 60-Minute Class Time-Budget Math, 60-Second Mat-Chat Micro-Drops (zero cold sit-down lectures), Secular Sun Toi Etiquette, and Dr. Gabriele Wulf’s Pure External-Focus Coaching System."
                     }
                   ]
                 }
@@ -2400,7 +2400,7 @@
           "isSubtitle": false,
           "runs": [
             {
-              "text": "Subtab 1.3 — Wu De, Kwoon Etiquette, Contemplative Neuroplasticity & OPTIMAL Pedagogy"
+              "text": "Subtab 1.3 — Wu De, Kwoon Etiquette, Contemplative Neuroplasticity & External-Focus Pedagogy"
             }
           ],
           "id": "h.2oxgn5kme2tz"
@@ -2512,7 +2512,7 @@
                   "bold": true
                 },
                 {
-                  "text": " Coaching the Beginner Brain with Dr. Gabriele Wulf’s OPTIMAL Theory (External Focus, Enhanced Expectancies, and Autonomy Support)."
+                  "text": " Coaching the Beginner Brain with Concise <=10w External Focus Cues (Wulf Constrained Action, McKay et al. 2024, Cowan 4 ± 1, Beilock) & Bounded Cohort Choices."
                 }
               ]
             }
@@ -5533,10 +5533,7 @@
                 {
                   "runs": [
                     {
-                      "text": "NS-33 (Da Sam Sing 2 × 24), NS-35A (2-Knuckle & Fu Jow Isometric Crush), "
-                    },
-                    {
-                      "text": "NS-36 (Dit Da Formula B Warming / Green Zone + Formula C Cooling / Acute + PEACE & LOVE)"
+                      "text": "NS-33 (Da Sam Sing 2 × 24), NS-35A (2-Knuckle & Fu Jow Isometric Crush), NS-36 (Dit Da Formula A Cooling Acute <48h + Formula B Warming / Green Zone >48h + Formula C Weekly 40°C Soak + PEACE & LOVE)"
                     }
                   ]
                 }
@@ -5556,7 +5553,7 @@
                 {
                   "runs": [
                     {
-                      "text": "Pillar IX: Combat Threat Neuroscience, Wu De Neuro-Ethics & OPTIMAL Pedagogy"
+                      "text": "Pillar IX: Combat Threat Neuroscience, Wu De Neuro-Ethics & External-Focus Pedagogy"
                     }
                   ]
                 }
@@ -9418,7 +9415,7 @@
           "isSubtitle": false,
           "runs": [
             {
-              "text": "Subchapter 1.3: Wu De, Kwoon Etiquette, Contemplative Neuroplasticity & OPTIMAL Pedagogy (NS-01)"
+              "text": "Subchapter 1.3: Wu De, Kwoon Etiquette, Contemplative Neuroplasticity & External-Focus Pedagogy (NS-01)"
             }
           ],
           "id": "h.r5xayd42cyif"
@@ -14408,7 +14405,7 @@
                 {
                   "runs": [
                     {
-                      "text": "Celebrating concrete 5-Gate skill milestones (Gate 1 → Gate 5) and micro-wins (Wulf Enhanced Expectancies)."
+                      "text": "Celebrating concrete 5-Gate skill milestones (Gate 1 → Gate 5) and observable cause-and-effect progress."
                     }
                   ]
                 }
@@ -16046,7 +16043,7 @@
           "isSubtitle": false,
           "runs": [
             {
-              "text": "1.3.6 Track B — The Shifu’s Coaching Box: Dr. Gabriele Wulf’s OPTIMAL Theory"
+              "text": "1.3.6 Track B — The Shifu’s Coaching Box: External-Focus Pedagogy & Bounded Cohort Choices"
             }
           ],
           "id": "h.2unbnrzeo42a"
@@ -16055,42 +16052,86 @@
           "type": "paragraph",
           "runs": [
             {
-              "text": "How you phrase a 10-word coaching cue on the kwoon floor literally rewires your student’s brain. Across decades of laboratory experiments, "
+              "text": "How you phrase a concise coaching cue on the kwoon floor keeps student focus clean under pressure. Building on "
             },
             {
-              "text": "Dr. Gabriele Wulf",
+              "text": "Dr. Gabriele Wulf’s Constrained Action Hypothesis",
               "bold": true
             },
             {
-              "text": " and "
+              "text": "—calibrated via "
             },
             {
-              "text": "Dr. Rebecca Lewthwaite",
+              "text": "McKay et al. (2024, ",
               "bold": true
             },
             {
-              "text": " unified three motivational and attentional mechanisms into the "
-            },
-            {
-              "text": "OPTIMAL Theory of Motor Learning",
-              "bold": true
-            },
-            {
-              "text": " ("
-            },
-            {
-              "text": "Optimizing Performance through Intrinsic Motivation and Attention for Learning",
+              "text": "Psychol Bull",
+              "bold": true,
               "italic": true
             },
             {
-              "text": "). When applied together, these three levers forge "
-            },
-            {
-              "text": "goal-action coupling",
+              "text": ")",
               "bold": true
             },
             {
-              "text": "—bypassing stiff prefrontal micromanagement so your motor cortex, cerebellum, and basal ganglia lock in high-speed power cleanly:"
+              "text": ", whose Bayesian bias-adjusted meta-analysis showed average OPTIMAL expectancy, autonomy,"
+            },
+            {
+              "text": " and external-focus motor-learning effects shrink sharply ("
+            },
+            {
+              "text": "g = 0.01"
+            },
+            {
+              "text": " performance, "
+            },
+            {
+              "text": "0.15"
+            },
+            {
+              "text": " retention, "
+            },
+            {
+              "text": "0.09"
+            },
+            {
+              "text": " transfer) with severe power"
+            },
+            {
+              "text": " and reporting bias—we strip away exaggerated OPTIMAL acceleration claims and ground floor coaching cleanly in concise "
+            },
+            {
+              "text": "<= 10",
+              "bold": true
+            },
+            {
+              "text": "-word external target cues",
+              "bold": true
+            },
+            {
+              "text": " (honoring "
+            },
+            {
+              "text": "Cowan’s ",
+              "bold": true
+            },
+            {
+              "text": "4 ± 1",
+              "bold": true
+            },
+            {
+              "text": " working-memory limit and avoiding explicit-monitoring chokes per "
+            },
+            {
+              "text": "Beilock",
+              "bold": true
+            },
+            {
+              "text": ")"
+            },
+            {
+              "text": ", concrete positive feedback, and practical bounded cohort choices:"
             }
           ]
         },
@@ -16122,21 +16163,46 @@
                   "italic": true
                 },
                 {
-                  "text": " the beginner’s conscious forehead hijacks movement—inducing "
+                  "text": " the beginner’s conscious forehead hijacks movement—crowding working memory ("
                 },
                 {
-                  "text": "internal-focus muscle co-contraction",
+                  "text": "Cowan ",
                   "bold": true
                 },
                 {
-                  "text": " that cuts force output, slows speed, and breaks natural balance timing. Directing attention cleanly outward onto the "
+                  "text": "4 ± 1",
+                  "bold": true
+                },
+                {
+                  "text": ") and inviting stiff explicit monitoring ("
+                },
+                {
+                  "text": "Beilock",
+                  "bold": true
+                },
+                {
+                  "text": "). Anchoring one concise "
+                },
+                {
+                  "text": "<= 10-word",
+                  "bold": true
+                },
+                {
+                  "text": " cue on the "
                 },
                 {
                   "text": "intended physical effect",
                   "italic": true
                 },
                 {
-                  "text": " lets the subconscious motor network self-organize effortlessly. "
+                  "text": " keeps fast floor execution uncluttered even though bias-adjusted average lab gains are modest ("
+                },
+                {
+                  "text": "McKay et al., 2024",
+                  "bold": true
+                },
+                {
+                  "text": "). "
                 },
                 {
                   "text": "Swap internal anatomy lectures for vivid environmental targets:",
@@ -16178,11 +16244,11 @@
               "level": 0,
               "runs": [
                 {
-                  "text": "Lever 2 — Enhanced Expectancies (",
+                  "text": "Practice Habit 2 — Concrete Positive Feedback (",
                   "bold": true
                 },
                 {
-                  "text": "Dopaminergic Synaptic Tagging",
+                  "text": "Clear Cause-and-Effect Coaching",
                   "bold": true,
                   "italic": true
                 },
@@ -16191,7 +16257,7 @@
                   "bold": true
                 },
                 {
-                  "text": " Skill retention accelerates dramatically when a learner believes success is genuinely within reach. Never bury a beginner under five simultaneous critiques after one rep. Immediately spotlight "
+                  "text": " Beginners stay engaged and put in cleaner reps when coaching stays specific and encouraging rather than overwhelming. Never bury a beginner under five simultaneous critiques after one rep. Immediately spotlight "
                 },
                 {
                   "text": "one concrete cause-and-effect win",
@@ -16205,56 +16271,7 @@
                   "italic": true
                 },
                 {
-                  "text": ") or set achievable 5-Gate micro-targets. That burst of expected competence triggers phasic "
-                },
-                {
-                  "text": "dopamine",
-                  "bold": true
-                },
-                {
-                  "text": " release from the "
-                },
-                {
-                  "text": "Ventral Tegmental Area (",
-                  "bold": true
-                },
-                {
-                  "text": "VTA",
-                  "bold": true
-                },
-                {
-                  "text": ")",
-                  "bold": true
-                },
-                {
-                  "text": " and "
-                },
-                {
-                  "text": "Nucleus Accumbens",
-                  "bold": true
-                },
-                {
-                  "text": ", biologically tagging that newly fired Primary Motor Cortex ("
-                },
-                {
-                  "text": "M1"
-                },
-                {
-                  "text": ") circuit for deep "
-                },
-                {
-                  "text": "sleep-spindle consolidation",
-                  "bold": true
-                },
-                {
-                  "text": " that night ("
-                },
-                {
-                  "text": "Dr. Matthew Walker",
-                  "bold": true
-                },
-                {
-                  "text": ")."
+                  "text": ") alongside achievable 5-Gate micro-targets so learners build genuine confidence and stay consistent week after week."
                 }
               ]
             },
@@ -16262,11 +16279,11 @@
               "level": 0,
               "runs": [
                 {
-                  "text": "Lever 3 — Autonomy Support (",
+                  "text": "Practice Habit 3 — Bounded Cohort Choices (",
                   "bold": true
                 },
                 {
-                  "text": "Structured Student Agency",
+                  "text": "Practical Student Engagement",
                   "bold": true,
                   "italic": true
                 },
@@ -16275,14 +16292,7 @@
                   "bold": true
                 },
                 {
-                  "text": " Even tiny moments of choice silence amygdala threat resistance and boost intrinsic drive. Give students 1–2 bounded choices every class—never abandoning structure, "
-                },
-                {
-                  "text": "but",
-                  "italic": true
-                },
-                {
-                  "text": " letting them steer practice rhythm: "
+                  "text": " Giving students 1–2 small, structured choices every class supports active engagement and practice ownership without loosening technical rigor: "
                 },
                 {
                   "text": "\"On Round 3 of heavy bag intervals, choose whether to cap each burst with Jik Tek (straight kick) or Chai Tek (stomp kick)—your call,\"",
@@ -16298,14 +16308,7 @@
                   "italic": true
                 },
                 {
-                  "text": " Autonomy frees prefrontal stress load so Enhanced Expectancies and External Focus lock straight into permanent "
-                },
-                {
-                  "text": "Ma Gong",
-                  "italic": true
-                },
-                {
-                  "text": " muscle memory."
+                  "text": " Practical bounded options keep class rhythm motivating while staying grounded in real student adherence rather than OPTIMAL motor-learning acceleration claims."
                 }
               ]
             }
@@ -16319,7 +16322,7 @@
                 {
                   "runs": [
                     {
-                      "text": "🔬 SCIENTIST TRIBUTE · Dr. Gabriele Wulf (UNLV — OPTIMAL Theory of Motor Learning)",
+                      "text": "🔬 SCIENTIST TRIBUTE · Dr. Gabriele Wulf (UNLV — Constrained Action & External Focus)",
                       "bold": true
                     }
                   ]
@@ -16342,35 +16345,65 @@
                       "bold": true
                     },
                     {
-                      "text": " and "
+                      "text": " (Wulf, McNevin & Shea, 2001). Because "
                     },
                     {
-                      "text": "OPTIMAL Theory",
+                      "text": "McKay et al. (2024, ",
                       "bold": true
                     },
                     {
-                      "text": " (with Dr. Rebecca Lewthwaite, 2016). Dr. Wulf proved across sports, surgery, and martial arts that pairing an "
+                      "text": "Psychol Bull",
+                      "bold": true,
+                      "italic": true
                     },
                     {
-                      "text": "External Focus of Attention",
+                      "text": ")",
                       "bold": true
                     },
                     {
-                      "text": " with "
+                      "text": " found that Bayesian bias-adjusted average effects for OPTIMAL expectancy, autonomy, and external-focus claims shrink to "
                     },
                     {
-                      "text": "Enhanced Expectancies",
+                      "text": "g = 0.01"
+                    },
+                    {
+                      "text": " performance, "
+                    },
+                    {
+                      "text": "0.15"
+                    },
+                    {
+                      "text": " retention, and "
+                    },
+                    {
+                      "text": "0.09"
+                    },
+                    {
+                      "text": " transfer alongside severe power and reporting bias, we adopt Wulf’s practical contribution cleanly: concise "
+                    },
+                    {
+                      "text": "<= 10"
+                    },
+                    {
+                      "text": "-word external cues that stay inside "
+                    },
+                    {
+                      "text": "Cowan’s ",
                       "bold": true
                     },
                     {
-                      "text": " and "
-                    },
-                    {
-                      "text": "Autonomy Support",
+                      "text": "4 ± 1",
                       "bold": true
                     },
                     {
-                      "text": " produces faster reaction speed, higher peak force, and vastly stronger overnight skill retention."
+                      "text": " memory cap and prevent "
+                    },
+                    {
+                      "text": "Beilock",
+                      "bold": true
+                    },
+                    {
+                      "text": " explicit-monitoring chokes."
                     }
                   ]
                 }
@@ -32358,11 +32391,7 @@
                   "italic": true
                 },
                 {
-                  "text": " ",
-                  "bold": true
-                },
-                {
-                  "text": "Formula A (Stage-1 Mild Cooling/Blood-Moving) vs. Formula B (Stage-2 Warming Maintenance, Green Zone) vs. Formula C (Acute Cooling Heat Bi Poultice, Yellow/Red Zone) — strictly 0% Asarum / 0% Aconite",
+                  "text": " Formula A (Cooling Acute <48h, Yellow/Red Zone) vs. Formula B (Warming Maintenance, Green Zone / >48h) vs. Formula C (Weekly 40°C Warm Herbal Hand/Tendon Soak) — strictly 0% Asarum / 0% Aconite",
                   "bold": true
                 },
                 {
@@ -37241,31 +37270,114 @@
               "level": 0,
               "runs": [
                 {
-                  "text": "Optional Baar-Lab Nutrition Timing:",
+                  "text": "Optional Baar-Lab Nutrition Timing (Adults 18+ Only):",
                   "bold": true
                 },
                 {
-                  "text": " Consuming "
+                  "text": " Mechanical loading inside the "
                 },
                 {
-                  "text": "15 g of hydrolyzed collagen or gelatin paired with 50 mg of Vitamin C",
+                  "text": "<= 10"
+                },
+                {
+                  "text": "-minute isometric cap—backed by adequate daily complete whole-food protein ("
+                },
+                {
+                  "text": "1.6–2.0 g/kg/day"
+                },
+                {
+                  "text": ")—remains primary. While "
+                },
+                {
+                  "text": "Shaw et al. (2017)",
                   "bold": true
                 },
                 {
-                  "text": " roughly "
+                  "text": " reported serum "
                 },
                 {
-                  "text": "30–60 minutes before",
+                  "text": "PINP"
+                },
+                {
+                  "text": " and engineered-ligament increases after "
+                },
+                {
+                  "text": "15 g"
+                },
+                {
+                  "text": " gelatin + "
+                },
+                {
+                  "text": "~50 mg"
+                },
+                {
+                  "text": " Vitamin C "
+                },
+                {
+                  "text": "30–60"
+                },
+                {
+                  "text": " minutes pre-loading, stable-isotope Maastricht RCTs ("
+                },
+                {
+                  "text": "Aussieker et al., 2023–2025",
                   "bold": true
                 },
                 {
-                  "text": " your 10-minute tendon session floods your bloodstream with raw glycine and proline building blocks right when "
+                  "text": ") showed isolated collagen ("
                 },
                 {
-                  "text": "ERK1/2"
+                  "text": "15–30 g"
                 },
                 {
-                  "text": " flips the factory switch on."
+                  "text": ") does "
+                },
+                {
+                  "text": "not",
+                  "bold": true
+                },
+                {
+                  "text": " raise muscle connective protein synthesis ("
+                },
+                {
+                  "text": "MCPS"
+                },
+                {
+                  "text": ") over placebo, whereas complete daily protein (or "
+                },
+                {
+                  "text": "25 g whey + 5 g collagen",
+                  "bold": true
+                },
+                {
+                  "text": " in adult trials) prevents post-exercise plasma glycine drops. Frame pre-load gelatin/collagen + Vitamin C strictly as an "
+                },
+                {
+                  "text": "optional Adults (",
+                  "bold": true
+                },
+                {
+                  "text": "18+",
+                  "bold": true
+                },
+                {
+                  "text": ")",
+                  "bold": true
+                },
+                {
+                  "text": " dietary note ("
+                },
+                {
+                  "text": "0"
+                },
+                {
+                  "text": " supplement prescriptions for "
+                },
+                {
+                  "text": "<18"
+                },
+                {
+                  "text": " minors)."
                 }
               ]
             },
@@ -38908,7 +39020,21 @@
               "text": "): "
             },
             {
-              "text": "Formula A (Stage-1 Mild Cooling/Blood-Moving) vs. Formula B (Stage-2 Warming Maintenance, Green Zone) vs. Formula C (Acute Cooling Heat Bi Poultice, Yellow/Red Zone) under a strict 0% Asarum / 0% Aconite safety lock"
+              "text": "Formula A (Cooling Acute "
+            },
+            {
+              "text": "<48h",
+              "bold": true
+            },
+            {
+              "text": ", Yellow/Red Zone) vs. Formula B (Warming Maintenance, Green Zone / "
+            },
+            {
+              "text": ">48h",
+              "bold": true
+            },
+            {
+              "text": ") vs. Formula C (Weekly 40°C Warm Herbal Hand & Tendon Soak, Shou Xi Fang) under a strict 0% Asarum / 0% Aconite safety lock"
             },
             {
               "text": ", BMJ "
@@ -40202,7 +40328,23 @@
               "text": " honors the Po Chi Lam clinical gates: "
             },
             {
-              "text": "Formula B — Warming (Green Zone maintenance flow) vs. Formula C — Cooling (Yellow/Red Zone acute PEACE; Formula A = Stage-1 Mild Cooling/Blood-Moving)",
+              "text": "Formula A — Cooling Acute (",
+              "bold": true
+            },
+            {
+              "text": "<48h",
+              "bold": true
+            },
+            {
+              "text": ", Yellow/Red Zone acute PEACE) vs. Formula B — Warming (Green Zone maintenance flow / ",
+              "bold": true
+            },
+            {
+              "text": ">48h",
+              "bold": true
+            },
+            {
+              "text": " LOVE) vs. Formula C — Weekly 40°C Warm Herbal Hand & Tendon Soak (Shou Xi Fang)",
               "bold": true
             },
             {
@@ -40264,11 +40406,29 @@
               "italic": true
             },
             {
-              "text": "Green Zone hyperemia to Formula B (Warming) and Yellow/Red focal hematomas to Formula C (Cooling)",
+              "text": "Green Zone hyperemia to Formula B (Warming ",
               "italic": true
             },
             {
-              "text": " + 48h friction rest.",
+              "text": ">48h",
+              "bold": true,
+              "italic": true
+            },
+            {
+              "text": " / maintenance), Yellow/Red focal hematomas to Formula A (Cooling Acute ",
+              "italic": true
+            },
+            {
+              "text": "<48h",
+              "bold": true,
+              "italic": true
+            },
+            {
+              "text": ")",
+              "italic": true
+            },
+            {
+              "text": " + 48h friction rest, and routine weekly recovery to Formula C (40°C Warm Herbal Hand & Tendon Soak).",
               "italic": true
             }
           ]
@@ -40649,11 +40809,15 @@
                   "text": ") using a "
                 },
                 {
-                  "text": "light zero-pressure dab of Formula C — Cooling (Yellow/Red Zone;",
+                  "text": "light zero-pressure dab / passive compress of Formula A — Cooling Acute (",
                   "bold": true
                 },
                 {
-                  "text": " ",
+                  "text": "<48h",
+                  "bold": true
+                },
+                {
+                  "text": ", Yellow/Red Zone; ",
                   "bold": true
                 },
                 {
@@ -40666,10 +40830,21 @@
                   "bold": true
                 },
                 {
-                  "text": ", "
+                  "text": ", shifting cleanly to LOVE and Formula B (Warming "
                 },
                 {
-                  "text": "shifting cleanly to LOVE and Formula B (Warming) only after 48 hours."
+                  "text": ">48h",
+                  "bold": true
+                },
+                {
+                  "text": " / Green Zone) only after 48 hours. Outside acute bruises, use "
+                },
+                {
+                  "text": "Formula C — Weekly 40°C Warm Herbal Hand & Tendon Soak (Shou Xi Fang)",
+                  "bold": true
+                },
+                {
+                  "text": " once per week."
                 }
               ]
             }
@@ -40726,7 +40901,25 @@
               "italic": true
             },
             {
-              "text": "Green Zone (Formula B Warming toward heart) vs. Yellow/Red Zone (48h Friction Stop + Formula C Cooling)",
+              "text": "Green Zone (Formula B Warming ",
+              "italic": true
+            },
+            {
+              "text": ">48h",
+              "bold": true,
+              "italic": true
+            },
+            {
+              "text": " toward heart) vs. Yellow/Red Zone (48h Friction/Ice/NSAID Stop + Formula A Cooling Acute ",
+              "italic": true
+            },
+            {
+              "text": "<48h",
+              "bold": true,
+              "italic": true
+            },
+            {
+              "text": ") + Weekly Formula C 40°C Hand Soak",
               "italic": true
             },
             {
@@ -40970,7 +41163,36 @@
                   "text": " caused by ice/NSAIDs. "
                 },
                 {
-                  "text": "Formula B (Warming) nudges gentle blood-vessel opening",
+                  "text": "Formula A (Cooling Acute ",
+                  "bold": true
+                },
+                {
+                  "text": "<48h",
+                  "bold": true
+                },
+                {
+                  "text": ") calms acute overheated inflammatory spillover",
+                  "bold": true
+                },
+                {
+                  "text": " ("
+                },
+                {
+                  "text": "NF-κB"
+                },
+                {
+                  "text": ") cleanly on the surface; "
+                },
+                {
+                  "text": "Formula B (Warming ",
+                  "bold": true
+                },
+                {
+                  "text": ">48h",
+                  "bold": true
+                },
+                {
+                  "text": " / Green Zone) nudges gentle blood-vessel opening",
                   "bold": true
                 },
                 {
@@ -40986,20 +41208,14 @@
                   "text": "BMP-2"
                 },
                 {
-                  "text": "); "
+                  "text": "); and "
                 },
                 {
-                  "text": "Formula C (Cooling) calms acute overheated inflammatory spillover",
+                  "text": "Formula C (Weekly 40°C Warm Herbal Hand & Tendon Soak, Shou Xi Fang)",
                   "bold": true
                 },
                 {
-                  "text": " ("
-                },
-                {
-                  "text": "NF-κB"
-                },
-                {
-                  "text": ") cleanly on the surface."
+                  "text": " supports routine weekly hand and tendon warmth outside acute bruising."
                 }
               ]
             }
@@ -41436,20 +41652,43 @@
                   "bold": true
                 },
                 {
-                  "text": "; apply "
+                  "text": "; apply gentle zero-pressure Formula A (Cooling Acute "
                 },
                 {
-                  "text": "gentle zero-pressure Formula C (Cooling) dab"
-                },
-                {
-                  "text": ", enforce "
-                },
-                {
-                  "text": "PEACE & LOVE 48h contact rest",
+                  "text": "<48h",
                   "bold": true
                 },
                 {
-                  "text": ", and note in the class safety log."
+                  "text": ") dab/passive compress, enforce "
+                },
+                {
+                  "text": "PEACE & LOVE ",
+                  "bold": true
+                },
+                {
+                  "text": "48h",
+                  "bold": true
+                },
+                {
+                  "text": " friction/ice/NSAID & contact rest",
+                  "bold": true
+                },
+                {
+                  "text": ", and note in the class safety log (reserving "
+                },
+                {
+                  "text": "Formula C",
+                  "bold": true
+                },
+                {
+                  "text": " for the "
+                },
+                {
+                  "text": "Weekly 40°C Warm Herbal Hand & Tendon Soak, Shou Xi Fang",
+                  "bold": true
+                },
+                {
+                  "text": " outside acute bruises)."
                 }
               ]
             }
@@ -42035,13 +42274,21 @@
                   "bold": true
                 },
                 {
-                  "text": " Can I cleanly explain "
+                  "text": " Can I cleanly explain when to use Formula A — Cooling Acute ("
                 },
                 {
-                  "text": "when to glide Formula B — Warming (even pink warmth) vs. Formula C — Cooling + 48h friction stop"
+                  "text": "<48h",
+                  "bold": true
                 },
                 {
-                  "text": " (focal lump), why ice/ibuprofen stay out of routine conditioning, and why soap-and-water handwashing is non-negotiable? "
+                  "text": " focal lump + 48h friction/ice/NSAID stop) vs. Formula B — Warming ("
+                },
+                {
+                  "text": ">48h",
+                  "bold": true
+                },
+                {
+                  "text": " / even pink warmth) vs. Formula C — Weekly 40°C Warm Herbal Hand & Tendon Soak, why ice/ibuprofen stay out of routine conditioning, and why soap-and-water handwashing is non-negotiable? "
                 },
                 {
                   "text": "(Yes / Not Yet)",
@@ -82647,14 +82894,13 @@
               "bold": true
             },
             {
-              "text": " Worse, dumping four internal muscle cues at once triggers Dr. Gabriele Wulf's Constrained Action interference—spiking antagonistic stiffness, cutting punch velocity "
+              "text": " Worse, dumping four internal muscle cues at once triggers Dr. Gabriele Wulf's Constrained Action interference—spiking antagonistic stiffness, increasing wasted co-contraction noise and distracting automatic flow (Constrained Action Hypothesis; modest average effects after bias adjustment per McKay et al., 2024), while 1 concise <=10"
             },
             {
-              "text": "8%–15%",
-              "bold": true
+              "text": "–word cue preserves Cowan (4 ± 1) bandwidth and avoids explicit monitoring (Beilock)"
             },
             {
-              "text": ", and exhausting the student twice as fast."
+              "text": "."
             }
           ]
         },
@@ -82737,15 +82983,7 @@
               "italic": true
             },
             {
-              "text": " internal muscle cues brake punch velocity ",
-              "italic": true
-            },
-            {
-              "text": "8%–15%",
-              "italic": true
-            },
-            {
-              "text": ", while ",
+              "text": " internal muscle cues spike co-contraction and crowd working memory (Cowan 4 ± 1 / Beilock), while ",
               "italic": true
             },
             {
@@ -91678,10 +91916,7 @@
                       "bold": true
                     },
                     {
-                      "text": " "
-                    },
-                    {
-                      "text": "Routine pink flush → Formula B (Warming — Green Zone). Raised hematoma (>1 cm) → 48h HARD STOP on friction/heat (PEACE & LOVE + light Formula C Cooling; Formula A = Stage-1 Mild Cooling/Blood-Moving)."
+                      "text": " Routine pink flush → Formula B (Warming — Green Zone). Raised hematoma (>1 cm) → 48h HARD STOP on friction/heat (PEACE & LOVE + light Formula A Cooling compress; Formula B = Warming Maintenance, Green Zone / >48h; Formula C = Weekly 40°C Warm Herbal Hand Soak)."
                     }
                   ]
                 }
@@ -93466,7 +93701,7 @@
                       "italic": true
                     },
                     {
-                      "text": ") & OPTIMAL Pedagogy:",
+                      "text": ") & External-Focus Pedagogy:",
                       "bold": true
                     },
                     {
@@ -94092,7 +94327,7 @@
                 {
                   "runs": [
                     {
-                      "text": "Installs a realistic, minimum-effective-dose 24-hour protocol: circadian sunlight anchors, Stage 2 NREM skill consolidation, 5-minute physiological sighs, NSDR, nasal Zone 2 cardio, Baar collagen timing, and a 60-second morning readiness check."
+                      "text": "Installs a realistic, minimum-effective-dose 24-hour protocol: circadian sunlight anchors, Stage 2 NREM skill consolidation, 5-minute physiological sighs, NSDR, nasal Zone 2 cardio, <=10m Baar tendon loading & protein-first timing, and a 60-second morning readiness check."
                     }
                   ]
                 }
@@ -94364,7 +94599,75 @@
                   "bold": true
                 },
                 {
-                  "text": " Feeding tendons and bones (Dr. Keith Baar's 15g collagen + 50mg Vitamin C pre-loading 30–60 min before brief bouts, 6h tendon / 48h bone rest), 90%+ whole foods, protein-first sequencing, Dr. Timothy Noakes's hydration/electrolytes, and targeted micronutrients (with strict <18 minor safety guardrails)."
+                  "text": " Feeding tendons and bones—prioritizing daily whole-food complete protein + "
+                },
+                {
+                  "text": "<= 600s"
+                },
+                {
+                  "text": " ("
+                },
+                {
+                  "text": "<= 10m"
+                },
+                {
+                  "text": ") mechanical loading primary ("
+                },
+                {
+                  "text": "6h"
+                },
+                {
+                  "text": " tendon / "
+                },
+                {
+                  "text": "48h"
+                },
+                {
+                  "text": " bone rest), with Adults ("
+                },
+                {
+                  "text": "18+"
+                },
+                {
+                  "text": ") optional gelatin/collagen + Vitamin C nuance ("
+                },
+                {
+                  "text": "Shaw et al., 2017",
+                  "bold": true
+                },
+                {
+                  "text": " serum "
+                },
+                {
+                  "text": "PINP"
+                },
+                {
+                  "text": " vs. "
+                },
+                {
+                  "text": "Aussieker et al., 2023–2025",
+                  "bold": true
+                },
+                {
+                  "text": " null "
+                },
+                {
+                  "text": "MCPS"
+                },
+                {
+                  "text": " RCTs) alongside strict "
+                },
+                {
+                  "text": "<18"
+                },
+                {
+                  "text": " food-first safety guardrails, "
+                },
+                {
+                  "text": "90%+"
+                },
+                {
+                  "text": " whole foods, protein-first sequencing, Dr. Timothy Noakes's hydration/electrolytes, and targeted micronutrients."
                 }
               ]
             },
@@ -96850,7 +97153,7 @@
               "bold": true
             },
             {
-              "text": ", pairing polarized cardiovascular conditioning with Keith Baar's collagen pre-loading and a 60-second morning readiness check turns your body into a tireless, injury-proof Hung Gar chassis."
+              "text": ", pairing polarized cardiovascular conditioning with whole-food complete protein, <=10m tendon loading (Dr. Keith Baar), and a 60-second morning readiness check turns your body into a tireless, injury-proof Hung Gar chassis."
             }
           ]
         },
@@ -96860,7 +97163,7 @@
           "isSubtitle": false,
           "runs": [
             {
-              "text": "🔬 SCIENTIST TRIBUTE · Drs. Keith Baar (UC Davis), William Kraemer & Timothy Noakes — Who they are: Dr. Keith Baar (Molecular Exercise Physiology, UC Davis) discovered the 5–10 minute tenocyte saturation cap and pre-loading gelatin/Vitamin C tendon synthesis protocol; Dr. William Kraemer (Ohio State) pioneered resistance-training endocrinology and anti-sarcopenic fast-twitch preservation; Dr. Timothy Noakes (University of Cape Town) mapped endurance fatigue ("
+              "text": "🔬 SCIENTIST TRIBUTE · Drs. Keith Baar (UC Davis), William Kraemer & Timothy Noakes — Who they are: Dr. Keith Baar (Molecular Exercise Physiology, UC Davis) discovered the <= 10–minute isometric saturation ceiling & viscoelastic stress-relaxation, explored alongside gelatin/Vitamin C connective-tissue nutrition; Dr. William Kraemer (Ohio State) pioneered resistance-training endocrinology and anti-sarcopenic fast-twitch preservation; Dr. Timothy Noakes (University of Cape Town) mapped endurance fatigue ("
             },
             {
               "text": "Central Governor",
@@ -97152,46 +97455,33 @@
               "level": 0,
               "runs": [
                 {
-                  "text": "Dr. Keith Baar's Pre-Loading Collagen Protocol (For Tendons & Finger Pulleys):",
+                  "text": "Dr. Keith Baar's <= 600s Tendon Loading & Protein Support (Optional Adults 18+ Collagen Note):",
                   "bold": true
                 },
                 {
-                  "text": " Because tendons and ligaments have very low direct blood flow ("
+                  "text": " Mechanical tension inside the brief "
                 },
                 {
-                  "text": "hypovascular",
+                  "text": "<= 10-minute (",
+                  "bold": true
+                },
+                {
+                  "text": "<= 600s",
+                  "bold": true
+                },
+                {
+                  "text": ")",
+                  "bold": true
+                },
+                {
+                  "text": " isometric ceiling ("
+                },
+                {
+                  "text": "NS-35A",
                   "italic": true
                 },
                 {
-                  "text": "), eating protein "
-                },
-                {
-                  "text": "after",
-                  "italic": true
-                },
-                {
-                  "text": " class delivers far fewer amino acids directly into tendon cores. Instead, Dr. Baar's clinical trials proved that ingesting "
-                },
-                {
-                  "text": "15 grams of hydrolyzed collagen or gelatin + ~50 mg of Vitamin C",
-                  "bold": true
-                },
-                {
-                  "text": " (such as orange juice, berries, or bell pepper) "
-                },
-                {
-                  "text": "30–60 minutes BEFORE",
-                  "bold": true
-                },
-                {
-                  "text": " a brief "
-                },
-                {
-                  "text": "5–10 minute",
-                  "bold": true
-                },
-                {
-                  "text": " isometric/tendon bout (NS-35A wall presses, "
+                  "text": " wall presses, "
                 },
                 {
                   "text": "Tiger Claw",
@@ -97205,21 +97495,117 @@
                   "italic": true
                 },
                 {
-                  "text": " holds) uses mechanical loading as a convective fluid pump—driving glycine, proline, and hydroxyproline straight into strained tendon matrices and "
+                  "text": " holds) paired with "
                 },
                 {
-                  "text": "doubling PINP collagen synthesis markers",
+                  "text": "adequate total daily whole-food complete protein (",
                   "bold": true
                 },
                 {
-                  "text": ". "
+                  "text": "1.6–2.0 g/kg/day",
+                  "bold": true
                 },
                 {
-                  "text": "(Youth <18 athletes use food-first whole-protein meals + Vitamin C-rich fruit/citrus rather than adult collagen supplement stacks.)",
-                  "italic": true
+                  "text": ")",
+                  "bold": true
                 },
                 {
-                  "text": " Always respect the "
+                  "text": " is the primary driver of tendon and finger-pulley adaptation. In lab crossover research, "
+                },
+                {
+                  "text": "Shaw et al. (2017)",
+                  "bold": true
+                },
+                {
+                  "text": " showed ingesting "
+                },
+                {
+                  "text": "15 g of gelatin + ~50 mg of Vitamin C",
+                  "bold": true
+                },
+                {
+                  "text": " (such as citrus, berries, or bell pepper) "
+                },
+                {
+                  "text": "30–60 minutes BEFORE",
+                  "bold": true
+                },
+                {
+                  "text": " brief jumping raised systemic serum "
+                },
+                {
+                  "text": "PINP",
+                  "bold": true
+                },
+                {
+                  "text": " collagen-synthesis markers and engineered-ligament strength; however, newer Maastricht stable-isotope RCTs ("
+                },
+                {
+                  "text": "Aussieker et al., 2023–2025",
+                  "bold": true
+                },
+                {
+                  "text": ") proved isolated collagen ("
+                },
+                {
+                  "text": "15–30 g"
+                },
+                {
+                  "text": ") does "
+                },
+                {
+                  "text": "not",
+                  "bold": true
+                },
+                {
+                  "text": " raise direct muscle connective protein synthesis ("
+                },
+                {
+                  "text": "MCPS"
+                },
+                {
+                  "text": ") over placebo, whereas complete whole-food protein (or "
+                },
+                {
+                  "text": "25 g whey + 5 g collagen",
+                  "bold": true
+                },
+                {
+                  "text": " tested in adults) prevents post-exercise plasma glycine drops. Frame any pre-bout gelatin/collagen + Vitamin C strictly as an "
+                },
+                {
+                  "text": "optional Adults (",
+                  "bold": true
+                },
+                {
+                  "text": "18+",
+                  "bold": true
+                },
+                {
+                  "text": ")",
+                  "bold": true
+                },
+                {
+                  "text": " dietary note, with "
+                },
+                {
+                  "text": "0",
+                  "bold": true
+                },
+                {
+                  "text": " supplement prescriptions for youth (",
+                  "bold": true
+                },
+                {
+                  "text": "<18",
+                  "bold": true
+                },
+                {
+                  "text": ")",
+                  "bold": true
+                },
+                {
+                  "text": " (who rely strictly on food-first whole-protein meals and Vitamin C-rich produce). Always respect the "
                 },
                 {
                   "text": "6-hour tenocyte refractory window",
@@ -97796,18 +98182,112 @@
               "level": 0,
               "runs": [
                 {
-                  "text": "Pre-Load Collagen Only Around Short Tendon Bouts:",
+                  "text": "Keep <= 600s Loading & Complete Whole-Food Protein Primary:",
                   "bold": true
                 },
                 {
-                  "text": " Remind adult students with nagging forearm or patellar tendon stiffness that Baar's 15g collagen + Vitamin C works only when paired 30–60 min "
+                  "text": " Remind students that "
+                },
+                {
+                  "text": "<= 10-minute (",
+                  "bold": true
+                },
+                {
+                  "text": "<= 600s",
+                  "bold": true
+                },
+                {
+                  "text": ")",
+                  "bold": true
+                },
+                {
+                  "text": " controlled isometric loading ("
+                },
+                {
+                  "text": "NS-35A / NS-03",
+                  "italic": true
+                },
+                {
+                  "text": ") and adequate daily whole-food protein drive tendon adaptation; while isolated collagen failed to raise direct "
+                },
+                {
+                  "text": "MCPS"
+                },
+                {
+                  "text": " in "
+                },
+                {
+                  "text": "Aussieker et al. (2023–2025)",
+                  "bold": true
+                },
+                {
+                  "text": " RCTs (unlike serum "
+                },
+                {
+                  "text": "PINP"
+                },
+                {
+                  "text": " rises in "
+                },
+                {
+                  "text": "Shaw et al., 2017",
+                  "bold": true
+                },
+                {
+                  "text": "), any optional "
+                },
+                {
+                  "text": "Adults (",
+                  "bold": true
+                },
+                {
+                  "text": "18+",
+                  "bold": true
+                },
+                {
+                  "text": ")",
+                  "bold": true
+                },
+                {
+                  "text": " gelatin/collagen + Vitamin C or "
+                },
+                {
+                  "text": "25g whey + 5g collagen"
+                },
+                {
+                  "text": " note belongs strictly "
+                },
+                {
+                  "text": "30–60"
+                },
+                {
+                  "text": " min "
                 },
                 {
                   "text": "before",
                   "italic": true
                 },
                 {
-                  "text": " brief (5–10 min) controlled isometric loading—not chugged passively on the couch."
+                  "text": " brief loading—never chugged passively, and with "
+                },
+                {
+                  "text": "0",
+                  "bold": true
+                },
+                {
+                  "text": " supplement prescriptions for ",
+                  "bold": true
+                },
+                {
+                  "text": "<18",
+                  "bold": true
+                },
+                {
+                  "text": " youth",
+                  "bold": true
+                },
+                {
+                  "text": "."
                 }
               ]
             }
@@ -97859,7 +98339,78 @@
                   "bold": true
                 },
                 {
-                  "text": " Do I understand why 15g collagen + 50mg Vitamin C 30–60 min before brief isometric holds doubles tendon synthesis—and why 18–24 oz morning electrolytes, 90%+ whole foods, and 2–3h pre-bed fluid tapering protect sleep and recovery? "
+                  "text": " Do I understand why "
+                },
+                {
+                  "text": "<= 600s",
+                  "bold": true
+                },
+                {
+                  "text": " (",
+                  "bold": true
+                },
+                {
+                  "text": "<= 10m",
+                  "bold": true
+                },
+                {
+                  "text": ") mechanical loading + daily whole-food complete protein",
+                  "bold": true
+                },
+                {
+                  "text": " are primary (and why "
+                },
+                {
+                  "text": "Shaw et al., 2017",
+                  "bold": true
+                },
+                {
+                  "text": " serum "
+                },
+                {
+                  "text": "PINP"
+                },
+                {
+                  "text": " findings sit alongside "
+                },
+                {
+                  "text": "Aussieker et al., 2023–2025",
+                  "bold": true
+                },
+                {
+                  "text": " null "
+                },
+                {
+                  "text": "MCPS"
+                },
+                {
+                  "text": " RCTs, making pre-bout gelatin/collagen strictly an "
+                },
+                {
+                  "text": "Adults 18+",
+                  "bold": true
+                },
+                {
+                  "text": " optional note with "
+                },
+                {
+                  "text": "0",
+                  "bold": true
+                },
+                {
+                  "text": " ",
+                  "bold": true
+                },
+                {
+                  "text": "<18",
+                  "bold": true
+                },
+                {
+                  "text": " supplement prescriptions",
+                  "bold": true
+                },
+                {
+                  "text": ")—and why 18–24 oz morning electrolytes, 90%+ whole foods, and 2–3h pre-bed fluid tapering protect sleep and recovery? "
                 },
                 {
                   "text": "(Yes / Not Yet)",
