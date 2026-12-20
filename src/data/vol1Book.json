@@ -89829,22 +89829,10 @@
                       "text": ">= 48h"
                     },
                     {
-                      "text": " spacing), max "
+                      "text": " spacing), "
                     },
                     {
-                      "text": "1x/day (",
-                      "bold": true
-                    },
-                    {
-                      "text": "3–5x/wk",
-                      "bold": true
-                    },
-                    {
-                      "text": ")",
-                      "bold": true
-                    },
-                    {
-                      "text": " at advanced tiers."
+                      "text": "max 1x/day (<= 3x/wk per bone group, >= 48h spacing) at advanced tiers."
                     }
                   ]
                 }
