@@ -57,6 +57,10 @@ export default async function HomePage() {
           multi-track spiral progression, and 5-Gate mastery checkpoints.
         </p>
 
+        <p className="mt-3 text-xs font-medium tracking-wide text-sumi-muted">
+          Live Portal: Vol 1 No Sash &amp; White Sash &middot; Blue Sash 18+ locked
+        </p>
+
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <Link href="/login" className="qmma-btn-primary">
             Sign In to Training Portal

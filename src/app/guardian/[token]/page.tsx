@@ -1,24 +1,24 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { CheckCircle2, ShieldCheck } from 'lucide-react';
 import { ALL_WAIVERS_MASK, QMMA_WAIVER_BUNDLE } from '@/lib/waivers';
 
 interface ConsentData {
-  id: string;
-  guardian_name: string;
-  guardian_email: string;
+  guardian_name?: string | null;
+  guardian_email?: string | null;
   allow_cohort_feed: boolean;
   allow_challenge_mode: boolean;
   signed_at: string | null;
   shifu_override_verified: boolean;
   minor?: {
-    display_name: string;
-    weekly_streak_count: number;
-    weekly_target_sessions: number;
+    display_name?: string | null;
+    weekly_streak_count?: number;
+    weekly_target_sessions?: number;
     account_status: string;
-  };
+  } | null;
 }
 
 export default function GuardianPortalPage() {
@@ -93,13 +93,26 @@ export default function GuardianPortalPage() {
 
   if (errorMsg && !consent) {
     return (
-      <div className="min-h-screen bg-xuan p-10">
-        <div className="qmma-card mx-auto max-w-md p-6 text-center text-sm text-cinnabar">
-          {errorMsg}
+      <div className="min-h-screen bg-xuan p-10 text-sumi">
+        <div className="qmma-card mx-auto max-w-md space-y-3 p-6 text-center">
+          <p className="text-sm font-semibold text-cinnabar">{errorMsg}</p>
+          <p className="text-xs leading-relaxed text-sumi-muted">
+            Guardian consent links expire after 14 days or become single-use once verified. If
+            this link is expired or missing, ask your student or Shifu to send a fresh Guardian
+            Portal link (or complete offline guardian verification with Shifu).
+          </p>
+          <Link href="/login" className="qmma-btn-secondary inline-flex text-xs">
+            Go to Student Sign-In
+          </Link>
         </div>
       </div>
     );
   }
+
+  const hasGuardianDetails = Boolean(consent?.minor?.display_name || consent?.guardian_name);
+  const hasMinorMetrics =
+    typeof consent?.minor?.weekly_target_sessions === 'number' &&
+    typeof consent?.minor?.weekly_streak_count === 'number';
 
   return (
     <div className="min-h-screen bg-xuan px-4 py-10 text-sumi">
@@ -109,29 +122,41 @@ export default function GuardianPortalPage() {
             <ShieldCheck className="h-7 w-7 text-jade" />
             <div>
               <h1 className="font-serif text-2xl font-bold">QMMA Parent / Guardian Consent Portal</h1>
-              <p className="text-xs text-sumi-muted">
-                Student: <strong>{consent?.minor?.display_name ?? 'Minor Student'}</strong> • Guardian:{' '}
-                {consent?.guardian_name}
-              </p>
+              {hasGuardianDetails ? (
+                <p className="text-xs text-sumi-muted">
+                  Student: <strong>{consent?.minor?.display_name ?? 'Minor Student'}</strong>
+                  {consent?.guardian_name ? <> • Guardian: {consent.guardian_name}</> : null}
+                </p>
+              ) : (
+                <p className="text-xs text-sumi-muted">
+                  Verification complete — personal details are redacted on this confirmation view.
+                </p>
+              )}
             </div>
           </div>
 
-          {consent?.minor && (
-            <div className="mt-4 grid grid-cols-3 gap-3 rounded-lg bg-xuan p-3 text-center text-xs">
-              <div>
-                <p className="text-sumi-muted">Status</p>
+          {consent?.minor &&
+            (hasMinorMetrics ? (
+              <div className="mt-4 grid grid-cols-3 gap-3 rounded-lg bg-xuan p-3 text-center text-xs">
+                <div>
+                  <p className="text-sumi-muted">Status</p>
+                  <p className="font-semibold">{consent.minor.account_status}</p>
+                </div>
+                <div>
+                  <p className="text-sumi-muted">Weekly Goal</p>
+                  <p className="font-semibold">{consent.minor.weekly_target_sessions}x / wk</p>
+                </div>
+                <div>
+                  <p className="text-sumi-muted">Current Streak</p>
+                  <p className="font-semibold">{consent.minor.weekly_streak_count} wks</p>
+                </div>
+              </div>
+            ) : (
+              <div className="mt-4 rounded-lg bg-xuan p-3 text-center text-xs">
+                <p className="text-sumi-muted">Account Status</p>
                 <p className="font-semibold">{consent.minor.account_status}</p>
               </div>
-              <div>
-                <p className="text-sumi-muted">Weekly Goal</p>
-                <p className="font-semibold">{consent.minor.weekly_target_sessions}x / wk</p>
-              </div>
-              <div>
-                <p className="text-sumi-muted">Current Streak</p>
-                <p className="font-semibold">{consent.minor.weekly_streak_count} wks</p>
-              </div>
-            </div>
-          )}
+            ))}
         </div>
 
         {done ? (

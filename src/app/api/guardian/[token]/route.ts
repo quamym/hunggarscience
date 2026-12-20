@@ -3,11 +3,29 @@ import { z } from 'zod';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { auditLog, hashClientIp, sha256Hex } from '@/lib/guards';
 import {
+  buildGuardianConsentPublicPayload,
   buildGuardianConsentUserUpdate,
   evaluateGuardianTokenAccess,
   type GuardianTargetUserRecord,
 } from '@/lib/studentAccessCore';
 import { ALL_WAIVERS_MASK, CURRENT_WAIVER_VERSION } from '@/lib/waivers';
+
+const GUARDIAN_RESPONSE_HEADERS = {
+  'Cache-Control': 'no-store, max-age=0',
+  Pragma: 'no-cache',
+  'Referrer-Policy': 'no-referrer',
+  'X-Robots-Tag': 'noindex, nofollow',
+} as const;
+
+function guardianJson(body: unknown, init?: ResponseInit): NextResponse {
+  return NextResponse.json(body, {
+    ...init,
+    headers: {
+      ...GUARDIAN_RESPONSE_HEADERS,
+      ...(init?.headers ?? {}),
+    },
+  });
+}
 
 const guardianSignSchema = z.object({
   typed_legal_name: z.string().trim().min(2).max(120),
@@ -30,7 +48,6 @@ export async function GET(
     .from('guardian_consents')
     .select(
       `
-      id,
       guardian_name,
       guardian_email,
       token_expires_at,
@@ -39,7 +56,6 @@ export async function GET(
       signed_at,
       shifu_override_verified,
       users!guardian_consents_minor_user_id_fkey (
-        id,
         display_name,
         weekly_streak_count,
         weekly_target_sessions,
@@ -51,28 +67,19 @@ export async function GET(
     .maybeSingle();
 
   if (!consent) {
-    return NextResponse.json({ error: 'Invalid guardian portal token' }, { status: 404 });
+    return guardianJson({ error: 'Invalid guardian portal token' }, { status: 404 });
   }
 
   const getAccess = evaluateGuardianTokenAccess(consent, 'GET');
   if (!getAccess.ok) {
-    return NextResponse.json(
+    return guardianJson(
       { error: getAccess.error, code: getAccess.code },
       { status: getAccess.status }
     );
   }
 
-  return NextResponse.json({
-    consent: {
-      id: consent.id,
-      guardian_name: consent.guardian_name,
-      guardian_email: consent.guardian_email,
-      allow_cohort_feed: consent.allow_cohort_feed,
-      allow_challenge_mode: consent.allow_challenge_mode,
-      signed_at: consent.signed_at,
-      shifu_override_verified: consent.shifu_override_verified,
-      minor: consent.users,
-    },
+  return guardianJson({
+    consent: buildGuardianConsentPublicPayload(consent),
   });
 }
 
@@ -86,7 +93,7 @@ export async function POST(
     const parsed = guardianSignSchema.safeParse(body);
 
     if (!parsed.success) {
-      return NextResponse.json(
+      return guardianJson(
         { error: 'Validation failed', details: parsed.error.flatten() },
         { status: 400 }
       );
@@ -102,12 +109,12 @@ export async function POST(
       .maybeSingle();
 
     if (!consent) {
-      return NextResponse.json({ error: 'Invalid guardian portal token' }, { status: 404 });
+      return guardianJson({ error: 'Invalid guardian portal token' }, { status: 404 });
     }
 
     const postAccess = evaluateGuardianTokenAccess(consent, 'POST');
     if (!postAccess.ok) {
-      return NextResponse.json(
+      return guardianJson(
         { error: postAccess.error, code: postAccess.code },
         { status: postAccess.status }
       );
@@ -122,13 +129,13 @@ export async function POST(
       .maybeSingle<GuardianTargetUserRecord & { id: string }>();
 
     if (minorFetchErr) {
-      return NextResponse.json({ error: minorFetchErr.message }, { status: 500 });
+      return guardianJson({ error: minorFetchErr.message }, { status: 500 });
     }
     if (!minorUser) {
-      return NextResponse.json({ error: 'Student account not found' }, { status: 404 });
+      return guardianJson({ error: 'Student account not found' }, { status: 404 });
     }
     if (minorUser.account_status === 'SUSPENDED') {
-      return NextResponse.json(
+      return guardianJson(
         { error: 'Student account is suspended', code: 'SUSPENDED' },
         { status: 403 }
       );
@@ -154,10 +161,10 @@ export async function POST(
       .maybeSingle();
 
     if (consentUpdateErr) {
-      return NextResponse.json({ error: consentUpdateErr.message }, { status: 500 });
+      return guardianJson({ error: consentUpdateErr.message }, { status: 500 });
     }
     if (!claimedConsent) {
-      return NextResponse.json(
+      return guardianJson(
         {
           error: 'Guardian consent has already been verified for this portal link.',
           code: 'CONSENT_ALREADY_RECORDED',
@@ -177,7 +184,7 @@ export async function POST(
       user_agent: userAgent,
     });
     if (waiverErr) {
-      return NextResponse.json({ error: waiverErr.message }, { status: 500 });
+      return guardianJson({ error: waiverErr.message }, { status: 500 });
     }
 
     const userUpdatePayload = buildGuardianConsentUserUpdate(minorUser, {
@@ -190,7 +197,7 @@ export async function POST(
       .update(userUpdatePayload)
       .eq('id', consent.minor_user_id);
     if (userUpdateErr) {
-      return NextResponse.json({ error: userUpdateErr.message }, { status: 500 });
+      return guardianJson({ error: userUpdateErr.message }, { status: 500 });
     }
 
     await auditLog({
@@ -205,7 +212,7 @@ export async function POST(
       },
     });
 
-    return NextResponse.json({
+    return guardianJson({
       ok: true,
       signedAt: nowIso,
       allowCohortFeed: parsed.data.allow_cohort_feed,
@@ -213,6 +220,6 @@ export async function POST(
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Unexpected server error';
-    return NextResponse.json({ error: message }, { status: 500 });
+    return guardianJson({ error: message }, { status: 500 });
   }
 }

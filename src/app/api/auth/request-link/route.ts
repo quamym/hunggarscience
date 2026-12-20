@@ -1,14 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import {
+  AUTH_LINK_AUDIT_ACTIONS,
+  AUTH_LINK_WINDOW_MS,
   buildFirstPartyAuthCallbackUrl,
+  evaluateAuthLinkRateLimit,
   normalizeEmail,
   resolveCallbackOtpType,
   sanitizeNextPath,
+  type AuthLinkAuditEvent,
 } from '@/lib/authFlowCore';
 import { sendMagicLinkEmail, sendPasswordResetEmail } from '@/lib/email';
 import { normalizeAppUrl } from '@/lib/emailTemplates';
-import { auditLog } from '@/lib/guards';
+import { auditLog, hashClientIp, sha256Hex } from '@/lib/guards';
 import { isPendingInviteRow, type PendingInviteCandidate } from '@/lib/inviteBatchCore';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 
@@ -50,6 +54,61 @@ export async function POST(req: NextRequest) {
         : sanitizeNextPath(parsed.data.next, '/app/today');
 
     const admin = getSupabaseAdmin();
+    const clientIp =
+      req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+      req.headers.get('x-real-ip')?.trim() ||
+      'unknown';
+    const ipHash = hashClientIp(clientIp);
+    const emailHash = sha256Hex(normalizedEmail);
+
+    const windowStartIso = new Date(Date.now() - AUTH_LINK_WINDOW_MS).toISOString();
+    const { data: recentEvents, error: rateQueryError } = await admin
+      .from('audit_logs')
+      .select('action, created_at, metadata')
+      .in('action', [...AUTH_LINK_AUDIT_ACTIONS])
+      .gte('created_at', windowStartIso)
+      .order('created_at', { ascending: false })
+      .limit(250);
+
+    if (rateQueryError) {
+      console.error('[auth/request-link] rate-limit audit query failed:', rateQueryError.message);
+    }
+
+    const rateLimit = evaluateAuthLinkRateLimit({
+      events: (recentEvents ?? []) as AuthLinkAuditEvent[],
+      ipHash,
+      emailHash,
+    });
+
+    if (!rateLimit.allowed) {
+      if (rateLimit.kind === 'ip_burst') {
+        return NextResponse.json(
+          {
+            error:
+              'Too many sign-in link requests from this network. Please wait a few minutes and try again.',
+          },
+          {
+            status: 429,
+            headers: {
+              'Retry-After': String(rateLimit.retryAfterSeconds),
+            },
+          }
+        );
+      }
+      return NextResponse.json({ ok: true, message: genericMessage });
+    }
+
+    await auditLog({
+      actorId: null,
+      action: 'AUTH_LINK_ATTEMPT',
+      targetTable: 'auth_links',
+      targetId: null,
+      metadata: {
+        ip_hash: ipHash,
+        email_hash: emailHash,
+        mode,
+      },
+    });
 
     const { data: existingUser } = await admin
       .from('users')
@@ -140,6 +199,8 @@ export async function POST(req: NextRequest) {
       targetId: targetUserId ?? pendingInviteId,
       metadata: {
         email: normalizedEmail,
+        email_hash: emailHash,
+        ip_hash: ipHash,
         source: 'self_service',
       },
     });

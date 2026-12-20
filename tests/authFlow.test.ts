@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import {
   buildFirstPartyAuthCallbackUrl,
   classifyAuthProviders,
+  evaluateAuthLinkRateLimit,
   extractSupabaseUserProviders,
   formatAuthProviderLabel,
   isAllowedAuthOtpType,
@@ -14,6 +15,7 @@ import {
   normalizeEmail,
   resolveCallbackOtpType,
   sanitizeNextPath,
+  type AuthLinkAuditEvent,
 } from '../src/lib/authFlowCore.ts';
 import {
   buildMagicLinkEmailPayload,
@@ -190,6 +192,142 @@ test('Magic Link and Password Reset email templates escape HTML and include bran
   assert.match(reset.html, /token_hash=def&amp;type=recovery/);
 });
 
+test('evaluateAuthLinkRateLimit enforces 15m IP bursts and 60s / 15m per-email SENT cooldowns', () => {
+  const nowMs = Date.parse('2026-12-20T01:00:00.000Z');
+  const isoAgo = (sec: number) => new Date(nowMs - sec * 1000).toISOString();
+  const ipHash = 'ip-hash-1';
+  const emailHash = 'email-hash-1';
+
+  // Empty history or 9 IP attempts allowed
+  assert.deepEqual(evaluateAuthLinkRateLimit({ events: [], ipHash, emailHash, nowMs }), {
+    allowed: true,
+  });
+
+  const nineIpEvents: AuthLinkAuditEvent[] = Array.from({ length: 9 }, (_, i) => ({
+    action: 'AUTH_LINK_ATTEMPT',
+    created_at: isoAgo(60 + i * 30),
+    metadata: { ip_hash: ipHash, email_hash: `other-${i}` },
+  }));
+  assert.deepEqual(
+    evaluateAuthLinkRateLimit({ events: nineIpEvents, ipHash, emailHash, nowMs }),
+    { allowed: true }
+  );
+
+  // 10th IP event in 15m triggers ip_burst with retryAfterSeconds derived from oldest blocking event
+  const tenIpEvents: AuthLinkAuditEvent[] = [
+    ...nineIpEvents,
+    {
+      action: 'AUTH_MAGIC_LINK_SENT',
+      created_at: isoAgo(600), // 10 min ago -> unlocks in 300s
+      metadata: { ip_hash: ipHash, email_hash: 'other-email' },
+    },
+  ];
+  assert.deepEqual(
+    evaluateAuthLinkRateLimit({ events: tenIpEvents, ipHash, emailHash, nowMs }),
+    { allowed: false, kind: 'ip_burst', retryAfterSeconds: 300 }
+  );
+
+  // Stale (>15m) events and unrelated IPs do not trigger ip_burst
+  const staleAndOtherIp: AuthLinkAuditEvent[] = [
+    ...nineIpEvents,
+    {
+      action: 'AUTH_LINK_ATTEMPT',
+      created_at: isoAgo(15 * 60 + 5),
+      metadata: { ip_hash: ipHash, email_hash: 'other-stale' },
+    },
+    {
+      action: 'AUTH_LINK_ATTEMPT',
+      created_at: isoAgo(30),
+      metadata: { ip_hash: 'different-ip', email_hash: 'other-ip' },
+    },
+  ];
+  assert.deepEqual(
+    evaluateAuthLinkRateLimit({ events: staleAndOtherIp, ipHash, emailHash, nowMs }),
+    { allowed: true }
+  );
+
+  // AUTH_LINK_ATTEMPT alone does NOT trigger email_cooldown; SENT within 60s DOES
+  assert.deepEqual(
+    evaluateAuthLinkRateLimit({
+      events: [
+        {
+          action: 'AUTH_LINK_ATTEMPT',
+          created_at: isoAgo(10),
+          metadata: { ip_hash: ipHash, email_hash: emailHash },
+        },
+      ],
+      ipHash,
+      emailHash,
+      nowMs,
+    }),
+    { allowed: true }
+  );
+
+  assert.deepEqual(
+    evaluateAuthLinkRateLimit({
+      events: [
+        {
+          action: 'AUTH_MAGIC_LINK_SENT',
+          created_at: isoAgo(15),
+          metadata: { ip_hash: 'other-ip', email_hash: emailHash },
+        },
+      ],
+      ipHash,
+      emailHash,
+      nowMs,
+    }),
+    { allowed: false, kind: 'email_cooldown', retryAfterSeconds: 45 }
+  );
+
+  // 2 SENT >60s ago allowed; 3 SENT in 15m triggers email_cooldown until oldest of 3 exits 15m window
+  assert.deepEqual(
+    evaluateAuthLinkRateLimit({
+      events: [
+        {
+          action: 'AUTH_MAGIC_LINK_SENT',
+          created_at: isoAgo(120),
+          metadata: { ip_hash: 'ip-a', email_hash: emailHash },
+        },
+        {
+          action: 'AUTH_RECOVERY_LINK_SENT',
+          created_at: isoAgo(300),
+          metadata: { ip_hash: 'ip-b', email_hash: emailHash },
+        },
+      ],
+      ipHash,
+      emailHash,
+      nowMs,
+    }),
+    { allowed: true }
+  );
+
+  assert.deepEqual(
+    evaluateAuthLinkRateLimit({
+      events: [
+        {
+          action: 'AUTH_MAGIC_LINK_SENT',
+          created_at: isoAgo(120),
+          metadata: { ip_hash: 'ip-a', email_hash: emailHash },
+        },
+        {
+          action: 'AUTH_RECOVERY_LINK_SENT',
+          created_at: isoAgo(300),
+          metadata: { ip_hash: 'ip-b', email_hash: emailHash },
+        },
+        {
+          action: 'AUTH_MAGIC_LINK_SENT',
+          created_at: isoAgo(720), // 12m ago -> 180s until 15m window clears
+          metadata: { ip_hash: 'ip-c', email_hash: emailHash },
+        },
+      ],
+      ipHash,
+      emailHash,
+      nowMs,
+    }),
+    { allowed: false, kind: 'email_cooldown', retryAfterSeconds: 180 }
+  );
+});
+
 test('Option A auth routes, middleware, UI pages, and Shifu admin console wire all required guards and pass SOP-08 airgap', () => {
   const filesToCheck = [
     'src/lib/authFlowCore.ts',
@@ -225,6 +363,8 @@ test('Option A auth routes, middleware, UI pages, and Shifu admin console wire a
   assert.match(loginSrc, /mapAuthErrorMessage/);
   assert.match(loginSrc, /isDuplicateSignUpWithoutIdentity/);
   assert.match(loginSrc, /\/api\/auth\/request-link/);
+  assert.match(loginSrc, /New Student or Parent\?/);
+  assert.match(loginSrc, /bg-xuan-card/);
 
   const callbackSrc = contents.get('src/app/auth/callback/route.ts')!;
   assert.match(callbackSrc, /verifyOtp/);
@@ -238,6 +378,14 @@ test('Option A auth routes, middleware, UI pages, and Shifu admin console wire a
   assert.match(updatePasswordSrc, /Continue with Personal Google/);
 
   const requestLinkSrc = contents.get('src/app/api/auth/request-link/route.ts')!;
+  assert.match(requestLinkSrc, /evaluateAuthLinkRateLimit/);
+  assert.match(requestLinkSrc, /hashClientIp/);
+  assert.match(requestLinkSrc, /sha256Hex/);
+  assert.match(requestLinkSrc, /AUTH_LINK_ATTEMPT/);
+  assert.match(requestLinkSrc, /status:\s*429/);
+  assert.match(requestLinkSrc, /Retry-After/);
+  assert.match(requestLinkSrc, /ip_hash/);
+  assert.match(requestLinkSrc, /email_hash/);
   assert.match(requestLinkSrc, /SUSPENDED/);
   assert.match(requestLinkSrc, /isPendingInviteRow/);
   assert.match(requestLinkSrc, /generateLink/);

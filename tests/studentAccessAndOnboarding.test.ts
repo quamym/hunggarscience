@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  buildGuardianConsentPublicPayload,
   buildGuardianConsentUserUpdate,
   evaluateGuardianTokenAccess,
   resolveAuthCallbackDecision,
@@ -107,6 +108,67 @@ test('evaluateGuardianTokenAccess enforces token_expires_at unconditionally and 
     ).ok,
     true
   );
+});
+
+test('buildGuardianConsentPublicPayload omits internal IDs pre-sign and redacts PII post-sign/override', () => {
+  const rawRecord = {
+    id: 'consent-uuid-secret',
+    guardian_name: 'Pat Guardian',
+    guardian_email: 'guardian@example.com',
+    allow_cohort_feed: false,
+    allow_challenge_mode: true,
+    signed_at: null,
+    shifu_override_verified: false,
+    users: {
+      id: 'minor-uuid-secret',
+      display_name: 'Minor Student',
+      weekly_streak_count: 4,
+      weekly_target_sessions: 3,
+      account_status: 'GUARDIAN_PENDING',
+    },
+  };
+
+  const preSign = buildGuardianConsentPublicPayload(rawRecord);
+  assert.equal('id' in preSign, false);
+  assert.equal(preSign.guardian_name, 'Pat Guardian');
+  assert.equal(preSign.guardian_email, 'guardian@example.com');
+  assert.equal(preSign.allow_cohort_feed, false);
+  assert.equal(preSign.allow_challenge_mode, true);
+  assert.equal(preSign.signed_at, null);
+  assert.equal(preSign.shifu_override_verified, false);
+  assert.ok(preSign.minor);
+  assert.equal('id' in preSign.minor, false);
+  assert.deepEqual(preSign.minor, {
+    display_name: 'Minor Student',
+    weekly_streak_count: 4,
+    weekly_target_sessions: 3,
+    account_status: 'GUARDIAN_PENDING',
+  });
+
+  // Post-sign and Shifu-override MUST withhold guardian_name, guardian_email, minor.display_name, and all IDs
+  for (const variant of [
+    { signed_at: '2026-12-19T12:00:00.000Z', shifu_override_verified: false },
+    { signed_at: null, shifu_override_verified: true },
+  ]) {
+    const postSign = buildGuardianConsentPublicPayload({
+      ...rawRecord,
+      ...variant,
+      users: [{ ...rawRecord.users, account_status: 'ACTIVE' }],
+    });
+    assert.equal('id' in postSign, false);
+    assert.equal('guardian_name' in postSign, false);
+    assert.equal('guardian_email' in postSign, false);
+    assert.equal(postSign.signed_at, variant.signed_at);
+    assert.equal(postSign.shifu_override_verified, variant.shifu_override_verified);
+    assert.equal(postSign.allow_cohort_feed, false);
+    assert.equal(postSign.allow_challenge_mode, true);
+    assert.ok(postSign.minor);
+    assert.equal('id' in postSign.minor, false);
+    assert.equal('display_name' in postSign.minor, false);
+    assert.equal('weekly_streak_count' in postSign.minor, false);
+    assert.equal('weekly_target_sessions' in postSign.minor, false);
+    assert.deepEqual(postSign.minor, { account_status: 'ACTIVE' });
+  }
 });
 
 test('buildGuardianConsentUserUpdate only activates GUARDIAN_PENDING and preserves adult unlocks', () => {
@@ -342,6 +404,8 @@ test('Spec 1 & Spec 2 routes and pages wire shared guards and pass SOP-08 airgap
     'src/lib/weeklyTargetCore.ts',
     'src/app/api/onboarding/submit/route.ts',
     'src/app/api/guardian/[token]/route.ts',
+    'src/app/guardian/[token]/page.tsx',
+    'src/components/OnboardingWaiversClient.tsx',
     'src/app/api/settings/weekly-target/route.ts',
     'src/app/auth/callback/route.ts',
     'src/app/app/today/page.tsx',
@@ -352,6 +416,10 @@ test('Spec 1 & Spec 2 routes and pages wire shared guards and pass SOP-08 airgap
     'src/app/app/workout/[sessionId]/page.tsx',
     'src/app/app/welcome/page.tsx',
     'src/app/onboarding/waivers/page.tsx',
+    'src/app/not-found.tsx',
+    'src/app/layout.tsx',
+    'src/app/robots.ts',
+    'next.config.ts',
   ];
 
   for (const rel of files) {
@@ -374,7 +442,11 @@ test('Spec 1 & Spec 2 routes and pages wire shared guards and pass SOP-08 airgap
     'utf8'
   );
   assert.match(guardianSrc, /evaluateGuardianTokenAccess/);
+  assert.match(guardianSrc, /buildGuardianConsentPublicPayload/);
   assert.match(guardianSrc, /buildGuardianConsentUserUpdate/);
+  assert.match(guardianSrc, /no-store, max-age=0/);
+  assert.match(guardianSrc, /no-referrer/);
+  assert.match(guardianSrc, /noindex, nofollow/);
   assert.match(guardianSrc, /\.is\('signed_at',\s*null\)/);
   assert.doesNotMatch(guardianSrc, /!consent\.signed_at\s*&&/);
 

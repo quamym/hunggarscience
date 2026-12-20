@@ -234,3 +234,109 @@ export function formatAuthProviderLabel(kind: AuthProviderKind): string {
       return 'Pending Auth';
   }
 }
+
+export const AUTH_LINK_WINDOW_MS = 15 * 60 * 1000;
+export const AUTH_LINK_EMAIL_COOLDOWN_MS = 60 * 1000;
+export const AUTH_LINK_IP_BURST_LIMIT = 10;
+export const AUTH_LINK_EMAIL_WINDOW_LIMIT = 3;
+
+export const AUTH_LINK_AUDIT_ACTIONS = [
+  'AUTH_LINK_ATTEMPT',
+  'AUTH_MAGIC_LINK_SENT',
+  'AUTH_RECOVERY_LINK_SENT',
+] as const;
+
+const AUTH_LINK_SENT_ACTIONS = new Set<string>([
+  'AUTH_MAGIC_LINK_SENT',
+  'AUTH_RECOVERY_LINK_SENT',
+]);
+
+const AUTH_LINK_ALL_ACTIONS = new Set<string>(AUTH_LINK_AUDIT_ACTIONS);
+
+export interface AuthLinkAuditEvent {
+  action: string;
+  created_at: string;
+  metadata?: {
+    ip_hash?: unknown;
+    email_hash?: unknown;
+  } | null;
+}
+
+export type AuthLinkRateLimitResult =
+  | { allowed: true }
+  | {
+      allowed: false;
+      kind: 'ip_burst' | 'email_cooldown';
+      retryAfterSeconds: number;
+    };
+
+/**
+ * Evaluates zero-migration rate limits over recent `audit_logs` events:
+ * - Per-IP burst: >= 10 recent link events matching `ipHash` in 15 min -> `ip_burst`.
+ * - Per-email cooldown: >= 1 SENT event in 60s OR >= 3 SENT events in 15 min -> `email_cooldown`.
+ */
+export function evaluateAuthLinkRateLimit(params: {
+  events: readonly AuthLinkAuditEvent[];
+  ipHash: string;
+  emailHash: string;
+  nowMs?: number;
+}): AuthLinkRateLimitResult {
+  const nowMs = params.nowMs ?? Date.now();
+  const windowStartMs = nowMs - AUTH_LINK_WINDOW_MS;
+  const cooldownStartMs = nowMs - AUTH_LINK_EMAIL_COOLDOWN_MS;
+
+  const ipTimestamps: number[] = [];
+  const emailSentTimestamps: number[] = [];
+
+  for (const event of params.events) {
+    if (!AUTH_LINK_ALL_ACTIONS.has(event.action)) continue;
+    const ts = Date.parse(event.created_at);
+    if (!Number.isFinite(ts) || ts < windowStartMs) continue;
+
+    const meta = event.metadata;
+    if (meta && typeof meta.ip_hash === 'string' && meta.ip_hash === params.ipHash) {
+      ipTimestamps.push(ts);
+    }
+
+    if (
+      AUTH_LINK_SENT_ACTIONS.has(event.action) &&
+      meta &&
+      typeof meta.email_hash === 'string' &&
+      meta.email_hash === params.emailHash
+    ) {
+      emailSentTimestamps.push(ts);
+    }
+  }
+
+  if (ipTimestamps.length >= AUTH_LINK_IP_BURST_LIMIT) {
+    ipTimestamps.sort((a, b) => a - b);
+    const oldestBlockingTs = ipTimestamps[ipTimestamps.length - AUTH_LINK_IP_BURST_LIMIT];
+    const retryAfterSeconds = Math.max(
+      1,
+      Math.ceil((oldestBlockingTs + AUTH_LINK_WINDOW_MS - nowMs) / 1000)
+    );
+    return { allowed: false, kind: 'ip_burst', retryAfterSeconds };
+  }
+
+  if (emailSentTimestamps.length > 0) {
+    emailSentTimestamps.sort((a, b) => a - b);
+    const latestSentTs = emailSentTimestamps[emailSentTimestamps.length - 1];
+    const inCooldown = latestSentTs >= cooldownStartMs;
+    const inWindowBurst = emailSentTimestamps.length >= AUTH_LINK_EMAIL_WINDOW_LIMIT;
+
+    if (inCooldown || inWindowBurst) {
+      const cooldownUnlockMs = inCooldown ? latestSentTs + AUTH_LINK_EMAIL_COOLDOWN_MS : 0;
+      const windowUnlockMs = inWindowBurst
+        ? emailSentTimestamps[emailSentTimestamps.length - AUTH_LINK_EMAIL_WINDOW_LIMIT] +
+          AUTH_LINK_WINDOW_MS
+        : 0;
+      const retryAfterSeconds = Math.max(
+        1,
+        Math.ceil((Math.max(cooldownUnlockMs, windowUnlockMs) - nowMs) / 1000)
+      );
+      return { allowed: false, kind: 'email_cooldown', retryAfterSeconds };
+    }
+  }
+
+  return { allowed: true };
+}

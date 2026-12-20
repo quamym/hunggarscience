@@ -391,6 +391,54 @@ function LoginForm() {
           </div>
         )}
       </div>
+
+      <details className="mt-4 rounded-lg border border-inkborder bg-xuan/60 px-3.5 py-2.5 text-xs text-sumi-muted">
+        <summary className="cursor-pointer select-none font-semibold text-sumi">
+          New Student or Parent?
+        </summary>
+        <ul className="mt-2.5 space-y-2 leading-relaxed">
+          <li>
+            <strong className="text-sumi">Invited new students:</strong> Open your personal{' '}
+            <code className="rounded bg-white px-1 py-0.5 font-mono text-[11px] text-sumi">
+              /invite/...
+            </code>{' '}
+            email link first (or sign in above with the exact email Shifu invited).
+          </li>
+          <li>
+            <strong className="text-sumi">Returning students:</strong> Sign in with{' '}
+            <strong className="text-sumi">Continue with Personal Google</strong> or{' '}
+            <strong className="text-sumi">Email Me a 1-Click Sign-In Link</strong> above.
+          </li>
+          <li>
+            <strong className="text-sumi">Parents &amp; guardians:</strong> You do not need a
+            student login — use the private{' '}
+            <code className="rounded bg-white px-1 py-0.5 font-mono text-[11px] text-sumi">
+              /guardian/...
+            </code>{' '}
+            consent link emailed to you, or ask Shifu for a fresh link if yours expired.
+          </li>
+        </ul>
+      </details>
+    </div>
+  );
+}
+
+function LoginFallbackCard() {
+  return (
+    <div className="w-full max-w-md rounded-xl border border-inkborder bg-xuan-card p-6 shadow-sm sm:p-8">
+      <div className="mb-6 flex flex-col items-center text-center">
+        <img
+          src="/brand/tiger-crane-seal.png"
+          alt="QMMA Seal"
+          className="mb-3 h-16 w-16 rounded-full border border-inkborder"
+        />
+        <div className="h-6 w-48 animate-pulse rounded bg-inkborder/40" />
+        <div className="mt-2 h-4 w-64 animate-pulse rounded bg-inkborder/30" />
+      </div>
+      <div className="space-y-3">
+        <div className="h-12 w-full animate-pulse rounded-lg bg-inkborder/35" />
+        <div className="h-11 w-full animate-pulse rounded-lg bg-inkborder/25" />
+      </div>
     </div>
   );
 }
@@ -398,7 +446,7 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-xuan px-4 py-12">
-      <Suspense fallback={<div className="text-sm text-sumi-muted">Loading sign-in...</div>}>
+      <Suspense fallback={<LoginFallbackCard />}>
         <LoginForm />
       </Suspense>
     </div>

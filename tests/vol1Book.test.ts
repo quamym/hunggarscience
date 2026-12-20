@@ -36,7 +36,7 @@ test('vol1Book.json compiles all 41 sections with verified local WebP assets and
       if (blk.type === 'figure' && blk.src) {
         figureCount += 1;
         if (blk.bespokePlate) bespokeCount += 1;
-        const abs = path.join(ROOT, 'public', blk.src.replace(/^\//, ''));
+        const abs = path.join(ROOT, 'protected_media', blk.src.replace(/^\//, ''));
         assert.ok(fs.existsSync(abs), `Missing book figure file: ${abs}`);
         assert.ok(fs.statSync(abs).size > 100, `Empty book figure file: ${abs}`);
       }
@@ -59,7 +59,7 @@ test('vol1Book.json compiles all 41 sections with verified local WebP assets and
               for (const fig of para.figures ?? []) {
                 if (fig.src) {
                   figureCount += 1;
-                  const abs = path.join(ROOT, 'public', fig.src.replace(/^\//, ''));
+                  const abs = path.join(ROOT, 'protected_media', fig.src.replace(/^\//, ''));
                   assert.ok(fs.existsSync(abs), `Missing table figure file: ${abs}`);
                 }
               }

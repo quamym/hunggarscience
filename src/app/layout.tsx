@@ -6,14 +6,42 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const newsreader = Newsreader({ subsets: ['latin'], variable: '--font-newsreader' });
 const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
 
+const PORTAL_TITLE = 'QMMA Interactive Hung Gar Learning Center';
+const PORTAL_DESCRIPTION =
+  'Scientific Hung Gar Kung Fu training portal, dynamic workout builder, and progression tracker for Quam Mixed Martial Arts.';
+
 export const metadata: Metadata = {
-  title: 'QMMA Interactive Hung Gar Learning Center',
-  description:
-    'Scientific Hung Gar Kung Fu training portal, dynamic workout builder, and progression tracker for Quam Mixed Martial Arts.',
+  metadataBase: new URL('https://hunggarscience.com'),
+  title: PORTAL_TITLE,
+  description: PORTAL_DESCRIPTION,
   manifest: '/manifest.json',
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+  },
   icons: {
     icon: '/brand/tiger-crane-seal.png',
     apple: '/brand/hung-gar-crest.png',
+  },
+  openGraph: {
+    type: 'website',
+    url: 'https://hunggarscience.com',
+    siteName: 'QMMA Hung Gar Learning Center',
+    title: PORTAL_TITLE,
+    description: PORTAL_DESCRIPTION,
+    images: [
+      {
+        url: '/brand/hung-gar-crest.png',
+        alt: 'QMMA Hung Gar Crest',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: PORTAL_TITLE,
+    description: PORTAL_DESCRIPTION,
+    images: ['/brand/hung-gar-crest.png'],
   },
 };
 

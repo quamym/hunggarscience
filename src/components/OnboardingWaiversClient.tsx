@@ -96,6 +96,10 @@ function OnboardingForm({ initialWaitingGuardian }: { initialWaitingGuardian: bo
           Lessons, workouts, and Gate video uploads remain locked until they sign (or Shifu
           completes offline verification). Your uploads default strictly to Private 1:1.
         </p>
+        <p className="mt-3 rounded-lg border border-inkborder bg-xuan px-4 py-2.5 text-xs leading-relaxed text-sumi-muted">
+          If your parent/guardian cannot find the email or the Guardian Portal link is expired or
+          missing, ask Shifu for a fresh Guardian Portal link (or offline consent verification).
+        </p>
         <button
           type="button"
           onClick={() => window.location.reload()}

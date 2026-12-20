@@ -215,3 +215,76 @@ export function buildGuardianConsentUserUpdate(
     blue_sash_locked: minorUser.is_minor ? true : minorUser.blue_sash_locked,
   };
 }
+
+export interface GuardianConsentMinorSummary {
+  display_name?: string | null;
+  weekly_streak_count?: number | null;
+  weekly_target_sessions?: number | null;
+  account_status: string;
+}
+
+export interface GuardianConsentPublicInput {
+  guardian_name?: string | null;
+  guardian_email?: string | null;
+  allow_cohort_feed: boolean;
+  allow_challenge_mode: boolean;
+  signed_at: string | null;
+  shifu_override_verified: boolean;
+  users?: GuardianConsentMinorSummary | GuardianConsentMinorSummary[] | null;
+}
+
+export interface GuardianConsentPublicPayload {
+  guardian_name?: string | null;
+  guardian_email?: string | null;
+  allow_cohort_feed: boolean;
+  allow_challenge_mode: boolean;
+  signed_at: string | null;
+  shifu_override_verified: boolean;
+  minor: {
+    display_name?: string | null;
+    weekly_streak_count?: number;
+    weekly_target_sessions?: number;
+    account_status: string;
+  } | null;
+}
+
+/**
+ * Builds the public guardian portal GET payload without internal UUIDs (`id`).
+ * Once signed or verified by Shifu override, PII (`guardian_name`, `guardian_email`,
+ * `minor.display_name`) and streak/goal metadata are withheld, leaving verification
+ * status and `minor.account_status` only.
+ */
+export function buildGuardianConsentPublicPayload(
+  consent: GuardianConsentPublicInput
+): GuardianConsentPublicPayload {
+  const minor = Array.isArray(consent.users)
+    ? consent.users[0] ?? null
+    : consent.users ?? null;
+
+  if (consent.signed_at || consent.shifu_override_verified) {
+    return {
+      allow_cohort_feed: Boolean(consent.allow_cohort_feed),
+      allow_challenge_mode: Boolean(consent.allow_challenge_mode),
+      signed_at: consent.signed_at,
+      shifu_override_verified: Boolean(consent.shifu_override_verified),
+      minor: minor ? { account_status: minor.account_status } : null,
+    };
+  }
+
+  return {
+    guardian_name: consent.guardian_name ?? null,
+    guardian_email: consent.guardian_email ?? null,
+    allow_cohort_feed: Boolean(consent.allow_cohort_feed),
+    allow_challenge_mode: Boolean(consent.allow_challenge_mode),
+    signed_at: null,
+    shifu_override_verified: false,
+    minor: minor
+      ? {
+          display_name: minor.display_name ?? null,
+          weekly_streak_count: minor.weekly_streak_count ?? 0,
+          weekly_target_sessions: minor.weekly_target_sessions ?? 3,
+          account_status: minor.account_status,
+        }
+      : null,
+  };
+}

@@ -19,7 +19,7 @@ VOL1_DOC_ID = "1jqSHbMxaSA74I6tn8bd9Ac7HclUFc0kvhMkcRRh0v9U"
 GDOCS_BIN = "/google/bin/releases/gemini-agents-gdocs/gdocs"
 ROOT = Path(__file__).resolve().parent.parent
 OUT_JSON = ROOT / "src" / "data" / "vol1Book.json"
-BOOK_ASSETS_DIR = ROOT / "public" / "book" / "vol-1"
+BOOK_ASSETS_DIR = ROOT / "protected_media" / "book" / "vol-1"
 
 BESPOKE_PLATES: dict[str, dict[str, Any]] = {
     "t.4vn66in5mtzb": {
