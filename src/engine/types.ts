@@ -92,6 +92,12 @@ export interface WorkoutRequest {
   };
 }
 
+export interface TechniqueSubVariant {
+  id: string;
+  parentId: string;
+  title: string;
+}
+
 export interface DrillCatalogItem {
   techniqueId: string;
   trackId: TrackId;
@@ -118,6 +124,7 @@ export interface DrillCatalogItem {
   cantonesePhonetic?: string;
   hanzi?: string;
   authorities?: string[];
+  subVariants?: TechniqueSubVariant[];
 }
 
 export interface WorkoutBlock {

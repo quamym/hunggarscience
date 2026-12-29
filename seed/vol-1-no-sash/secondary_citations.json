@@ -1,0 +1,110 @@
+[
+  {
+    "surname": "Hick",
+    "domain": "Choice Reaction Time (Hick-Hyman Law)",
+    "linked_techniques": ["NS-02", "NS-08", "NS-14", "NS-17", "NS-21", "NS-29", "NS-30"],
+    "tier": "SECONDARY"
+  },
+  {
+    "surname": "Hyman",
+    "domain": "Choice Reaction Time (Hick-Hyman Law)",
+    "linked_techniques": ["NS-02", "NS-08", "NS-14", "NS-17", "NS-21", "NS-29", "NS-30"],
+    "tier": "SECONDARY"
+  },
+  {
+    "surname": "Feldman",
+    "domain": "Equilibrium-Point / Referent Control Hypothesis",
+    "linked_techniques": ["NS-05", "NS-09", "NS-19", "NS-27"],
+    "tier": "SECONDARY"
+  },
+  {
+    "surname": "Fitts",
+    "domain": "Speed-Accuracy Tradeoff (Fitts's Law)",
+    "linked_techniques": ["NS-02", "NS-12", "NS-17"],
+    "tier": "SECONDARY"
+  },
+  {
+    "surname": "Graziano",
+    "domain": "Peripersonal Space & Defensive Reflexive Postures",
+    "linked_techniques": ["NS-18", "NS-31"],
+    "tier": "SECONDARY"
+  },
+  {
+    "surname": "Kraemer",
+    "domain": "Resistance & Isometric Strength Science",
+    "linked_techniques": ["NS-03", "NS-35"],
+    "tier": "SECONDARY"
+  },
+  {
+    "surname": "Behm",
+    "domain": "Pre-Exercise Static Stretching & Force Output",
+    "linked_techniques": ["NS-22"],
+    "tier": "SECONDARY"
+  },
+  {
+    "surname": "Chaouachi",
+    "domain": "Dynamic Warm-Up & Mobility Sequencing",
+    "linked_techniques": ["NS-22"],
+    "tier": "SECONDARY"
+  },
+  {
+    "surname": "Cowan",
+    "domain": "Working-Memory Capacity (4 ± 1 Chunks)",
+    "linked_techniques": ["NS-32"],
+    "tier": "SECONDARY"
+  },
+  {
+    "surname": "Huberman",
+    "domain": "Autonomic Down-Regulation & Cyclic Physiological Sigh",
+    "linked_techniques": ["NS-36"],
+    "tier": "SECONDARY"
+  },
+  {
+    "surname": "Kahneman",
+    "domain": "Dual-Process Decision Speed & Cognitive Load",
+    "linked_techniques": ["NS-31"],
+    "tier": "SECONDARY"
+  },
+  {
+    "surname": "Latash",
+    "domain": "Motor Synergies & Uncontrolled Manifold",
+    "linked_techniques": ["NS-27"],
+    "tier": "SECONDARY"
+  },
+  {
+    "surname": "Melzack",
+    "domain": "Gate Control Theory of Pain",
+    "linked_techniques": ["NS-33"],
+    "tier": "SECONDARY"
+  },
+  {
+    "surname": "Miller",
+    "domain": "Working-Memory Chunking",
+    "linked_techniques": ["NS-32"],
+    "tier": "SECONDARY"
+  },
+  {
+    "surname": "Schmidt",
+    "domain": "Motor Schema Theory",
+    "linked_techniques": ["NS-28"],
+    "tier": "SECONDARY"
+  },
+  {
+    "surname": "Spina",
+    "domain": "Controlled Articular Rotations (CARs)",
+    "linked_techniques": ["NS-22"],
+    "tier": "SECONDARY"
+  },
+  {
+    "surname": "Tolman",
+    "domain": "Allocentric Cognitive Maps & Spatial Orientation",
+    "linked_techniques": ["NS-32"],
+    "tier": "SECONDARY"
+  },
+  {
+    "surname": "Wall",
+    "domain": "Gate Control Theory of Pain",
+    "linked_techniques": ["NS-33"],
+    "tier": "SECONDARY"
+  }
+]

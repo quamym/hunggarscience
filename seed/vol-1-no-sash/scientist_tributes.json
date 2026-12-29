@@ -12,13 +12,14 @@
     "domain": "Mechanobiology & Osteogenic Saturation",
     "qmma_rule": "Rubin 48-Cycle Cap & 48h Spacing: osteocytes desensitize after ~40–50 cycles; Da Sam Sing is capped at 2 x 24 = 48 cycles with >=48h recovery.",
     "linked_techniques": [
+      "NS-18",
       "NS-33"
     ]
   },
   {
     "scientist": "Dr. Keith Baar",
     "domain": "Tendon & Ligament Remodeling (ERK1/2 -> Scleraxis)",
-    "qmma_rule": "Baar <= 10-Min Isometric Cap: cumulative isometric tendon loading (stances, 2-knuckle planks, Fu Jow crush) is strictly capped at <= 600s per session as the primary mechanical stimulus alongside food-first complete daily protein. Per Shaw et al. (2017) vs. Aussieker et al. (2023–2025) MCPS null RCTs, any gelatin/collagen + Vitamin C protocol is framed strictly as an 18+ optional adult note with zero <18 supplement prescriptions.",
+    "qmma_rule": "Baar <= 10-Min Isometric Cap: cumulative isometric tendon loading (stances, 2-knuckle planks, Fu Jow crush) is strictly capped at <= 600s per session as the primary mechanical stimulus alongside food-first complete daily protein. Distinguish acute muscle-collagen protein synthesis (MCPS) null RCTs (Aussieker et al., 2023–2025) from Bischof et al. (2024) 19-RCT meta-analysis findings of long-term tendon cross-sectional area (CSA) gains with mixed stiffness certainty; any gelatin/collagen + Vitamin C protocol is framed strictly as an 18+ optional adult note with zero <18 supplement prescriptions.",
     "linked_techniques": [
       "NS-03",
       "NS-11",
@@ -34,6 +35,8 @@
       "NS-03",
       "NS-10",
       "NS-12",
+      "NS-18",
+      "NS-19",
       "NS-24",
       "NS-35"
     ]
@@ -53,7 +56,7 @@
   {
     "scientist": "Dr. Stephen W. Porges",
     "domain": "Polyvagal Theory & Autonomic Dissociation",
-    "qmma_rule": "Opening Bao Quan Li vagal switch and closing 1:2 Physiological Sigh (4s in / 8s out) keep ventral vagal regulation active under load.",
+    "qmma_rule": "Opening Pou Kuen Lai vagal switch and closing 1:2 Physiological Sigh (4s in / 8s out) keep ventral vagal regulation active under load.",
     "linked_techniques": [
       "NS-01",
       "NS-03",
@@ -76,7 +79,7 @@
   {
     "scientist": "Dr. Joan N. Vickers",
     "domain": "Quiet Eye Visuomotor Control",
-    "qmma_rule": "Foveal gaze anchors on the opponent's sternoclavicular notch to eliminate saccadic suppression and read proximal shoulder/hip cues 80–120ms early.",
+    "qmma_rule": "Foveal gaze anchors on the opponent's sternoclavicular notch to mitigate saccadic suppression and read proximal shoulder/hip cues 80–120ms early.",
     "linked_techniques": [
       "NS-02",
       "NS-07",
@@ -87,11 +90,13 @@
   {
     "scientist": "Dr. Vladimir Zatsiorsky",
     "domain": "Kinetic Chain Summation & Effective Mass",
-    "qmma_rule": "Ground Reaction Force (Jie Di Li) and proximal-to-distal momentum transfer maximize striking impulse while protecting distal joints.",
+    "qmma_rule": "Ground Reaction Force (Ze Dei Lik) and proximal-to-distal momentum transfer maximize striking impulse while protecting distal joints.",
     "linked_techniques": [
       "NS-04",
       "NS-07",
       "NS-10",
+      "NS-18",
+      "NS-19",
       "NS-25",
       "NS-34"
     ]
@@ -108,7 +113,7 @@
   {
     "scientist": "Drs. Mark Guadagnoli & Timothy Lee",
     "domain": "Challenge Point & Contextual Interference",
-    "qmma_rule": "Gates 1–2 use blocked practice, Gate 3 uses serial alternation, and Gates 4–5 use randomized 4-Gate feeds for +35% retention.",
+    "qmma_rule": "Gates 1–2 use blocked practice, Gate 3 uses serial alternation, and Gates 4–5 use randomized 4-Gate feeds for task-dependent contextual-interference retention gains (e.g., ~+35% in select lab tasks; varies by learner skill and task complexity).",
     "linked_techniques": [
       "NS-30",
       "NS-32"
@@ -117,7 +122,7 @@
   {
     "scientist": "Drs. Blaise Dubois & Jean-François Esculier",
     "domain": "PEACE & LOVE Soft-Tissue Recovery",
-    "qmma_rule": "Avoid ice and COX-2 NSAIDs that blunt macrophage/tenocyte remodeling; enforce 48h PEACE & LOVE on acute bruises (0% deep massage/friction; gentle pat-on Formula A Cooling on intact skin after soap wash, 0% Asarum/Raw Aconite), reserving Formula B Warming (>48h/pre-training) and Formula C (weekly 40°C soak) strictly for intact non-acute tissue.",
+    "qmma_rule": "Avoid routine ice and unprescribed prophylactic NSAIDs/COX-2s; follow physician advice. Enforce 48h PEACE & LOVE on acute bruises (0% deep massage/friction; gentle pat-on Formula A Cooling), reserving Formula B Warming (>48h/pre-training) and Formula C (weekly 40°C soak) for intact non-acute tissue. 0% Corydalis/THP (hepatotoxicity), Asarum, or Raw Aconite; external intact skin only + soap wash, never ingest. Ages <18: adult-supervised, patch-test first, no self-brewing.",
     "linked_techniques": [
       "NS-36"
     ]
@@ -146,7 +151,7 @@
   },
   {
     "scientist": "Dr. Richard B. Ivry",
-    "domain": "Bimanual Coordination & Simultaneous Defense-Offense (Lian Chiu)",
+    "domain": "Bimanual Coordination & Simultaneous Defense-Offense (Lin Siu)",
     "qmma_rule": "Ivry Single-Clap Coupling (<30–50ms): Pak-Da and Fan Sau Gin Sau fuse trapping and striking into one interhemispheric bimanual action, eliminating sequential block-then-counter latency.",
     "linked_techniques": [
       "NS-16",
@@ -248,7 +253,7 @@
   {
     "scientist": "Dr. Kevin Spelman",
     "domain": "8-Pathway Phytochemistry & Po Chi Lam Dit Da Jow Toxicology",
-    "qmma_rule": "Spelman Po Chi Lam Safety Lock (0% Asarum / 0% Raw Aconite): Formula A (Cooling post-impact, intact skin + soap wash, 0% Asarum/Raw Aconite), Formula B (Warming maintenance only), Formula C (weekly 40C soak), plus 48h PEACE & LOVE (zero ice/NSAIDs/friction) on acute bruises.",
+    "qmma_rule": "Spelman Po Chi Lam Safety Lock: 0% Corydalis/THP (hepatotoxicity), Asarum, or Raw Aconite; external intact skin only + soap wash, never ingest. Ages <18: adult-supervised, patch-test first, no self-brewing. Formula A (Cooling post-impact), Formula B (Warming maintenance only), Formula C (weekly 40C soak); 48h PEACE & LOVE on acute bruises (0% deep friction; avoid routine ice and unprescribed prophylactic NSAIDs/COX-2s; follow physician advice).",
     "linked_techniques": [
       "NS-33",
       "NS-36"
@@ -266,7 +271,7 @@
   {
     "scientist": "Drs. Keith Davids & Rob Gray",
     "domain": "Ecological Dynamics, Constraints-Led Approach (CLA) & Slice Sparring",
-    "qmma_rule": "Davids-Gray 3-Stage Ecological Funnel: never divorce Taolu from live resistance—extract Lau Gar Kuen slices through Solo Calibration -> Partner Task Constraint -> 60s Live Pad Slices A/B/C for direct perception-action transfer.",
+    "qmma_rule": "Davids-Gray 3-Stage Ecological Funnel: never divorce Tou Lou from live resistance—extract Lau Gar Kuen slices through Solo Calibration -> Partner Task Constraint -> 60s Live Pad Slices A/B/C for direct perception-action transfer.",
     "linked_techniques": [
       "NS-29",
       "NS-30",
@@ -276,7 +281,7 @@
   {
     "scientist": "Dr. Sara W. Lazar",
     "domain": "Contemplative Neuroplasticity, Insula/PFC Cortical Thickening & DMN Quieting",
-    "qmma_rule": "Lazar Interoceptive Zuo Chan Protocol: embed insular body-scanning during Bao Quan Li and Sei Ping Ma plus 3–5 min closing Zuo Chan to downregulate right-amygdala reactivity and thicken BA 9/10 prefrontal cortex.",
+    "qmma_rule": "Lazar Interoceptive Zo Sim Protocol: embed insular body-scanning during Pou Kuen Lai and Sei Ping Ma plus 3–5 min closing Zo Sim to downregulate right-amygdala reactivity and thicken BA 9/10 prefrontal cortex.",
     "linked_techniques": [
       "NS-01",
       "NS-03",
@@ -285,8 +290,8 @@
   },
   {
     "scientist": "Dr. Richard J. Davidson",
-    "domain": "Affective Neuroscience, 6 Emotional Styles, Healthy Minds ACIP & Wu De Circuitry",
-    "qmma_rule": "Davidson Healthy Minds (ACIP) & Wu De Rule: well-being is a trainable neuroplastic skill across 4 pillars—Awareness (form meta-awareness quieting DMN drift), Connection (partner safety in Say Fong Kiu Sau), Insight (observing self-critical thoughts as transient narratives), and Purpose (longevity/protector ethos over ego). Run frequent 30s 'Mundane-to-Mat' Bao Quan Li + nasal resets (no 45-min lotus dogma), contextual force-dialing, and annual out-of-class 24-item ESQ tracking across all 6 Emotional Styles.",
+    "domain": "Affective Neuroscience, 6 Emotional Styles, Healthy Minds ACIP & Mou Dak Circuitry",
+    "qmma_rule": "Davidson Healthy Minds (ACIP) & Mou Dak Rule: well-being is a trainable neuroplastic skill across 4 pillars—Awareness (form meta-awareness quieting DMN drift), Connection (partner safety in Say Fong Kiu Sau), Insight (observing self-critical thoughts as transient narratives), and Purpose (longevity/protector ethos over ego). Run frequent 30s 'Mundane-to-Mat' Pou Kuen Lai + nasal resets (no 45-min lotus dogma), contextual force-dialing, and annual out-of-class 24-item ESQ tracking across all 6 Emotional Styles.",
     "linked_techniques": [
       "NS-01",
       "NS-27",
@@ -317,7 +322,7 @@
   {
     "scientist": "Dr. Alex W. Tong",
     "domain": "Neurological Warm-Up, Skeletal Stacking & Zero Mechanical Slack",
-    "qmma_rule": "Tong Neurological Priming & Plumb-Line Stack: open every session with a 3–5m brain warm-up (90s upright Bao Quan Li nasal centering + 2–3m progressive CARs & CoG stack check) to elevate nerve conduction velocity and cut synaptic latency. Relaxed shoulders and neutral skeletal stacking eliminate tonic co-contraction ('Zero Mechanical Slack')—prune mystical warm-up lore divorced from physiology.",
+    "qmma_rule": "Tong Neurological Priming & Plumb-Line Stack: open every session with a 3–5m brain warm-up (90s upright Pou Kuen Lai nasal centering + 2–3m progressive CARs & CoG stack check) to elevate nerve conduction velocity and cut synaptic latency. Relaxed shoulders and neutral skeletal stacking eliminate tonic co-contraction ('Zero Mechanical Slack')—prune mystical warm-up lore divorced from physiology.",
     "linked_techniques": [
       "NS-01",
       "NS-03",
@@ -327,7 +332,7 @@
   {
     "scientist": "Incognito et al. (2024)",
     "domain": "Kick Target Anticipation & Proximal Torso/Pelvic Kinematics",
-    "qmma_rule": "Incognito Torso-Pelvis Gaze Rule (N=76: 32 experienced >5y vs. 36 non-athletes): head/face occlusion did not impair kick-target anticipation; trajectory reads come from trunk, hip/pelvis, and proximal shoulder kinematics. Keep soft panoramic peripheral awareness down the sternoclavicular-to-pelvic torso axis whenever kicking range is active—prune traditional advice to watch the opponent's eyes or face (eyes feint; pelvis cannot).",
+    "qmma_rule": "Incognito Torso-Pelvis Gaze Rule (per published abstract: N=76 total volunteers; 32 experienced >5y, 36 non-athletes): head/face occlusion did not impair kick-target anticipation; trajectory reads come from trunk, hip/pelvis, and proximal shoulder kinematics. Keep soft panoramic peripheral awareness down the sternoclavicular-to-pelvic torso axis whenever kicking range is active—prune traditional advice to watch the opponent's eyes or face (eyes feint; pelvis cannot).",
     "linked_techniques": [
       "NS-02",
       "NS-20",

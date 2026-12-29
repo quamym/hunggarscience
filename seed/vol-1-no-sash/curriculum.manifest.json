@@ -5,9 +5,10 @@
     "slug": "no-sash",
     "title": "Vol 1: No Sash — Scientific Foundations of Hung Gar",
     "sort_order": 1,
-    "roadmap_summary": "Months 0–6: 36 foundational techniques (NS-01 to NS-36) across 5 Gates, 30 progressive lessons, and 18 Core Blocks engineered on the 7-Phase CNS Fatigue Gradient.",
+    "roadmap_summary": "Months 0–6: 36 foundational techniques (NS-01 to NS-36) across 5 Gates, 30 progressive lessons, and 19 Core Blocks engineered on the 7-Phase CNS Fatigue Gradient.",
     "requires_adult_age": false,
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "welcomeVideo": "video/vol-1/qmma-welcome-intro.mp4"
   },
   "gates": [
     {
@@ -18,7 +19,7 @@
         1,
         5
       ],
-      "verification_check": "Hold 45s Sei Ping Ma with zero knee valgus; execute 10 crisp Sei Ping Ma -> Jee Ng Ma + Ping Choi transitions; perform clean Rear/Side Breakfall + < 3.0s Technical Stand-Up.",
+      "verification_check": "Hold 45s Sei Ping Ma with zero knee valgus; execute 10 crisp Sei Ping Ma -> Jee Ng Ma + Ping Choi transitions; perform clean Rear/Side Breakfall + < 3.0s floor (< 2.5s mastery target) Technical Stand-Up.",
       "status": "PUBLISHED"
     },
     {
@@ -175,7 +176,7 @@
     },
     {
       "group_id": 13,
-      "name": "Breakfalls & <2.5s Tripod Technical Stand-Up",
+      "name": "Breakfalls & Tripod Technical Stand-Up (<3.0s floor; <2.5s mastery target)",
       "cns_phase": 1,
       "techniques": [
         "NS-25",
@@ -218,12 +219,19 @@
     },
     {
       "group_id": 18,
-      "name": "Osteogenic Da Sam Sing, Heavy Bag, McGill Armor & Vagal Recovery",
+      "name": "Osteogenic Da Sam Sing, Heavy Bag & McGill Armor",
       "cns_phase": 6,
       "techniques": [
         "NS-33",
         "NS-34",
-        "NS-35",
+        "NS-35"
+      ]
+    },
+    {
+      "group_id": 19,
+      "name": "PNF Mobility & Vagal Recovery",
+      "cns_phase": 7,
+      "techniques": [
         "NS-23",
         "NS-24",
         "NS-36"
@@ -284,7 +292,7 @@
         "NS-03",
         "NS-04"
       ],
-      "philosophy_note": "Translate whole-body mass under a constant ceiling and thread cleanly to standing in <3.0s.",
+      "philosophy_note": "Translate whole-body mass under a constant ceiling and thread cleanly to standing in <3.0s floor (<2.5s mastery target).",
       "scientist_tribute": "Zatsiorsky & Gibson",
       "audio_overview_key": "AUDIO_02",
       "audio_timestamp_hint_sec": 540
@@ -636,7 +644,7 @@
         "NS-31",
         "NS-26"
       ],
-      "philosophy_note": "Integrate random Slices A/B/C with ambush sprawl and <2.5s escape recovery.",
+      "philosophy_note": "Integrate random Slices A/B/C with ambush sprawl and <2.5s mastery target (<3.0s floor) escape recovery.",
       "scientist_tribute": "Endsley & Davids",
       "audio_overview_key": "AUDIO_07",
       "audio_timestamp_hint_sec": 600

@@ -6,14 +6,14 @@
     {
       "overview_id": "AUDIO_01",
       "chapter_number": 1,
-      "title": "Ch. 1: Kwoon Philosophy, Bao Quan Li & Polyvagal Foundations",
+      "title": "Ch. 1: Kwoon Philosophy, Pou Kuen Lai & Polyvagal Foundations",
       "r2_object_key": "audio/vol-1/ep01-ch1-foundations.mp3",
       "duration_seconds": 1405,
       "duration_formatted": "23m 25s",
       "linked_techniques": ["NS-01", "NS-02"],
       "key_timestamps": [
-        { "sec": 0, "topic": "Why Scientific Hung Gar Eliminates Traditional Fluff" },
-        { "sec": 120, "topic": "Bao Quan Li (NS-01) & Porges Ventral Vagal Attentional Switch" },
+        { "sec": 0, "topic": "How Scientific Hung Gar Honors Lineage Without Filler" },
+        { "sec": 120, "topic": "Pou Kuen Lai (NS-01) & Porges Ventral Vagal Attentional Switch" },
         { "sec": 540, "topic": "4-Gate Guard Geometry & Vickers Quiet Eye Anchor" },
         { "sec": 960, "topic": "Warrior Essay & Pre-Conflict De-Escalation Framing" }
       ]
@@ -44,7 +44,7 @@
       "key_timestamps": [
         { "sec": 0, "topic": "Why Cold Static Stretching Drops Force Output (Behm & Chaouachi)" },
         { "sec": 320, "topic": "Eyes-Open CARs & Synovial Thixotropy" },
-        { "sec": 680, "topic": "Impulse-Momentum Breakfalls & <2.5s Technical Stand-Up" },
+        { "sec": 680, "topic": "Impulse-Momentum Breakfalls & Technical Stand-Up (<3.0s floor / <2.5s mastery target)" },
         { "sec": 1020, "topic": "Post-Session 90/90 & Anterior-Pelvic-Tilt Hamstring PNF CRAC" }
       ]
     },
@@ -87,7 +87,7 @@
       "duration_formatted": "22m 58s",
       "linked_techniques": ["NS-32"],
       "key_timestamps": [
-        { "sec": 0, "topic": "Miller/Cowan 4±1 Working-Memory Chunking for Taolu" },
+        { "sec": 0, "topic": "Miller/Cowan 4±1 Working-Memory Chunking for Tou Lou" },
         { "sec": 240, "topic": "Section 1 & Live Partner Pad Slice A" },
         { "sec": 540, "topic": "Section 2, 90°/180° Compass Hack & Pad Slice B" },
         { "sec": 920, "topic": "Section 3, Pad Slice C & Allocentric Room Mapping" }

@@ -40369,7 +40369,7 @@
               "italic": true
             },
             {
-              "text": ") Toxicological Lock",
+              "text": ") / 0% Corydalis/THP (hepatotoxicity) Toxicological Lock — external intact skin only, never ingest; ages <18: adult-supervised, patch-test first, no self-brewing",
               "bold": true
             },
             {
@@ -40679,7 +40679,7 @@
                   "text": ", strictly verified "
                 },
                 {
-                  "text": "0% Asarum / 0% Aconite",
+                  "text": "0% Corydalis/THP (hepatotoxicity), Asarum, or Raw Aconite",
                   "bold": true
                 },
                 {
@@ -40923,7 +40923,7 @@
               "italic": true
             },
             {
-              "text": ", 0% Asarum/Aconite Lock, and Mandatory Handwash.",
+              "text": ", 0% Corydalis/THP (hepatotoxicity), Asarum/Raw Aconite Lock (external intact skin only, never ingest; ages <18 adult-supervised, patch-test first, no self-brewing), and Mandatory Handwash.",
               "italic": true
             }
           ]
@@ -41160,7 +41160,7 @@
                   "text": "PGE2/macrophage remodeling blunting penalty (Dubois & Esculier, 2020)"
                 },
                 {
-                  "text": " caused by ice/NSAIDs. "
+                  "text": " linked to routine ice or unprescribed prophylactic NSAIDs/COX-2s (follow physician advice). "
                 },
                 {
                   "text": "Formula A (Cooling Acute ",
@@ -42288,7 +42288,7 @@
                   "bold": true
                 },
                 {
-                  "text": " / even pink warmth) vs. Formula C — Weekly 40°C Warm Herbal Hand & Tendon Soak, why ice/ibuprofen stay out of routine conditioning, and why soap-and-water handwashing is non-negotiable? "
+                  "text": " / even pink warmth) vs. Formula C — Weekly 40°C Warm Herbal Hand & Tendon Soak, why routine ice and unprescribed prophylactic NSAIDs/COX-2s stay out of routine conditioning (follow physician advice), and why soap-and-water handwashing is non-negotiable? "
                 },
                 {
                   "text": "(Yes / Not Yet)",
@@ -42442,10 +42442,10 @@
                   "text": " forearm triage + "
                 },
                 {
-                  "text": "0% Asarum/Aconite"
+                  "text": "0% Corydalis/THP (hepatotoxicity), Asarum, or Raw Aconite (external intact skin only, never ingest; ages <18: adult-supervised, patch-test first, no self-brewing)"
                 },
                 {
-                  "text": " + intact skin + handwash + zero ice/NSAIDs + "
+                  "text": " + handwash + avoid routine ice and unprescribed prophylactic NSAIDs/COX-2s (follow physician advice) + "
                 },
                 {
                   "text": "90s"
@@ -84656,7 +84656,7 @@
               "text": " "
             },
             {
-              "text": "Sanctioned Exam-Legal Orthopaedic Regressions — keeping Hip FAI, Patellofemoral Knee Pain, Tight Ankles, and Distal Wrist Histories 100% safe without lowering standards.",
+              "text": "Sanctioned Exam-Legal Orthopaedic Regressions — keeping Hip FAI, Patellofemoral Knee Pain, Tight Ankles, and Distal Wrist Histories joint-friendly and modifiable with load/ROM regressions without lowering standards.",
               "italic": true
             }
           ]
@@ -91832,7 +91832,7 @@
                 {
                   "runs": [
                     {
-                      "text": "0% Asarum / 0% Aconite Lock:",
+                      "text": "0% Corydalis/THP (hepatotoxicity), Asarum, or Raw Aconite Lock (external intact skin only, never ingest; ages <18: adult-supervised, patch-test first, no self-brewing):",
                       "bold": true
                     },
                     {

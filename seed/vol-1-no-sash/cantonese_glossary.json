@@ -1,7 +1,7 @@
 [
   {
     "id": "CANT-01",
-    "term": "Bao Quan Li",
+    "term": "Pou Kuen Lai",
     "hanzi": "抱拳禮",
     "jyutping": "pou5 kyun4 lai5",
     "phonetic": "Bow Kuen Lai",
@@ -26,7 +26,7 @@
     "jyutping": "sei3 ping4 maa5",
     "phonetic": "Say Ping Mah",
     "literal_meaning": "Four-Point Level Horse Stance",
-    "biomechanical_anchor": "1.5–2.0x shoulder-width symmetric stance using 3-point foot tripod and external femoral torque to eliminate ACL knee valgus.",
+    "biomechanical_anchor": "1.5–2.0x shoulder-width symmetric stance using 3-point foot tripod and external femoral torque to minimize dynamic ACL knee valgus.",
     "linked_techniques": ["NS-03", "NS-32", "NS-34"]
   },
   {
@@ -36,7 +36,7 @@
     "jyutping": "zi2 ng5 maa5",
     "phonetic": "Jee Ng Mah",
     "literal_meaning": "Meridian Bow-and-Arrow Stance",
-    "biomechanical_anchor": "60/40 asymmetric propulsion stance on railroad-track corridor generating 45° rear-leg Ground Reaction Force (Jie Di Li).",
+    "biomechanical_anchor": "60/40 asymmetric propulsion stance on railroad-track corridor generating 45° rear-leg Ground Reaction Force (Ze Dei Lik).",
     "linked_techniques": ["NS-04", "NS-07", "NS-10", "NS-28"]
   },
   {
@@ -46,7 +46,7 @@
     "jyutping": "ding1 zi6 maa5",
     "phonetic": "Ding Jee Mah",
     "literal_meaning": "T-Stance / Hanging Cat Stance",
-    "biomechanical_anchor": "85–90% rear-hip weight shift enabling <60ms lead-leg unweighting for Jik Tek or sweep defense without spinal lean.",
+    "biomechanical_anchor": "85–90% rear-hip weight shift enabling rapid lead-leg unweighting (reduced unloading latency vs. 50/50 bilateral stance; exact force-plate epoch is athlete- and protocol-dependent) for Jik Tek or sweep defense without spinal lean.",
     "linked_techniques": ["NS-05", "NS-20"]
   },
   {
@@ -76,7 +76,7 @@
     "jyutping": "fu2 zaau2",
     "phonetic": "Foo Jow",
     "literal_meaning": "Tiger Claw",
-    "biomechanical_anchor": "75°–80° dorsiflexed carpal palm-heel strike transferring load straight into radius/ulna with zero metacarpal fracture risk.",
+    "biomechanical_anchor": "75°–80° dorsiflexed carpal palm-heel strike transferring load straight into radius/ulna to reduce metacarpal fracture risk.",
     "linked_techniques": ["NS-13", "NS-29", "NS-35"]
   },
   {
@@ -98,5 +98,105 @@
     "literal_meaning": "Striking Three Stars Forearm Conditioning",
     "biomechanical_anchor": "Clustered 2 x 24 cycles (48 total, >=48h spacing) mid-diaphysis forearm conditioning maximizing Wnt/beta-catenin osteogenesis.",
     "linked_techniques": ["NS-33"]
+  },
+  {
+    "id": "CANT-11",
+    "term": "C-Step",
+    "hanzi": "月牙步",
+    "jyutping": "jyut6 ngaa4 bou6",
+    "phonetic": "Yuet Ngaa Bo",
+    "literal_meaning": "Crescent Moon Step",
+    "biomechanical_anchor": "Arcing 45° outside crescent entry gliding close to the mat to clear the linear attack corridor into a dominant dead angle.",
+    "linked_techniques": ["NS-08"]
+  },
+  {
+    "id": "CANT-12",
+    "term": "Juen Ma",
+    "hanzi": "轉馬",
+    "jyutping": "zyun3 maa5",
+    "phonetic": "Juen Mah",
+    "literal_meaning": "Turning Horse Stance",
+    "biomechanical_anchor": "Unweighted forefoot 90°/180° hip-driven pivot rotating knees and toes as one unit with -50ms pre-pivot gaze lead.",
+    "linked_techniques": ["NS-09"]
+  },
+  {
+    "id": "CANT-13",
+    "term": "Gwan Jit Wut Dung",
+    "hanzi": "關節活動",
+    "jyutping": "gwaan1 zit3 wut6 dung6",
+    "phonetic": "Gwaan Jit Woot Dung",
+    "literal_meaning": "Joint Mobility Activity",
+    "biomechanical_anchor": "Eyes-open Controlled Articular Rotations (CARs) and dynamic swings preparing synovial capsules without cold static-stretch force deficits.",
+    "linked_techniques": ["NS-22"]
+  },
+  {
+    "id": "CANT-14",
+    "term": "Foon Gwan Jit Fong Sung",
+    "hanzi": "髖關節放鬆",
+    "jyutping": "fun1 gwaan1 zit3 fong3 sung1",
+    "phonetic": "Foon Gwaan Jit Fong Sung",
+    "literal_meaning": "Hip Joint Release",
+    "biomechanical_anchor": "Warm Phase 7 90/90 hip prying and Active Cossack PNF CRAC leveraging autogenic and reciprocal inhibition.",
+    "linked_techniques": ["NS-23"]
+  },
+  {
+    "id": "CANT-15",
+    "term": "Hau Tei Gan Fong Sung",
+    "hanzi": "後腿筋放鬆",
+    "jyutping": "hau6 teoi2 gan1 fong3 sung1",
+    "phonetic": "How Toy Gun Fong Sung",
+    "literal_meaning": "Posterior-Leg Tendon Release",
+    "biomechanical_anchor": "Neutral-spine anterior-pelvic-tilt hinged hamstring PNF CRAC executed strictly in Phase 7 for kick deceleration capacity.",
+    "linked_techniques": ["NS-24"]
+  },
+  {
+    "id": "CANT-16",
+    "term": "Dit Da Sau San",
+    "hanzi": "跌打受身",
+    "jyutping": "dit3 daa2 sau6 san1",
+    "phonetic": "Deet Dah Sow Sun",
+    "literal_meaning": "Fall-Impact Receiving Body",
+    "biomechanical_anchor": "Chin-tucked 4-direction ukemi dispersing impulse across curved lats and 30°–45° slap-out without straight-arm posting or cervical impact.",
+    "linked_techniques": ["NS-25"]
+  },
+  {
+    "id": "CANT-17",
+    "term": "Hei San",
+    "hanzi": "起身",
+    "jyutping": "hei2 san1",
+    "phonetic": "Hay Sun",
+    "literal_meaning": "Rising Body (Technical Stand-Up)",
+    "biomechanical_anchor": "Shielded diagonal palm-and-foot tripod hip bridge threading cleanly back into Jee Ng Ma (<3.0s floor / <2.5s mastery target).",
+    "linked_techniques": ["NS-26"]
+  },
+  {
+    "id": "CANT-18",
+    "term": "Sei Moon Kiu Sau",
+    "hanzi": "四門橋手",
+    "jyutping": "sei3 mun4 kiu4 sau2",
+    "phonetic": "Say Moon Kiu Sow",
+    "literal_meaning": "Four-Gate Bridge Hands",
+    "biomechanical_anchor": "Randomized 4-quadrant intercept matrix coupling Quiet Eye tracking with task-dependent contextual-interference partner feeds.",
+    "linked_techniques": ["NS-30"]
+  },
+  {
+    "id": "CANT-19",
+    "term": "Gam Ji Jit Gik Fan Lin",
+    "hanzi": "感知截擊訓練",
+    "jyutping": "gam2 zi1 zit6 gik1 fan3 lin6",
+    "phonetic": "Gahm Jee Jeet Gik Fun Leen",
+    "literal_meaning": "Perceptual Intercept Training",
+    "biomechanical_anchor": "70/30 probability-biased Go/No-Go speed drills, 3-Point Helmet Wedge, and Short-Stop Sprawl under calm nasal cadence.",
+    "linked_techniques": ["NS-31"]
+  },
+  {
+    "id": "CANT-20",
+    "term": "Dit Da Sau Gung",
+    "hanzi": "跌打收功",
+    "jyutping": "dit3 daa2 sau1 gung1",
+    "phonetic": "Deet Dah Sow Gung",
+    "literal_meaning": "Recovery Closing Skill",
+    "biomechanical_anchor": "Phase 7 autonomic 1:2 physiological sigh, body scan, and intact-skin Dit Da safety check (0% Corydalis/THP, Asarum, or Raw Aconite).",
+    "linked_techniques": ["NS-36"]
   }
 ]

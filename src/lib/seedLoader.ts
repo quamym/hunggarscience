@@ -1,7 +1,18 @@
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { DrillCatalogItem } from '../engine/types.ts';
+import type { AssetStatus, DrillCatalogItem } from '../engine/types.ts';
+
+export const ASSET_STATUS_LABELS: Record<AssetStatus, string> = {
+  UNSCRIPTED: 'Audio Ready — Video Soon',
+  SCRIPT_READY: 'Script Ready — Video Soon',
+  RECORDED: 'Recorded — Processing',
+  PUBLISHED: 'Video Published',
+};
+
+export function formatAssetStatusLabel(status: AssetStatus): string {
+  return ASSET_STATUS_LABELS[status];
+}
 
 export interface GateSeed {
   gate_number: 1 | 2 | 3 | 4 | 5;
@@ -40,6 +51,7 @@ export interface CurriculumManifest {
     roadmap_summary: string;
     requires_adult_age: boolean;
     status: 'PUBLISHED' | 'DRAFT';
+    welcomeVideo?: string;
   };
   gates: GateSeed[];
   core_blocks: CoreBlockSeed[];
@@ -82,12 +94,20 @@ export interface ScientistTributeEntry {
   linked_techniques: string[];
 }
 
+export interface SecondaryCitationEntry {
+  surname: string;
+  domain: string;
+  linked_techniques: string[];
+  tier: 'SECONDARY';
+}
+
 export interface Vol1SeedBundle {
   manifest: CurriculumManifest;
   techniques: DrillCatalogItem[];
   audioOverviews: AudioOverviewsManifest;
   cantoneseGlossary: CantoneseGlossaryEntry[];
   scientistTributes: ScientistTributeEntry[];
+  secondaryCitations: SecondaryCitationEntry[];
 }
 
 function defaultSeedDir(): string {
@@ -116,6 +136,9 @@ export function loadVol1SeedBundle(seedDir: string = defaultSeedDir()): Vol1Seed
   const scientistTributes = readJsonFile<ScientistTributeEntry[]>(
     resolve(seedDir, 'scientist_tributes.json'),
   );
+  const secondaryCitations = readJsonFile<SecondaryCitationEntry[]>(
+    resolve(seedDir, 'secondary_citations.json'),
+  );
 
   return {
     manifest,
@@ -123,5 +146,6 @@ export function loadVol1SeedBundle(seedDir: string = defaultSeedDir()): Vol1Seed
     audioOverviews,
     cantoneseGlossary,
     scientistTributes,
+    secondaryCitations,
   };
 }

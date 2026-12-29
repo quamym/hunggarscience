@@ -4,7 +4,7 @@
     "trackId": "VOL_1_NO_SASH",
     "gateNumber": 1,
     "lessonNumber": 1,
-    "title": "Bao Quan Li (Sun-and-Moon Salute & Pre-Conflict Fence)",
+    "title": "Pou Kuen Lai (Sun-and-Moon Salute & Pre-Conflict Fence)",
     "phaseIndex": 1,
     "primaryEngine": "NEURAL_SKILL",
     "engineRole": "mobility_vagal",
@@ -24,9 +24,9 @@
     "audioRef": {
       "overviewId": "AUDIO_01",
       "startSec": 120,
-      "label": "Audio #1 @ 02:00 — Bao Quan Li & Polyvagal Switch"
+      "label": "Audio #1 @ 02:00 — Pou Kuen Lai & Polyvagal Switch"
     },
-    "cantoneseTerm": "Bao Quan Li",
+    "cantoneseTerm": "Pou Kuen Lai",
     "cantonesePhonetic": "Bow Kuen Lai",
     "hanzi": "抱拳禮",
     "authorities": [
@@ -39,7 +39,7 @@
       "Press right Yang fist into flat left Yin palm 10–12 inches before sternum with buoyant 15°–20° elbows, soft jaw, and loose brow.",
       "Hinge 10°–15° at the hips while keeping eyes locked forward on the horizon/clavicle—never drop gaze to the floor.",
       "Run this 30s nasal reset (4s in / 6–8s out, zero breath-holding) to engage the ventral vagal brake before drills.",
-      "Wulf Cue: Float a buoyant beach ball gently against your chest."
+      "Wulf Cue: Float a buoyant beach ball straight ahead."
     ]
   },
   {
@@ -125,7 +125,7 @@
     ],
     "cueSummary": [
       "Step to 1.5–2.0x shoulder width with feet 0°–15° and grip via the 3-Point Foot Tripod (heel, 1st & 5th metatarsals).",
-      "Hinge hips first into 45°–60° knee flexion; drive knees out over 2nd–3rd toes to eliminate ACL valgus.",
+      "Hinge hips first into 45°–60° knee flexion; drive knees out over 2nd–3rd toes to minimize dynamic ACL valgus.",
       "Brace 360° core hoop with soft jaw/loose brow (no grimace); chunk 90s into three 30s nasal rounds (4s in / 6–8s out), treating burn as neutral data.",
       "Wulf Cue: Spread the floorboards apart while sitting on a tall barstool."
     ]
@@ -173,7 +173,7 @@
       "Set feet on shoulder-width railroad tracks (never tightrope), 1.5–2.0x shoulder width long.",
       "Load 60% weight over vertical front shin (lead knee over ankle); root 40% weight down rear 45° heel strut.",
       "Keep 10°–15° athletic micro-bend in rear knee and fire rear glute to align heel -> pelvis -> striking shoulder.",
-      "Wulf Cue: Push a stalled car forward through your rear heel."
+      "Wulf Cue: Drive a stalled sedan forward."
     ]
   },
   {
@@ -218,7 +218,7 @@
       "Shift 85%–90% weight onto the flexed rear leg with hip stacked directly over rear heel.",
       "Place ball of lead foot lightly on centerline 12–18 inches ahead perpendicular (90° T-shape), heel raised 2 inches.",
       "Keep spine strictly vertical—never lean backward to fake range.",
-      "Wulf Cue: Test thin ice lightly with your front shoe tip."
+      "Wulf Cue: Tap thin ice lightly out front."
     ]
   },
   {
@@ -578,7 +578,7 @@
       "Pull wrist back to 75°–80° maximal dorsiflexion while curling all 5 fingers 90° at PIP/DIP joints.",
       "Impact strictly with the thick carpal palm heel (drastically reduces metacarpal fracture risk vs. clenched-fist strikes).",
       "Transition in 0ms from palm-heel percussion into claw seizure and Chau Sau downward rip.",
-      "Wulf Cue: Stamp a rubber mallet straight through their chin."
+      "Wulf Cue: Stamp a rubber mallet straight forward."
     ]
   },
   {
@@ -623,7 +623,7 @@
       "Drive radial/dorsal forearm obliquely forward-and-outward at 45° across the attacker's outside wrist.",
       "Stay strictly inside the 15cm lateral shoulder box (105°–115° elbow flexion)—never windshield-wiper wide.",
       "Pair simultaneously with rear Chong Kuen or Ping Choi down the newly opened centerline.",
-      "Wulf Cue: Slice a 45° steel wedge toward their rear shoulder."
+      "Wulf Cue: Slice a 45° steel wedge forward."
     ]
   },
   {
@@ -668,7 +668,7 @@
       "Sink hips 3–5cm in stance while supinating forearm (palm up) in a tight rising wave from hip to chest.",
       "Keep elbow pinned near the anterior iliac crest to halve shoulder lever-arm torque.",
       "Never hinge the spine forward to chase low strikes; keep head upright behind rear guard.",
-      "Wulf Cue: Launch a rising ocean wave under their elbow."
+      "Wulf Cue: Launch a rising ocean wave upward."
     ]
   },
   {
@@ -758,7 +758,7 @@
       "Check straight punches diagonally across the centerline by <= 6 inches (15cm) at the wrist/distal forearm.",
       "Never cross past your opposite shoulder boundary box (prevents falling for feints).",
       "Fire simultaneous rear Chong Kuen or Yat Ji Kuen (Pak Da) in the same 80ms motor pulse.",
-      "Wulf Cue: Slap the wrist six inches across the nose-line."
+      "Wulf Cue: Snap a door shut six inches across."
     ]
   },
   {
@@ -982,7 +982,7 @@
       "Behm & Chaouachi"
     ],
     "cueSummary": [
-      "Open with 90s upright Bao Quan Li nasal centering, then keep eyes open during Cervical CARs (3 reps/direction) for VOR calibration.",
+      "Open with 90s upright Pou Kuen Lai nasal centering, then keep eyes open during Cervical CARs (3 reps/direction) for VOR calibration.",
       "Check plumb-line CoG stack with relaxed shoulders and 20% core irradiation during scapular, shoulder, and thoracic CARs.",
       "Perform 10 sagittal and 10 frontal dynamic leg swings (30%->85% ROM)—zero cold static stretches before class.",
       "Wulf Cue: Stir thick honey along each joint's outer rim."
@@ -997,7 +997,7 @@
     "phaseIndex": 7,
     "primaryEngine": "STRUCTURAL_TENDON",
     "engineRole": "mobility_vagal",
-    "coreEngineGroup": 18,
+    "coreEngineGroup": 19,
     "minSpaceTier": "TIGHT",
     "requiredGear": [
       "NONE"
@@ -1042,7 +1042,7 @@
     "phaseIndex": 7,
     "primaryEngine": "STRUCTURAL_TENDON",
     "engineRole": "mobility_vagal",
-    "coreEngineGroup": 18,
+    "coreEngineGroup": 19,
     "minSpaceTier": "TIGHT",
     "requiredGear": [
       "NONE"
@@ -1128,7 +1128,7 @@
     "trackId": "VOL_1_NO_SASH",
     "gateNumber": 1,
     "lessonNumber": 4,
-    "title": "The Hung Gar Technical Stand-Up (Qi Shen — <2.5s Tripod Recovery)",
+    "title": "The Hung Gar Technical Stand-Up (Hei San — <3.0s floor / <2.5s mastery target)",
     "phaseIndex": 1,
     "primaryEngine": "NEURAL_SKILL",
     "engineRole": "mobility_vagal",
@@ -1151,9 +1151,9 @@
     "audioRef": {
       "overviewId": "AUDIO_03",
       "startSec": 840,
-      "label": "Audio #3 @ 14:00 — <2.5s Tripod Technical Stand-Up"
+      "label": "Audio #3 @ 14:00 — Tripod Technical Stand-Up (<3.0s floor / <2.5s mastery target)"
     },
-    "cantoneseTerm": "Qi Shen",
+    "cantoneseTerm": "Hei San",
     "cantonesePhonetic": "Hay Sun",
     "hanzi": "起身",
     "authorities": [
@@ -1164,7 +1164,7 @@
     "cueSummary": [
       "Prop on rear posted palm + opposite flat foot with lead Ga Kiu/Fu Jow forearm shield guarding face.",
       "Check crowding threat with Chai Tek up-kick, then bridge hips high on 2-point diagonal tripod.",
-      "Thread kicking leg straight backward behind posted hand to rise directly into Jee Ng Ma (+1.2m range) in <2.5s.",
+      "Thread kicking leg straight backward behind posted hand to rise directly into Jee Ng Ma (+1.2m range) in <3.0s floor (<2.5s mastery target).",
       "Wulf Cue: Lift the bridge high and thread straight to Bow."
     ]
   },
@@ -1303,7 +1303,7 @@
       "Against a straight lunge (partner pad or shadow marker), C-Step 45° outside while hooking wrist and firing 80° dorsiflexed Fu Jow to chin.",
       "Immediately follow with 45° downward Chai Tek stomp into lead thigh/shin pad (never locked partner patella).",
       "Land plant foot squarely into Jee Ng Ma 45° behind their punching shoulder.",
-      "Wulf Cue: Step off the tracks, jack the chin, stomp through."
+      "Wulf Cue: Cut outside the railroad tracks."
     ]
   },
   {
@@ -1347,8 +1347,8 @@
     "cueSummary": [
       "Anchor Quiet Eye on the sternoclavicular-to-pelvic axis (or mirror/audio call-outs solo); commit to a good-enough 4-Gate first frame (<250ms).",
       "Q1 Upper-In -> Pak + Chong Kuen; Q2 Upper-Out -> Mook + Ping Choi; Q3 Overhead -> Ga Kiu + Low Chong; Q4 Low -> Long + Yat Ji.",
-      "Run 70/30 probability-biased, randomized partner feeds at 50%–60% speed from realistic Maai guard (Contextual Interference +35%).",
-      "Wulf Cue: Lock eyes on their breastbone; snap the matching wedge."
+      "Run 70/30 probability-biased, randomized partner feeds at 50%–60% speed from realistic Maai guard (task-dependent contextual-interference retention).",
+      "Wulf Cue: Match the centerline wedge to the incoming angle."
     ]
   },
   {
@@ -1381,8 +1381,8 @@
       "startSec": 1080,
       "label": "Audio #5 @ 18:00 — Perceptual Speed, Helmet & Sprawl"
     },
-    "cantoneseTerm": "Gaan Jeet Fan Lin",
-    "cantonesePhonetic": "Gaan Jeet Fun Leen",
+    "cantoneseTerm": "Gam Ji Jit Gik Fan Lin",
+    "cantonesePhonetic": "Gahm Jee Jeet Gik Fun Leen",
     "hanzi": "感知截擊訓練",
     "authorities": [
       "Vickers",
@@ -1442,7 +1442,7 @@
       "Chunk into 3 sections and 4–6 move tactical phrases (Sec 1 Linear/Sap Sau, Sec 2 Compass Hack, Sec 3 Long Sau/Kicks).",
       "Execute 3-Beat Compass Macro-Chunk: Sei Ping Ma (Block) -> Jee Ng Ma (Strike) -> Sei Ping Ma (Yat Ji Kuen).",
       "Snap gaze to each compass wall 50ms pre-pivot; alternate 3–5m focus runs with 60–90s quiet walk/breathing pauses (30s Alpha Reset if stuck, off-line only).",
-      "Wulf Cue: Meet every compass angle with Horse, Bow, Sun Fist."
+      "Wulf Cue: Lock every compass turn onto the facing wall."
     ]
   },
   {
@@ -1576,6 +1576,18 @@
       "Baar",
       "Kraemer & Zatsiorsky"
     ],
+    "subVariants": [
+      {
+        "id": "NS-35A",
+        "parentId": "NS-35",
+        "title": "Wrist-Column Armor (2-Knuckle Plank & Fu Jow Crush)"
+      },
+      {
+        "id": "NS-35B",
+        "parentId": "NS-35",
+        "title": "McGill Spine-Safe Core Armor (Big Three + Dead Bug)"
+      }
+    ],
     "cueSummary": [
       "2-Knuckle Fist Plank/Push-Up: keep 5mm air gap under 4th/5th knuckles so 100% weight rests on index/middle column.",
       "Fu Jow Crush: 3 x 10s isometric fingertip clamps at 70%–80% effort (counts toward <=10m Baar isometric cap).",
@@ -1592,7 +1604,7 @@
     "phaseIndex": 7,
     "primaryEngine": "NEURAL_SKILL",
     "engineRole": "mobility_vagal",
-    "coreEngineGroup": 18,
+    "coreEngineGroup": 19,
     "minSpaceTier": "TIGHT",
     "requiredGear": [
       "NONE"
@@ -1622,9 +1634,9 @@
       "Huberman"
     ],
     "cueSummary": [
-      "Run 5s Dit Da check: Formula A (Cooling post-impact, intact skin + soap wash, 0% Asarum/Raw Aconite); Formula B (Warming maintenance only); Formula C (weekly 40C soak); 48h PEACE & LOVE (zero ice/NSAIDs/friction) on acute bruises.",
+      "Run 5s Dit Da check: Formula A (Cooling post-impact), Formula B (Warming maintenance), Formula C (weekly 40C soak) — 0% Corydalis/THP (hepatotoxicity), Asarum, or Raw Aconite; external intact skin only, never ingest + soap wash. Ages <18: adult-supervised, patch-test first, no self-brewing. 48h PEACE & LOVE (no friction on acute bruises; avoid routine ice and unprescribed prophylactic NSAIDs/COX-2s; follow physician advice).",
       "Execute 10–12 cycles of Porges 1:2 Physiological Sigh: 4s nasal double-inhale / 8s relaxed open-glottis exhale (zero breath-hold straining).",
-      "Pause 15s to savor one clean rep you felt today (Hanson H.E.A.L.), then run Lazar body scan (<2% EMG) and Bao Quan Li.",
+      "Pause 15s to savor one clean rep you felt today (Hanson H.E.A.L.), then run Lazar body scan (<2% EMG) and Pou Kuen Lai.",
       "Wulf Cue: Pour tension out through the floor; leave it there."
     ]
   }
