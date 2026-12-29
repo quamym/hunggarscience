@@ -214,3 +214,7 @@ export async function POST(req: NextRequest) {
     summary,
   });
 }
+
+export async function GET(req: NextRequest) {
+  return POST(req);
+}

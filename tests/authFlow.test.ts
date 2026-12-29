@@ -21,6 +21,13 @@ import {
   buildMagicLinkEmailPayload,
   buildPasswordResetEmailPayload,
 } from '../src/lib/emailTemplates.ts';
+import {
+  createBoundedSupabaseFetch,
+  hasSupabaseAuthCookie,
+  MIDDLEWARE_AUTH_TIMEOUT_MS,
+  runWithTimeout,
+  SERVER_AUTH_TIMEOUT_MS,
+} from '../src/lib/supabaseFetch.ts';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -342,6 +349,11 @@ test('Option A auth routes, middleware, UI pages, and Shifu admin console wire a
     'src/app/admin/users/page.tsx',
     'src/components/AdminUsersClient.tsx',
     'src/middleware.ts',
+    'src/lib/supabaseFetch.ts',
+    'src/lib/supabase/server.ts',
+    'src/lib/guards.ts',
+    'src/app/api/cron/hourly-sweep/route.ts',
+    'vercel.json',
   ];
 
   const contents = new Map<string, string>();
@@ -409,7 +421,143 @@ test('Option A auth routes, middleware, UI pages, and Shifu admin console wire a
   assert.match(middlewareSrc, /supabase\.auth\.getUser\(\)/);
   assert.match(middlewareSrc, /api\/health/);
   assert.match(middlewareSrc, /api\/cron/);
+  assert.match(middlewareSrc, /hasSupabaseAuthCookie/);
+  assert.match(middlewareSrc, /createBoundedSupabaseFetch/);
+  assert.match(middlewareSrc, /runWithTimeout/);
+
+  const serverSrc = contents.get('src/lib/supabase/server.ts')!;
+  assert.match(serverSrc, /createBoundedSupabaseFetch/);
+
+  const guardsSrc = contents.get('src/lib/guards.ts')!;
+  assert.match(guardsSrc, /runWithTimeout/);
+  assert.match(guardsSrc, /supabase\.auth\.getUser\(\)/);
+
+  const cronRouteSrc = contents.get('src/app/api/cron/hourly-sweep/route.ts')!;
+  assert.match(cronRouteSrc, /export async function GET\(/);
+
+  const vercelJson = JSON.parse(contents.get('vercel.json')!) as {
+    crons?: Array<{ path?: string; schedule?: string }>;
+  };
+  assert.deepEqual(vercelJson.crons, [
+    { path: '/api/cron/hourly-sweep', schedule: '0 6 * * *' },
+  ]);
 
   const inviteRouteSrc = contents.get('src/app/api/admin/invites/route.ts')!;
   assert.match(inviteRouteSrc, /z\.string\(\)\.trim\(\)\.email\(\)/);
+});
+
+test('hasSupabaseAuthCookie detects active session cookies and ignores unrelated or PKCE cookies', () => {
+  assert.equal(hasSupabaseAuthCookie([]), false);
+  assert.equal(
+    hasSupabaseAuthCookie([
+      { name: 'sb-xsakkbueocpwclkxmxyk-auth-token-code-verifier', value: 'pkce123' },
+      { name: 'theme', value: 'light' },
+    ]),
+    false
+  );
+  assert.equal(
+    hasSupabaseAuthCookie([{ name: 'sb-xsakkbueocpwclkxmxyk-auth-token', value: '   ' }]),
+    false
+  );
+  assert.equal(
+    hasSupabaseAuthCookie([{ name: 'sb-xsakkbueocpwclkxmxyk-auth-token', value: 'base64-abc' }]),
+    true
+  );
+  assert.equal(
+    hasSupabaseAuthCookie([{ name: 'sb-xsakkbueocpwclkxmxyk-auth-token.0', value: 'chunk0' }]),
+    true
+  );
+  assert.equal(
+    hasSupabaseAuthCookie([{ name: 'sb-refresh-token', value: 'tok' }]),
+    true
+  );
+});
+
+test('createBoundedSupabaseFetch aborts hanging calls, trips circuit breaker on repeated failures, and resets on success', async () => {
+  assert.ok(MIDDLEWARE_AUTH_TIMEOUT_MS > 0 && MIDDLEWARE_AUTH_TIMEOUT_MS <= 5000);
+  assert.ok(SERVER_AUTH_TIMEOUT_MS > 0 && SERVER_AUTH_TIMEOUT_MS <= 6000);
+
+  // 1. Aborts a hanging fetch within timeoutMs
+  let abortedObserved = false;
+  const hangingBounded = createBoundedSupabaseFetch({
+    timeoutMs: 30,
+    baseFetch: (_input, init) =>
+      new Promise<Response>((_resolve, reject) => {
+        init?.signal?.addEventListener(
+          'abort',
+          () => {
+            abortedObserved = true;
+            reject(new Error('aborted by signal'));
+          },
+          { once: true }
+        );
+      }),
+  });
+
+  await assert.rejects(() => hangingBounded.fetch('https://example.supabase.co/auth/v1/user'), /aborted/);
+  assert.equal(abortedObserved, true);
+  hangingBounded.cleanup();
+
+  // 2. Stops calling baseFetch after maxConsecutiveFailures consecutive network errors
+  let networkCalls = 0;
+  const failingBounded = createBoundedSupabaseFetch({
+    timeoutMs: 200,
+    maxConsecutiveFailures: 2,
+    baseFetch: async () => {
+      networkCalls += 1;
+      throw new TypeError('fetch failed: NXDOMAIN');
+    },
+  });
+
+  await assert.rejects(() => failingBounded.fetch('https://example.supabase.co/auth/v1/user'));
+  await assert.rejects(() => failingBounded.fetch('https://example.supabase.co/auth/v1/user'));
+  await assert.rejects(
+    () => failingBounded.fetch('https://example.supabase.co/auth/v1/user'),
+    /repeated network failures/
+  );
+  assert.equal(networkCalls, 2);
+  failingBounded.cleanup();
+
+  // 3. Resets consecutive failure counter after a successful Response
+  let callIndex = 0;
+  const recoveringBounded = createBoundedSupabaseFetch({
+    timeoutMs: 200,
+    maxConsecutiveFailures: 2,
+    baseFetch: async () => {
+      callIndex += 1;
+      if (callIndex === 1 || callIndex === 3) {
+        throw new TypeError('transient network error');
+      }
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    },
+  });
+
+  await assert.rejects(() => recoveringBounded.fetch('https://example.supabase.co/1'));
+  const okRes = await recoveringBounded.fetch('https://example.supabase.co/2');
+  assert.equal(okRes.status, 200);
+  await assert.rejects(() => recoveringBounded.fetch('https://example.supabase.co/3'));
+  const okRes2 = await recoveringBounded.fetch('https://example.supabase.co/4');
+  assert.equal(okRes2.status, 200);
+  assert.equal(callIndex, 4);
+  recoveringBounded.cleanup();
+});
+
+test('runWithTimeout resolves fast operations and cleanly handles timeouts without unhandled rejections', async () => {
+  const fast = await runWithTimeout(async () => 'ok', 200);
+  assert.deepEqual(fast, { timedOut: false, value: 'ok' });
+
+  let onTimeoutCalled = false;
+  const slow = await runWithTimeout(
+    () =>
+      new Promise<string>((_resolve, reject) => {
+        setTimeout(() => reject(new Error('late rejection after timeout')), 45);
+      }),
+    15,
+    () => {
+      onTimeoutCalled = true;
+    }
+  );
+  assert.deepEqual(slow, { timedOut: true });
+  assert.equal(onTimeoutCalled, true);
+  await new Promise((resolve) => setTimeout(resolve, 60));
 });

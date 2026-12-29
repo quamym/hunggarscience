@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { CURRENT_WAIVER_VERSION } from '@/lib/waivers';
+import { runWithTimeout, SERVER_AUTH_TIMEOUT_MS } from '@/lib/supabaseFetch';
 export { calculateAgeFromDob } from '@/lib/compliance/age18';
 
 export type AccountStatus =
@@ -56,26 +57,36 @@ export async function getAuthenticatedProfile(): Promise<{
   authId: string | null;
   authEmail: string | null;
 }> {
-  const supabase = await createSupabaseServerClient();
-  const {
-    data: { user: authUser },
-  } = await supabase.auth.getUser();
+  try {
+    const supabase = await createSupabaseServerClient();
+    const authResult = await runWithTimeout(
+      () => supabase.auth.getUser(),
+      SERVER_AUTH_TIMEOUT_MS
+    );
 
-  if (!authUser) {
+    if (authResult.timedOut) {
+      return { user: null, authId: null, authEmail: null };
+    }
+
+    const authUser = authResult.value.data?.user;
+    if (!authUser) {
+      return { user: null, authId: null, authEmail: null };
+    }
+
+    const { data: profile } = await supabase
+      .from('users')
+      .select('*')
+      .eq('id', authUser.id)
+      .maybeSingle<UserProfile>();
+
+    return {
+      user: profile ?? null,
+      authId: authUser.id,
+      authEmail: authUser.email ?? null,
+    };
+  } catch {
     return { user: null, authId: null, authEmail: null };
   }
-
-  const { data: profile } = await supabase
-    .from('users')
-    .select('*')
-    .eq('id', authUser.id)
-    .maybeSingle<UserProfile>();
-
-  return {
-    user: profile ?? null,
-    authId: authUser.id,
-    authEmail: authUser.email ?? null,
-  };
 }
 
 export async function requireActiveStudent(): Promise<
