@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 from typing import Any
@@ -57,12 +58,49 @@ NAMED_STYLE_HEADING = {
 }
 
 
-def _flatten_tabs(tabs: list[dict[str, Any]]) -> list[dict[str, Any]]:
-  out: list[dict[str, Any]] = []
+def _flatten_tabs(
+    tabs: list[dict[str, Any]], parent_id: str | None = None
+) -> list[tuple[dict[str, Any], str | None, bool]]:
+  out: list[tuple[dict[str, Any], str | None, bool]] = []
   for t in tabs:
-    out.append(t)
-    out.extend(_flatten_tabs(t.get("child_tabs") or []))
+    tp = t.get("tab_properties") or {}
+    tid = str(tp.get("tab_id") or "").strip() or None
+    out.append((t, parent_id, parent_id is not None))
+    out.extend(_flatten_tabs(t.get("child_tabs") or [], parent_id=tid))
   return out
+
+
+_CH_NUM_RE = re.compile(r"^(?:Ch\s+)?([1-9])(?:[:.]|\b)")
+_NS_CODE_RE = re.compile(r"\bNS-(?:0[1-9]|[12]\d|3[0-6])\b")
+
+
+def _infer_audio_overview_id(title: str, parent_title: str | None) -> str | None:
+  for candidate in (title, parent_title or ""):
+    m = _CH_NUM_RE.match(candidate.strip())
+    if m:
+      return f"AUDIO_0{m.group(1)}"
+  return None
+
+
+def _extract_linked_techniques(title: str, blocks: list[dict[str, Any]]) -> list[str]:
+  texts: list[str] = [title]
+  for blk in blocks:
+    btype = blk.get("type")
+    if btype in ("heading", "paragraph"):
+      for r in blk.get("runs") or []:
+        texts.append(str(r.get("text") or ""))
+    elif btype == "list":
+      for item in blk.get("items") or []:
+        for r in item.get("runs") or []:
+          texts.append(str(r.get("text") or ""))
+    elif btype == "table":
+      for row in blk.get("rows") or []:
+        for cell in row:
+          for para in cell:
+            for r in para.get("runs") or []:
+              texts.append(str(r.get("text") or ""))
+  matches = _NS_CODE_RE.findall(" ".join(texts))
+  return sorted(set(matches))
 
 
 def _is_true(obj: Any) -> bool:
@@ -149,9 +187,16 @@ def _is_ordered_list(lists_map: dict[str, Any], list_id: str, level: int) -> boo
 
 def compile_book(stub: dict[str, Any]) -> dict[str, Any]:
   flat_tabs = _flatten_tabs(stub.get("tabs") or [])
+  title_by_tab_id: dict[str, str] = {}
+  for t, _pid, _is_sub in flat_tabs:
+    tp = t.get("tab_properties") or {}
+    tid = str(tp.get("tab_id") or "").strip()
+    if tid:
+      title_by_tab_id[tid] = str(tp.get("title") or "").strip()
+
   chapters: list[dict[str, Any]] = []
 
-  for t in flat_tabs:
+  for t, parent_id, is_subtab in flat_tabs:
     tp = t.get("tab_properties") or {}
     tab_id = str(tp.get("tab_id") or "").strip()
     title = str(tp.get("title") or "").strip()
@@ -250,9 +295,17 @@ def compile_book(stub: dict[str, Any]) -> dict[str, Any]:
     if tab_id in BESPOKE_PLATES:
       blocks.append(BESPOKE_PLATES[tab_id])
 
+    parent_title = title_by_tab_id.get(parent_id) if parent_id else None
+    audio_overview_id = _infer_audio_overview_id(title, parent_title)
+    linked_techniques = _extract_linked_techniques(title, blocks)
+
     chapters.append({
         "tabId": tab_id,
+        "parentId": parent_id,
+        "isSubtab": is_subtab,
         "title": title,
+        "audioOverviewId": audio_overview_id,
+        "linkedTechniques": linked_techniques,
         "blocks": blocks,
     })
 

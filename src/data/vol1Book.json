@@ -6,7 +6,11 @@
   "chapters": [
     {
       "tabId": "t.0",
+      "parentId": null,
+      "isSubtab": false,
       "title": "Title",
+      "audioOverviewId": null,
+      "linkedTechniques": [],
       "blocks": [
         {
           "type": "paragraph",
@@ -72,7 +76,11 @@
     },
     {
       "tabId": "t.k3g0ids3drdj",
+      "parentId": null,
+      "isSubtab": false,
       "title": "Table of Contents",
+      "audioOverviewId": null,
+      "linkedTechniques": [],
       "blocks": [
         {
           "type": "heading",
@@ -840,7 +848,11 @@
     },
     {
       "tabId": "t.i6dhb4blc8kw",
+      "parentId": null,
+      "isSubtab": false,
       "title": "Introduction",
+      "audioOverviewId": null,
+      "linkedTechniques": [],
       "blocks": [
         {
           "type": "heading",
@@ -1842,7 +1854,14 @@
     },
     {
       "tabId": "t.qkg5kur3nngt",
+      "parentId": null,
+      "isSubtab": false,
       "title": "Ch 1: Scientific Paradigm, Lineage & Wu De",
+      "audioOverviewId": "AUDIO_01",
+      "linkedTechniques": [
+        "NS-01",
+        "NS-36"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -2571,7 +2590,43 @@
     },
     {
       "tabId": "t.nvaf4jl26e7y",
+      "parentId": "t.qkg5kur3nngt",
+      "isSubtab": true,
       "title": "1.1 The Biological Optimization Paradigm",
+      "audioOverviewId": "AUDIO_01",
+      "linkedTechniques": [
+        "NS-01",
+        "NS-02",
+        "NS-03",
+        "NS-04",
+        "NS-05",
+        "NS-06",
+        "NS-07",
+        "NS-08",
+        "NS-09",
+        "NS-10",
+        "NS-11",
+        "NS-12",
+        "NS-13",
+        "NS-14",
+        "NS-17",
+        "NS-19",
+        "NS-20",
+        "NS-21",
+        "NS-22",
+        "NS-23",
+        "NS-24",
+        "NS-25",
+        "NS-26",
+        "NS-27",
+        "NS-28",
+        "NS-29",
+        "NS-30",
+        "NS-32",
+        "NS-33",
+        "NS-34",
+        "NS-36"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -5984,7 +6039,23 @@
     },
     {
       "tabId": "t.waypnhqc2wf8",
+      "parentId": "t.qkg5kur3nngt",
+      "isSubtab": true,
       "title": "1.2 Verified Lineage vs. Wuxia Folklore",
+      "audioOverviewId": "AUDIO_01",
+      "linkedTechniques": [
+        "NS-01",
+        "NS-02",
+        "NS-03",
+        "NS-04",
+        "NS-10",
+        "NS-13",
+        "NS-26",
+        "NS-27",
+        "NS-32",
+        "NS-33",
+        "NS-36"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -9407,7 +9478,37 @@
     },
     {
       "tabId": "t.cty6eou09nbv",
+      "parentId": "t.qkg5kur3nngt",
+      "isSubtab": true,
       "title": "1.3 Wu De, Kwoon Etiquette & Neuro-Ethics",
+      "audioOverviewId": "AUDIO_01",
+      "linkedTechniques": [
+        "NS-01",
+        "NS-02",
+        "NS-03",
+        "NS-04",
+        "NS-05",
+        "NS-06",
+        "NS-10",
+        "NS-12",
+        "NS-13",
+        "NS-14",
+        "NS-15",
+        "NS-16",
+        "NS-17",
+        "NS-18",
+        "NS-19",
+        "NS-21",
+        "NS-22",
+        "NS-27",
+        "NS-28",
+        "NS-30",
+        "NS-32",
+        "NS-33",
+        "NS-34",
+        "NS-35",
+        "NS-36"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -16628,7 +16729,16 @@
     },
     {
       "tabId": "t.887p2i1nryk0",
+      "parentId": null,
+      "isSubtab": false,
       "title": "Ch 2: Rooted Stances, Core & Footwork",
+      "audioOverviewId": "AUDIO_02",
+      "linkedTechniques": [
+        "NS-03",
+        "NS-06",
+        "NS-07",
+        "NS-09"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -17733,7 +17843,22 @@
     },
     {
       "tabId": "t.51o4axcyiqn",
+      "parentId": "t.887p2i1nryk0",
+      "isSubtab": true,
       "title": "2.1 Ma Gong Physics & The 4 Core Stances",
+      "audioOverviewId": "AUDIO_02",
+      "linkedTechniques": [
+        "NS-02",
+        "NS-03",
+        "NS-04",
+        "NS-05",
+        "NS-06",
+        "NS-10",
+        "NS-11",
+        "NS-12",
+        "NS-20",
+        "NS-32"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -23115,7 +23240,13 @@
     },
     {
       "tabId": "t.4e4h1fml91op",
+      "parentId": "t.887p2i1nryk0",
+      "isSubtab": true,
       "title": "2.2 McGill Core Armor & Diaphragmatic IAP",
+      "audioOverviewId": "AUDIO_02",
+      "linkedTechniques": [
+        "NS-34"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -27014,7 +27145,21 @@
     },
     {
       "tabId": "t.hit9oos87ewg",
+      "parentId": "t.887p2i1nryk0",
+      "isSubtab": true,
       "title": "2.3 Spatial Footwork & Angular Geometry",
+      "audioOverviewId": "AUDIO_02",
+      "linkedTechniques": [
+        "NS-03",
+        "NS-04",
+        "NS-06",
+        "NS-07",
+        "NS-08",
+        "NS-09",
+        "NS-13",
+        "NS-21",
+        "NS-32"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -31013,7 +31158,17 @@
     },
     {
       "tabId": "t.df2j6y8s9x1g",
+      "parentId": null,
+      "isSubtab": false,
       "title": "Ch 3: Mobility, Biotensegrity & Bone Prep",
+      "audioOverviewId": "AUDIO_03",
+      "linkedTechniques": [
+        "NS-22",
+        "NS-23",
+        "NS-24",
+        "NS-33",
+        "NS-36"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -32622,7 +32777,21 @@
     },
     {
       "tabId": "t.9oovm96r5yx",
+      "parentId": "t.df2j6y8s9x1g",
+      "isSubtab": true,
       "title": "3.1 Joint CARs, PNF CRAC & Fascial Lines",
+      "audioOverviewId": "AUDIO_03",
+      "linkedTechniques": [
+        "NS-03",
+        "NS-04",
+        "NS-08",
+        "NS-10",
+        "NS-20",
+        "NS-21",
+        "NS-22",
+        "NS-23",
+        "NS-24"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -36128,7 +36297,16 @@
     },
     {
       "tabId": "t.lpmwpnf2s41b",
+      "parentId": "t.df2j6y8s9x1g",
+      "isSubtab": true,
       "title": "3.2 Baar Tendon Science & Wrist-Column Armor",
+      "audioOverviewId": "AUDIO_03",
+      "linkedTechniques": [
+        "NS-10",
+        "NS-12",
+        "NS-13",
+        "NS-34"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -38758,7 +38936,17 @@
     },
     {
       "tabId": "t.z41yvcrd4ks3",
+      "parentId": "t.df2j6y8s9x1g",
+      "isSubtab": true,
       "title": "3.3 Wolff's Law, Da Sam Sing & Dit Da Jow",
+      "audioOverviewId": "AUDIO_03",
+      "linkedTechniques": [
+        "NS-01",
+        "NS-03",
+        "NS-04",
+        "NS-33",
+        "NS-36"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -42479,7 +42667,28 @@
     },
     {
       "tabId": "t.72egkjmwhi2p",
+      "parentId": null,
+      "isSubtab": false,
       "title": "Ch 4: Ballistic Striking, Bridges & Kicks",
+      "audioOverviewId": "AUDIO_04",
+      "linkedTechniques": [
+        "NS-02",
+        "NS-10",
+        "NS-11",
+        "NS-12",
+        "NS-13",
+        "NS-14",
+        "NS-15",
+        "NS-16",
+        "NS-17",
+        "NS-18",
+        "NS-19",
+        "NS-20",
+        "NS-21",
+        "NS-28",
+        "NS-29",
+        "NS-34"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -44085,7 +44294,24 @@
     },
     {
       "tabId": "t.4vn66in5mtzb",
+      "parentId": "t.72egkjmwhi2p",
+      "isSubtab": true,
       "title": "4.1 Kinetic Summation & The 4 Core Strikes",
+      "audioOverviewId": "AUDIO_04",
+      "linkedTechniques": [
+        "NS-03",
+        "NS-04",
+        "NS-07",
+        "NS-08",
+        "NS-09",
+        "NS-10",
+        "NS-11",
+        "NS-12",
+        "NS-13",
+        "NS-28",
+        "NS-29",
+        "NS-34"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -48046,7 +48272,24 @@
     },
     {
       "tabId": "t.gkmz1dmiysnk",
+      "parentId": "t.72egkjmwhi2p",
+      "isSubtab": true,
       "title": "4.2 Centerline Theory & The 6 Core Bridges",
+      "audioOverviewId": "AUDIO_04",
+      "linkedTechniques": [
+        "NS-02",
+        "NS-08",
+        "NS-11",
+        "NS-12",
+        "NS-14",
+        "NS-15",
+        "NS-16",
+        "NS-17",
+        "NS-18",
+        "NS-19",
+        "NS-21",
+        "NS-33"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -52962,7 +53205,26 @@
     },
     {
       "tabId": "t.xwj6klitqf",
+      "parentId": "t.72egkjmwhi2p",
+      "isSubtab": true,
       "title": "4.3 Southern Kicks & Bimanual Pad Engines",
+      "audioOverviewId": "AUDIO_04",
+      "linkedTechniques": [
+        "NS-02",
+        "NS-04",
+        "NS-06",
+        "NS-07",
+        "NS-08",
+        "NS-10",
+        "NS-11",
+        "NS-12",
+        "NS-13",
+        "NS-17",
+        "NS-20",
+        "NS-21",
+        "NS-28",
+        "NS-29"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -56372,7 +56634,17 @@
     },
     {
       "tabId": "t.6tmm76qnz7vb",
+      "parentId": null,
+      "isSubtab": false,
       "title": "Ch 5: Combat Neuroscience, Haptics & Ground",
+      "audioOverviewId": "AUDIO_05",
+      "linkedTechniques": [
+        "NS-14",
+        "NS-25",
+        "NS-26",
+        "NS-27",
+        "NS-30"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -58168,7 +58440,23 @@
     },
     {
       "tabId": "t.fboq13hrzouj",
+      "parentId": "t.6tmm76qnz7vb",
+      "isSubtab": true,
       "title": "5.1 Amygdala SSR, Quiet Eye & Speed Drills",
+      "audioOverviewId": "AUDIO_05",
+      "linkedTechniques": [
+        "NS-02",
+        "NS-04",
+        "NS-07",
+        "NS-08",
+        "NS-09",
+        "NS-13",
+        "NS-14",
+        "NS-17",
+        "NS-19",
+        "NS-21",
+        "NS-36"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -61093,7 +61381,24 @@
     },
     {
       "tabId": "t.1n9ac6ma6r2p",
+      "parentId": "t.6tmm76qnz7vb",
+      "isSubtab": true,
       "title": "5.2 Haptic Ting Jin, 5 Coordinates & 4-Gate",
+      "audioOverviewId": "AUDIO_05",
+      "linkedTechniques": [
+        "NS-02",
+        "NS-04",
+        "NS-10",
+        "NS-11",
+        "NS-12",
+        "NS-14",
+        "NS-15",
+        "NS-16",
+        "NS-17",
+        "NS-18",
+        "NS-27",
+        "NS-30"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -64328,7 +64633,24 @@
     },
     {
       "tabId": "t.kx5qic3yv4t3",
+      "parentId": "t.6tmm76qnz7vb",
+      "isSubtab": true,
       "title": "5.3 Anti-Clinch, Breakfalls & Stand-Up",
+      "audioOverviewId": "AUDIO_05",
+      "linkedTechniques": [
+        "NS-01",
+        "NS-04",
+        "NS-10",
+        "NS-11",
+        "NS-13",
+        "NS-16",
+        "NS-18",
+        "NS-19",
+        "NS-21",
+        "NS-25",
+        "NS-26",
+        "NS-36"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -68296,7 +68618,13 @@
     },
     {
       "tabId": "t.3bzzng7xh69r",
+      "parentId": null,
+      "isSubtab": false,
       "title": "Ch 6: Classical Taolu — Lau Gar Kuen",
+      "audioOverviewId": "AUDIO_06",
+      "linkedTechniques": [
+        "NS-32"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -69544,7 +69872,15 @@
     },
     {
       "tabId": "t.g73bp9k6fjl3",
+      "parentId": "t.3bzzng7xh69r",
+      "isSubtab": true,
       "title": "6.1 Taolu Neuroplasticity & Chunking Science",
+      "audioOverviewId": "AUDIO_06",
+      "linkedTechniques": [
+        "NS-03",
+        "NS-04",
+        "NS-32"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -71410,7 +71746,34 @@
     },
     {
       "tabId": "t.24l2er726lql",
+      "parentId": "t.3bzzng7xh69r",
+      "isSubtab": true,
       "title": "6.2 Lau Gar Kuen: 3-Section Technical Guide",
+      "audioOverviewId": "AUDIO_06",
+      "linkedTechniques": [
+        "NS-01",
+        "NS-03",
+        "NS-04",
+        "NS-05",
+        "NS-06",
+        "NS-07",
+        "NS-08",
+        "NS-09",
+        "NS-10",
+        "NS-11",
+        "NS-12",
+        "NS-13",
+        "NS-14",
+        "NS-15",
+        "NS-16",
+        "NS-17",
+        "NS-18",
+        "NS-19",
+        "NS-20",
+        "NS-21",
+        "NS-32",
+        "NS-36"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -74654,7 +75017,30 @@
     },
     {
       "tabId": "t.ffak2vg0mcsu",
+      "parentId": "t.3bzzng7xh69r",
+      "isSubtab": true,
       "title": "6.3 Ecological Slice Sparring: 3 Pad Slices",
+      "audioOverviewId": "AUDIO_06",
+      "linkedTechniques": [
+        "NS-02",
+        "NS-03",
+        "NS-06",
+        "NS-08",
+        "NS-09",
+        "NS-10",
+        "NS-11",
+        "NS-12",
+        "NS-13",
+        "NS-14",
+        "NS-15",
+        "NS-16",
+        "NS-17",
+        "NS-18",
+        "NS-19",
+        "NS-20",
+        "NS-21",
+        "NS-32"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -77534,7 +77920,25 @@
     },
     {
       "tabId": "t.o6tdab7w2pa0",
+      "parentId": null,
+      "isSubtab": false,
       "title": "Ch 7: The Teacher's Handbook & Testing Gate",
+      "audioOverviewId": "AUDIO_07",
+      "linkedTechniques": [
+        "NS-01",
+        "NS-03",
+        "NS-04",
+        "NS-10",
+        "NS-21",
+        "NS-23",
+        "NS-25",
+        "NS-27",
+        "NS-31",
+        "NS-32",
+        "NS-33",
+        "NS-35",
+        "NS-36"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -79072,7 +79476,46 @@
     },
     {
       "tabId": "t.oaojyrto1uh1",
+      "parentId": "t.o6tdab7w2pa0",
+      "isSubtab": true,
       "title": "7.1 90-Min Class Clock & 30-Lesson Roadmap",
+      "audioOverviewId": "AUDIO_07",
+      "linkedTechniques": [
+        "NS-01",
+        "NS-02",
+        "NS-03",
+        "NS-04",
+        "NS-05",
+        "NS-06",
+        "NS-07",
+        "NS-08",
+        "NS-09",
+        "NS-10",
+        "NS-11",
+        "NS-12",
+        "NS-13",
+        "NS-14",
+        "NS-15",
+        "NS-16",
+        "NS-17",
+        "NS-18",
+        "NS-19",
+        "NS-20",
+        "NS-21",
+        "NS-22",
+        "NS-23",
+        "NS-24",
+        "NS-25",
+        "NS-26",
+        "NS-27",
+        "NS-28",
+        "NS-29",
+        "NS-30",
+        "NS-32",
+        "NS-33",
+        "NS-34",
+        "NS-36"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -82788,7 +83231,44 @@
     },
     {
       "tabId": "t.tp6gt48tdv7d",
+      "parentId": "t.o6tdab7w2pa0",
+      "isSubtab": true,
       "title": "7.2 Shifu's Biomechanical Diagnostic Guide",
+      "audioOverviewId": "AUDIO_07",
+      "linkedTechniques": [
+        "NS-01",
+        "NS-02",
+        "NS-03",
+        "NS-04",
+        "NS-05",
+        "NS-06",
+        "NS-07",
+        "NS-08",
+        "NS-09",
+        "NS-10",
+        "NS-11",
+        "NS-12",
+        "NS-13",
+        "NS-14",
+        "NS-15",
+        "NS-16",
+        "NS-17",
+        "NS-18",
+        "NS-19",
+        "NS-20",
+        "NS-21",
+        "NS-22",
+        "NS-23",
+        "NS-25",
+        "NS-26",
+        "NS-27",
+        "NS-30",
+        "NS-31",
+        "NS-32",
+        "NS-33",
+        "NS-34",
+        "NS-36"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -85368,7 +85848,41 @@
     },
     {
       "tabId": "t.9kmnhgb5dx6p",
+      "parentId": "t.o6tdab7w2pa0",
+      "isSubtab": true,
       "title": "7.3 White Sash Exam Rubric & Warrior Essay",
+      "audioOverviewId": "AUDIO_07",
+      "linkedTechniques": [
+        "NS-01",
+        "NS-02",
+        "NS-03",
+        "NS-04",
+        "NS-05",
+        "NS-06",
+        "NS-07",
+        "NS-08",
+        "NS-09",
+        "NS-10",
+        "NS-13",
+        "NS-14",
+        "NS-19",
+        "NS-20",
+        "NS-21",
+        "NS-22",
+        "NS-23",
+        "NS-24",
+        "NS-25",
+        "NS-26",
+        "NS-27",
+        "NS-28",
+        "NS-29",
+        "NS-30",
+        "NS-31",
+        "NS-32",
+        "NS-33",
+        "NS-34",
+        "NS-36"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -87605,7 +88119,11 @@
     },
     {
       "tabId": "t.ikck89m7ugp6",
+      "parentId": null,
+      "isSubtab": false,
       "title": "Ch 8: Legacy Practices Retired & Replaced",
+      "audioOverviewId": "AUDIO_08",
+      "linkedTechniques": [],
       "blocks": [
         {
           "type": "heading",
@@ -88352,7 +88870,14 @@
     },
     {
       "tabId": "t.dzh9ke50eutb",
+      "parentId": "t.ikck89m7ugp6",
+      "isSubtab": true,
       "title": "8.1 Spine, Joints, Strikes & Stance Myths",
+      "audioOverviewId": "AUDIO_08",
+      "linkedTechniques": [
+        "NS-22",
+        "NS-23"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -90080,7 +90605,11 @@
     },
     {
       "tabId": "t.ievym5244s10",
+      "parentId": "t.ikck89m7ugp6",
+      "isSubtab": true,
       "title": "8.2 Combat Brain, Qigong, Jow Toxins & Fuel",
+      "audioOverviewId": "AUDIO_08",
+      "linkedTechniques": [],
       "blocks": [
         {
           "type": "heading",
@@ -92287,7 +92816,17 @@
     },
     {
       "tabId": "t.iprb2negwodj",
+      "parentId": "t.ikck89m7ugp6",
+      "isSubtab": true,
       "title": "8.3 Forms Bloat, Optional Tracks & Culture",
+      "audioOverviewId": "AUDIO_08",
+      "linkedTechniques": [
+        "NS-01",
+        "NS-03",
+        "NS-16",
+        "NS-32",
+        "NS-36"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -94010,7 +94549,13 @@
     },
     {
       "tabId": "t.heywhl9pnqp6",
+      "parentId": null,
+      "isSubtab": false,
       "title": "Ch 9: Off-Mat Health, Sleep & Brain Science",
+      "audioOverviewId": "AUDIO_09",
+      "linkedTechniques": [
+        "NS-33"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -94749,7 +95294,20 @@
     },
     {
       "tabId": "t.x6bmgzt6wkn8",
+      "parentId": "t.heywhl9pnqp6",
+      "isSubtab": true,
       "title": "9.1 Sleep Architecture, Light & Consolidation",
+      "audioOverviewId": "AUDIO_09",
+      "linkedTechniques": [
+        "NS-01",
+        "NS-02",
+        "NS-14",
+        "NS-19",
+        "NS-22",
+        "NS-32",
+        "NS-33",
+        "NS-36"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -95941,7 +96499,17 @@
     },
     {
       "tabId": "t.vlo6rh49cae",
+      "parentId": "t.heywhl9pnqp6",
+      "isSubtab": true,
       "title": "9.2 Autonomic Control, NSDR & Neuroplasticity",
+      "audioOverviewId": "AUDIO_09",
+      "linkedTechniques": [
+        "NS-02",
+        "NS-03",
+        "NS-08",
+        "NS-27",
+        "NS-32"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -97077,7 +97645,20 @@
     },
     {
       "tabId": "t.8h6fbv73f4t6",
+      "parentId": "t.heywhl9pnqp6",
+      "isSubtab": true,
       "title": "9.3 Zone 2 Engine, Collagen Fuel & Readiness",
+      "audioOverviewId": "AUDIO_09",
+      "linkedTechniques": [
+        "NS-03",
+        "NS-10",
+        "NS-21",
+        "NS-22",
+        "NS-28",
+        "NS-32",
+        "NS-33",
+        "NS-34"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -98447,7 +99028,33 @@
     },
     {
       "tabId": "t.vnuk9w2gsm4n",
+      "parentId": null,
+      "isSubtab": false,
       "title": "Outro",
+      "audioOverviewId": null,
+      "linkedTechniques": [
+        "NS-01",
+        "NS-02",
+        "NS-03",
+        "NS-06",
+        "NS-07",
+        "NS-09",
+        "NS-10",
+        "NS-13",
+        "NS-14",
+        "NS-19",
+        "NS-20",
+        "NS-21",
+        "NS-22",
+        "NS-23",
+        "NS-25",
+        "NS-26",
+        "NS-27",
+        "NS-30",
+        "NS-32",
+        "NS-33",
+        "NS-36"
+      ],
       "blocks": [
         {
           "type": "heading",
@@ -99737,7 +100344,48 @@
     },
     {
       "tabId": "t.8vrtxvvblvxi",
+      "parentId": null,
+      "isSubtab": false,
       "title": "Appendix A: No Sash Workout-by-Workout Curriculum",
+      "audioOverviewId": null,
+      "linkedTechniques": [
+        "NS-01",
+        "NS-02",
+        "NS-03",
+        "NS-04",
+        "NS-05",
+        "NS-06",
+        "NS-07",
+        "NS-08",
+        "NS-09",
+        "NS-10",
+        "NS-11",
+        "NS-12",
+        "NS-13",
+        "NS-14",
+        "NS-15",
+        "NS-16",
+        "NS-17",
+        "NS-18",
+        "NS-19",
+        "NS-20",
+        "NS-21",
+        "NS-22",
+        "NS-23",
+        "NS-24",
+        "NS-25",
+        "NS-26",
+        "NS-27",
+        "NS-28",
+        "NS-29",
+        "NS-30",
+        "NS-31",
+        "NS-32",
+        "NS-33",
+        "NS-34",
+        "NS-35",
+        "NS-36"
+      ],
       "blocks": [
         {
           "type": "heading",

@@ -42,9 +42,9 @@ interface BookTableCellParagraph {
 type BookBlock =
   | {
       type: 'heading';
-      level: 1 | 2 | 3 | 4;
+      level: number;
       isSubtitle?: boolean;
-      id: string;
+      id?: string;
       runs: BookRun[];
     }
   | {
@@ -64,11 +64,11 @@ type BookBlock =
 
 interface BookChapter {
   tabId: string;
-  parentId: string | null;
-  isSubtab: boolean;
+  parentId?: string | null;
+  isSubtab?: boolean;
   title: string;
-  audioOverviewId: string | null;
-  linkedTechniques: string[];
+  audioOverviewId?: string | null;
+  linkedTechniques?: string[];
   blocks: BookBlock[];
 }
 
@@ -98,21 +98,21 @@ const TECH_TITLES: Record<string, string> = Object.fromEntries(
   })
 );
 
-function runsToText(runs: BookRun[]): string {
-  return runs.map((r) => r.text).join('');
+function runsToText(runs?: BookRun[]): string {
+  return (runs ?? []).map((r) => r.text).join('');
 }
 
 function chapterSearchText(ch: BookChapter): string {
-  const parts: string[] = [ch.title, ...ch.linkedTechniques];
-  for (const blk of ch.blocks) {
+  const parts: string[] = [ch.title, ...(ch.linkedTechniques ?? [])];
+  for (const blk of ch.blocks ?? []) {
     if (blk.type === 'heading' || blk.type === 'paragraph') {
       parts.push(runsToText(blk.runs));
     } else if (blk.type === 'list') {
-      for (const it of blk.items) parts.push(runsToText(it.runs));
+      for (const it of blk.items ?? []) parts.push(runsToText(it.runs));
     } else if (blk.type === 'figure') {
       parts.push(blk.alt, blk.caption ?? '');
     } else if (blk.type === 'table') {
-      for (const row of blk.rows) {
+      for (const row of blk.rows ?? []) {
         for (const cell of row) {
           for (const para of cell) parts.push(runsToText(para.runs));
         }
@@ -179,6 +179,7 @@ export default function Vol1BookReaderClient({
   const audioMeta = activeChapter?.audioOverviewId
     ? AUDIO_META_BY_ID.get(activeChapter.audioOverviewId) ?? null
     : null;
+  const activeLinkedTechniques = activeChapter?.linkedTechniques ?? [];
 
   function openSection(tabId: string) {
     if (!validTabIds.has(tabId)) return;
@@ -195,8 +196,8 @@ export default function Vol1BookReaderClient({
     );
   }
 
-  function renderRuns(runs: BookRun[]) {
-    return runs.map((r, idx) => {
+  function renderRuns(runs?: BookRun[]) {
+    return (runs ?? []).map((r, idx) => {
       const cls = [
         r.bold ? 'font-bold text-sumi' : '',
         r.italic ? 'italic' : '',
@@ -412,12 +413,12 @@ export default function Vol1BookReaderClient({
           </div>
 
           {/* Linked Biomechanics Vector Cards */}
-          {activeChapter.linkedTechniques.length > 0 && (
+          {activeLinkedTechniques.length > 0 && (
             <div className="mb-6 flex flex-wrap items-center gap-1.5 rounded-xl border border-inkborder bg-xuan/70 px-3.5 py-2.5">
               <span className="mr-1 font-mono text-[10px] font-bold uppercase tracking-wider text-sumi-muted">
                 Referenced Drills:
               </span>
-              {activeChapter.linkedTechniques.map((code) => (
+              {activeLinkedTechniques.map((code) => (
                 <div
                   key={code}
                   className="inline-flex items-center rounded-md border border-inkborder bg-white px-2 py-0.5 text-[11px] font-mono text-sumi"
@@ -434,7 +435,7 @@ export default function Vol1BookReaderClient({
 
           {/* Rendered Content Blocks */}
           <div className="space-y-4 text-[15px] leading-relaxed text-sumi">
-            {activeChapter.blocks.map((blk, i) => {
+            {(activeChapter?.blocks ?? []).map((blk, i) => {
               if (blk.type === 'heading') {
                 if (blk.level === 1) {
                   return (
