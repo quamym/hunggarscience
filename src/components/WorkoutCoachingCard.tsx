@@ -4,11 +4,13 @@ import {
   AlertTriangle,
   CheckCircle2,
   Compass,
+  Flag,
   ShieldAlert,
   Sparkles,
   User,
 } from 'lucide-react';
 import HelpBubble from '@/components/HelpBubble';
+import ShifuWarmupCheckInCard from '@/components/ShifuWarmupCheckInCard';
 import { HELP_BUBBLES } from '@/lib/tutorialCopy';
 import type { BlockCoachingDetail, WorkoutBlock } from '@/engine/types';
 
@@ -21,6 +23,10 @@ interface WorkoutCoachingCardProps {
   darkSurface?: boolean;
   isMinor?: boolean;
   isFlowTimerRunning?: boolean;
+  needsReview?: boolean;
+  onToggleReview?: () => void;
+  showWarmupCheckIn?: boolean;
+  warmupDefaultOpen?: boolean;
 }
 
 export default function WorkoutCoachingCard({
@@ -32,6 +38,10 @@ export default function WorkoutCoachingCard({
   darkSurface = false,
   isMinor = false,
   isFlowTimerRunning = false,
+  needsReview = false,
+  onToggleReview,
+  showWarmupCheckIn = false,
+  warmupDefaultOpen = true,
 }: WorkoutCoachingCardProps) {
   const hideFaultsForFlow = Boolean(coaching.isFlowRound && isFlowTimerRunning);
 
@@ -84,7 +94,36 @@ export default function WorkoutCoachingCard({
         {coaching.cantoneseLabel && (
           <span className={`font-medium ${mutedTone}`}>{coaching.cantoneseLabel}</span>
         )}
+        {onToggleReview && (
+          <button
+            type="button"
+            aria-pressed={needsReview}
+            onClick={onToggleReview}
+            className={`ml-auto inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-semibold transition ${
+              needsReview
+                ? 'border-brass bg-brass text-sumi-ebony'
+                : darkSurface
+                  ? 'border-white/20 bg-white/5 text-xuan-card/85 hover:bg-white/10'
+                  : 'border-inkborder bg-white text-sumi-muted hover:text-sumi'
+            }`}
+          >
+            <Flag className="h-3 w-3" />
+            <span>
+              {needsReview
+                ? 'Needs Review ✓ (Clear)'
+                : 'Mark: Needs Review (Not Proficient Yet)'}
+            </span>
+          </button>
+        )}
       </div>
+
+      {/* Collapsible Shifu 4-Question Warm-Up Check-In (Exercise 1 only) */}
+      {showWarmupCheckIn && (
+        <ShifuWarmupCheckInCard
+          darkSurface={darkSurface}
+          defaultOpen={warmupDefaultOpen}
+        />
+      )}
 
       {/* 4-Tile Sets / Reps / Rest / Breath Strip */}
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -121,7 +160,7 @@ export default function WorkoutCoachingCard({
                   : 'border-brass/50 bg-brass/10 text-sumi'
               }`}
             >
-              Hold Cap &lt;= {block.prescription.isometricHoldSec}s (Baar &lt;= 600s/session)
+              Hold Cap &lt;= {block.prescription.isometricHoldSec}s (Baar &lt;= 600s/session — 10 min hold cap)
             </span>
           ) : null}
           {block.prescription.daSamSingCycles ? (
@@ -132,7 +171,7 @@ export default function WorkoutCoachingCard({
                   : 'border-brass/50 bg-brass/10 text-sumi'
               }`}
             >
-              {block.prescription.daSamSingCycles} cycles MAX (Rubin &lt;= 48, &gt;= 48h rest)
+              {block.prescription.daSamSingCycles} cycles MAX (Rubin &lt;= 48, &gt;= 48h bone rest)
             </span>
           ) : null}
         </div>

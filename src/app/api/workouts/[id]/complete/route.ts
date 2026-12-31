@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { requireActiveStudent } from '@/lib/guards';
+import { calculateAgeFromDob, requireActiveStudent } from '@/lib/guards';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { loadPublishedCatalog } from '@/lib/catalog';
 import { resolveDrillSwap } from '@/engine/workoutBuilder';
@@ -9,6 +9,7 @@ import {
   buildTechniqueProgressUpserts,
   deriveCompletedPhaseIndices,
   hydrateSpiralStateFromRows,
+  shouldAdvanceLessonPointer,
   trackIdToSlug,
   type ExistingTechniqueProgress,
   type SpiralProgressRow,
@@ -80,6 +81,8 @@ export async function PATCH(
         readinessTier?: ReadinessTier;
         unlockedTracks?: TrackId[];
         isMinorStudent?: boolean;
+        studentAgeYears?: number;
+        reviewTechniqueCodes?: string[];
         workoutType?: 'LESSON' | 'DYNAMIC_SPIRAL';
         lessonNumber?: number;
       };
@@ -108,12 +111,23 @@ export async function PATCH(
         (spiralRes.data ?? []) as unknown as SpiralProgressRow[]
       );
 
+      let studentAgeYears = storedPayload.requestContext?.studentAgeYears;
+      if (studentAgeYears === undefined && user.date_of_birth) {
+        try {
+          studentAgeYears = calculateAgeFromDob(user.date_of_birth);
+        } catch {
+          studentAgeYears = undefined;
+        }
+      }
+
       const swapReq: WorkoutRequest = {
         studentId: user.id,
         durationMinutes: session.duration_minutes as 30 | 60 | 90,
         trackMode: session.track_mode as TrackMode,
         unlockedTracks,
         isMinorStudent: storedPayload.requestContext?.isMinorStudent ?? user.is_minor,
+        studentAgeYears,
+        reviewTechniqueCodes: storedPayload.requestContext?.reviewTechniqueCodes,
         environment: {
           spaceTier: storedPayload.requestContext?.spaceTier ?? 'STANDARD',
           availableGear: storedPayload.requestContext?.availableGear ?? ['NONE', 'WALL', 'TIMER_ONLY'],
@@ -174,7 +188,7 @@ export async function PATCH(
         totalDaSamSingCycles: updatedDss,
       };
 
-      const { error: swapUpdateErr } = await admin
+      const { data: swappedSession, error: swapUpdateErr } = await admin
         .from('workout_sessions')
         .update({
           generated_blocks_json: {
@@ -184,10 +198,21 @@ export async function PATCH(
           total_isometric_seconds: updatedIso,
           total_da_sam_sing_cycles: updatedDss,
         })
-        .eq('id', sessionId);
+        .eq('id', sessionId)
+        .eq('user_id', user.id)
+        .eq('credit_status', 'IN_PROGRESS')
+        .is('completed_at', null)
+        .select('id')
+        .maybeSingle();
 
       if (swapUpdateErr) {
         return NextResponse.json({ error: swapUpdateErr.message }, { status: 500 });
+      }
+      if (!swappedSession) {
+        return NextResponse.json(
+          { error: 'Cannot swap drill after workout completion' },
+          { status: 409 }
+        );
       }
 
       return NextResponse.json({ ok: true, replacement, workout: updatedWorkout });
@@ -375,10 +400,12 @@ export async function PATCH(
           storedPayload.briefing?.workoutType === 'LESSON'
             ? storedPayload.briefing?.lessonNumber
             : undefined;
-        const shouldAdvanceLesson =
-          (completedLessonNum === undefined ||
-            completedLessonNum === currentLessonNum) &&
-          currentLessonNum < gateCapLesson;
+        const shouldAdvanceLesson = shouldAdvanceLessonPointer({
+          workoutType: storedPayload.briefing?.workoutType,
+          completedLessonNum,
+          currentLessonNum,
+          gateCapLesson,
+        });
 
         const resolvedNextLesson = shouldAdvanceLesson
           ? currentLessonNum + 1
@@ -388,7 +415,10 @@ export async function PATCH(
           const { error: enrollmentUpdateErr } = await admin
             .from('student_track_enrollments')
             .update({ current_lesson_number: resolvedNextLesson })
-            .eq('id', enrollment.id);
+            .eq('id', enrollment.id)
+            .eq('current_lesson_number', currentLessonNum)
+            .select('id')
+            .maybeSingle();
           if (enrollmentUpdateErr) {
             return NextResponse.json({ error: enrollmentUpdateErr.message }, { status: 500 });
           }

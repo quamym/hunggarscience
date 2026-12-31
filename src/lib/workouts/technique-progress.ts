@@ -309,3 +309,21 @@ export function buildTechniqueProgressUpserts(
 
   return rows;
 }
+
+/**
+ * Strictly guards lesson progression so only an eligible LESSON workout matching
+ * the student's current lesson pointer (and strictly below the Gate cap) advances it.
+ */
+export function shouldAdvanceLessonPointer(params: {
+  workoutType?: string | null;
+  completedLessonNum?: number | null;
+  currentLessonNum: number;
+  gateCapLesson: number;
+}): boolean {
+  return (
+    params.workoutType === 'LESSON' &&
+    typeof params.completedLessonNum === 'number' &&
+    params.completedLessonNum === params.currentLessonNum &&
+    params.currentLessonNum < params.gateCapLesson
+  );
+}

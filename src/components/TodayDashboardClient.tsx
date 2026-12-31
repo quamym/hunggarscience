@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -29,6 +29,18 @@ import {
 } from '@/data/lessonWorkouts';
 import { getTechniqueCoaching } from '@/data/techniqueCoaching';
 import { WORKOUT_SECTIONS } from '@/lib/workouts/workoutEnricher';
+import {
+  DEFAULT_CHECK_IN_STATE,
+  loadSavedCheckIn,
+  saveCheckIn,
+  toAvailableGear,
+  type ActiveReadinessTier,
+} from '@/lib/workouts/checkInStorage';
+import {
+  loadReviewFlags,
+  removeReviewFlagInList,
+  saveReviewFlags,
+} from '@/lib/workouts/reviewFlags';
 import type {
   DurationMinutes,
   InjuryZone,
@@ -82,6 +94,8 @@ const INJURY_OPTIONS: InjuryZone[] = [
 export default function TodayDashboardClient(props: TodayDashboardProps) {
   const router = useRouter();
   const [workoutType, setWorkoutType] = useState<WorkoutType>('LESSON');
+  const [reviewMode, setReviewMode] = useState(false);
+  const [reviewFlags, setReviewFlags] = useState<string[]>([]);
   const [selectedLessonNumber, setSelectedLessonNumber] = useState<number>(
     Math.min(30, Math.max(1, props.currentLessonNumber || 1))
   );
@@ -89,14 +103,42 @@ export default function TodayDashboardClient(props: TodayDashboardProps) {
   const [trackMode, setTrackMode] = useState<TrackMode>(
     props.hasWhiteSash ? 'CONCURRENT_30_70' : 'SINGLE_NO_SASH'
   );
-  const [spaceTier, setSpaceTier] = useState<SpaceTier>('STANDARD');
-  const [hasPartner, setHasPartner] = useState(false);
-  const [hasHeavyBag, setHasHeavyBag] = useState(false);
-  const [sleepHours, setSleepHours] = useState<number>(7.5);
+  const [spaceTier, setSpaceTier] = useState<SpaceTier>(DEFAULT_CHECK_IN_STATE.spaceTier);
+  const [hasPartner, setHasPartner] = useState(DEFAULT_CHECK_IN_STATE.hasPartner);
+  const [hasHeavyBag, setHasHeavyBag] = useState(DEFAULT_CHECK_IN_STATE.hasHeavyBag);
+  const [sleepHours, setSleepHours] = useState<number>(DEFAULT_CHECK_IN_STATE.sleepHours);
   const [activeInjuries, setActiveInjuries] = useState<InjuryZone[]>([]);
+  const [readinessTier, setReadinessTier] = useState<ActiveReadinessTier>(
+    DEFAULT_CHECK_IN_STATE.readinessTier
+  );
+  const [hydratedPrefs, setHydratedPrefs] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const [launching, setLaunching] = useState<'MODE_A' | 'MODE_B' | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    const saved = loadSavedCheckIn();
+    setSpaceTier(saved.spaceTier);
+    setHasPartner(saved.hasPartner);
+    setHasHeavyBag(saved.hasHeavyBag);
+    setSleepHours(saved.sleepHours);
+    setActiveInjuries(saved.activeInjuries);
+    setReadinessTier(saved.readinessTier);
+    setReviewFlags(loadReviewFlags());
+    setHydratedPrefs(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hydratedPrefs) return;
+    saveCheckIn({
+      spaceTier,
+      hasPartner,
+      hasHeavyBag,
+      sleepHours,
+      activeInjuries,
+      readinessTier,
+    });
+  }, [hydratedPrefs, spaceTier, hasPartner, hasHeavyBag, sleepHours, activeInjuries, readinessTier]);
 
   const [goalDraft, setGoalDraft] = useState(props.pendingWeeklyTarget ?? props.weeklyTarget);
   const [goalStatus, setGoalStatus] = useState<string | null>(null);
@@ -151,31 +193,40 @@ export default function TodayDashboardClient(props: TodayDashboardProps) {
     );
   }
 
+  function clearFlag(code: string) {
+    setReviewFlags((prev) => {
+      const next = removeReviewFlagInList(prev, code);
+      saveReviewFlags(next);
+      return next;
+    });
+  }
+
   async function launchWorkout(chosenMode: 'MODE_A' | 'MODE_B') {
     setErrorMsg(null);
+    if (reviewMode && reviewFlags.length === 0) {
+      setErrorMsg('Mark at least one technique "Needs Review" inside a workout first.');
+      return;
+    }
     setLaunching(chosenMode);
     try {
-      const availableGear: Array<'NONE' | 'WALL' | 'TIMER_ONLY' | 'PARTNER' | 'HEAVY_BAG'> = [
-        'NONE',
-        'WALL',
-        'TIMER_ONLY',
-      ];
-      if (hasPartner) availableGear.push('PARTNER');
-      if (hasHeavyBag) availableGear.push('HEAVY_BAG');
+      const availableGear = toAvailableGear({ hasPartner, hasHeavyBag });
+      const effectiveType: WorkoutType = reviewMode ? 'DYNAMIC_SPIRAL' : workoutType;
 
       const res = await fetch('/api/workouts/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           durationMinutes: duration,
-          workoutType,
-          lessonNumber: workoutType === 'LESSON' ? selectedLessonNumber : undefined,
+          workoutType: effectiveType,
+          lessonNumber: effectiveType === 'LESSON' ? selectedLessonNumber : undefined,
           trackMode,
           chosenMode,
           spaceTier,
           availableGear,
           sleepHours,
           activeInjuries,
+          readinessTier,
+          reviewTechniqueCodes: reviewMode ? reviewFlags : undefined,
         }),
       });
       const data = (await res.json()) as { sessionId?: string; error?: string };
@@ -206,7 +257,8 @@ export default function TodayDashboardClient(props: TodayDashboardProps) {
     setGoalStatus(`Queued ${goalDraft}x/wk (${data.appliesAt})`);
   }
 
-  const safetyFlagActive = sleepHours < 6.0 || activeInjuries.length > 0;
+  const safetyFlagActive =
+    sleepHours < 6.0 || activeInjuries.length > 0 || readinessTier !== 'GREEN';
   const gateRangeInfo =
     GATE_LESSON_RANGES[
       Math.min(5, Math.max(1, props.currentGateNumber)) as 1 | 2 | 3 | 4 | 5
@@ -307,9 +359,12 @@ export default function TodayDashboardClient(props: TodayDashboardProps) {
           <div className="flex flex-wrap items-center gap-1 rounded-lg border border-inkborder bg-xuan p-1 text-xs font-semibold">
             <button
               type="button"
-              onClick={() => setWorkoutType('LESSON')}
+              onClick={() => {
+                setReviewMode(false);
+                setWorkoutType('LESSON');
+              }}
               className={`rounded-md px-3 py-1.5 transition ${
-                workoutType === 'LESSON'
+                !reviewMode && workoutType === 'LESSON'
                   ? 'bg-cinnabar text-xuan-card'
                   : 'text-sumi-muted hover:text-sumi'
               }`}
@@ -318,9 +373,12 @@ export default function TodayDashboardClient(props: TodayDashboardProps) {
             </button>
             <button
               type="button"
-              onClick={() => setWorkoutType('DYNAMIC_SPIRAL')}
+              onClick={() => {
+                setReviewMode(false);
+                setWorkoutType('DYNAMIC_SPIRAL');
+              }}
               className={`inline-flex items-center gap-1 rounded-md px-3 py-1.5 transition ${
-                workoutType === 'DYNAMIC_SPIRAL'
+                !reviewMode && workoutType === 'DYNAMIC_SPIRAL'
                   ? 'bg-sumi text-xuan-card'
                   : 'text-sumi-muted hover:text-sumi'
               }`}
@@ -328,11 +386,25 @@ export default function TodayDashboardClient(props: TodayDashboardProps) {
               <Sparkles className="h-3 w-3" />
               <span>21-Day Spiral Mix</span>
             </button>
+            <button
+              type="button"
+              onClick={() => {
+                setReviewMode(true);
+                setWorkoutType('DYNAMIC_SPIRAL');
+              }}
+              className={`inline-flex items-center gap-1 rounded-md px-3 py-1.5 transition ${
+                reviewMode
+                  ? 'bg-brass text-sumi-ebony'
+                  : 'text-sumi-muted hover:text-sumi'
+              }`}
+            >
+              <span>Review Session{reviewFlags.length > 0 ? ` (${reviewFlags.length})` : ''}</span>
+            </button>
           </div>
         </div>
 
         {/* Guided Lesson Progress Stepper & "Start Here" Preview */}
-        {workoutType === 'LESSON' && selectedPlan && (
+        {!reviewMode && workoutType === 'LESSON' && selectedPlan && (
           <div className="mt-5 space-y-4">
             {/* Current Gate Progress Pills */}
             <div className="rounded-lg border border-inkborder bg-xuan/70 p-3.5">
@@ -480,11 +552,51 @@ export default function TodayDashboardClient(props: TodayDashboardProps) {
         )}
 
         {/* Dynamic Spiral Info Note */}
-        {workoutType === 'DYNAMIC_SPIRAL' && (
+        {!reviewMode && workoutType === 'DYNAMIC_SPIRAL' && (
           <div className="mt-4 rounded-xl border border-inkborder bg-xuan/60 p-4 text-xs text-sumi-muted">
-            <strong className="text-sumi">21-Day Merzenich Spiral Mix:</strong> Automatically builds a
-            full 7-phase workout prioritizing drills you haven&apos;t practiced recently so earlier
-            foundations stay sharp. Still includes full reps, Watch-Out-For cues, and the Closing Ritual.
+            <strong className="text-sumi">21-Day Merzenich Spiral Mix (Freeform):</strong> Builds a
+            full 7-phase workout prioritizing drills you haven&apos;t practiced recently—with explicit
+            sets, reps/holds, rest, and tempo cues—without advancing your lesson number.
+          </div>
+        )}
+
+        {/* Review Session (Flagged Techniques) Panel */}
+        {reviewMode && (
+          <div className="mt-4 space-y-2.5 rounded-xl border border-brass/50 bg-brass/[0.08] p-4 text-xs">
+            <p className="font-bold text-sumi">
+              Review Session (Flagged Techniques) — Does Not Advance Lesson Number
+            </p>
+            <p className="text-sumi-muted">
+              Prioritizes techniques you marked &ldquo;Needs Review (Not Proficient Yet)&rdquo; in
+              CNS order with full sets, reps/holds, rest, and tempo cues while keeping all sleep,
+              injury, isometric, and youth safety caps active.
+            </p>
+            {reviewFlags.length > 0 ? (
+              <div className="flex flex-wrap gap-1.5">
+                {reviewFlags.map((code) => (
+                  <span
+                    key={code}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-brass/60 bg-white px-2.5 py-1 font-mono text-[11px] font-bold text-sumi"
+                  >
+                    <span>{code}</span>
+                    <button
+                      type="button"
+                      aria-label={`Clear ${code} from review list`}
+                      onClick={() => clearFlag(code)}
+                      className="text-cinnabar hover:opacity-75"
+                    >
+                      ×
+                    </button>
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <p className="rounded-lg border border-inkborder bg-white px-3 py-2 text-sumi-muted">
+                No techniques flagged yet. Open any workout and tap{' '}
+                <strong className="text-sumi">Mark: Needs Review (Not Proficient Yet)</strong> on
+                a drill you want to revisit.
+              </p>
+            )}
           </div>
         )}
 
@@ -551,13 +663,41 @@ export default function TodayDashboardClient(props: TodayDashboardProps) {
             </div>
           </div>
 
-          <div className="flex flex-col justify-end">
+          <div className="flex flex-col justify-end gap-2">
+            <div
+              role="group"
+              aria-label="Daily readiness tier"
+              className="grid grid-cols-3 gap-1.5"
+            >
+              {(
+                [
+                  { tier: 'GREEN', label: 'GREEN', active: 'border-jade bg-jade text-white' },
+                  { tier: 'AMBER', label: 'AMBER', active: 'border-brass bg-brass text-sumi-ebony' },
+                  { tier: 'RED', label: 'RED', active: 'border-cinnabar bg-cinnabar text-white' },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.tier}
+                  type="button"
+                  aria-pressed={readinessTier === opt.tier}
+                  onClick={() => setReadinessTier(opt.tier)}
+                  className={`min-h-[36px] rounded-lg border text-[11px] font-bold tracking-wide transition ${
+                    readinessTier === opt.tier
+                      ? opt.active
+                      : 'border-inkborder bg-white text-sumi-muted hover:text-sumi'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
             <div className="flex items-center justify-between gap-2 rounded-lg border border-inkborder bg-xuan px-3 py-2.5">
               <div className="text-xs">
                 <p className="font-semibold text-sumi">
                   {safetyFlagActive
-                    ? `Safety Check Active (Sleep ${sleepHours}h${activeInjuries.length > 0 ? `, ${activeInjuries.length} joint flag` : ''})`
-                    : `Space: ${spaceTier} • Sleep: ${sleepHours}h`}
+                    ? `Readiness: ${readinessTier} • Sleep ${sleepHours}h${activeInjuries.length > 0 ? `, ${activeInjuries.length} joint flag` : ''}`
+                    : `Readiness: ${readinessTier} • Space: ${spaceTier} • Sleep: ${sleepHours}h`}
                 </p>
               </div>
               <div className="flex items-center gap-1">
@@ -719,7 +859,7 @@ export default function TodayDashboardClient(props: TodayDashboardProps) {
           <div className="grid gap-3 sm:grid-cols-2">
             <button
               type="button"
-              disabled={launching !== null || props.accountStatus === 'PAUSED'}
+              disabled={launching !== null || props.accountStatus === 'PAUSED' || (reviewMode && reviewFlags.length === 0)}
               onClick={() => void launchWorkout('MODE_A')}
               className="qmma-btn-primary gap-2"
             >
@@ -727,15 +867,17 @@ export default function TodayDashboardClient(props: TodayDashboardProps) {
               <span>
                 {launching === 'MODE_A'
                   ? 'Building Workout...'
-                  : workoutType === 'LESSON'
-                    ? `Start Workout #${selectedLessonNumber} (Guided Timer)`
-                    : `Start Mode A: Guided Timer${props.preferredMode === 'MODE_A' ? ' (Default)' : ''}`}
+                  : reviewMode
+                    ? `Start Review Session (${reviewFlags.length})`
+                    : workoutType === 'LESSON'
+                      ? `Start Workout #${selectedLessonNumber} (Guided Timer)`
+                      : `Start Mode A: Guided Timer${props.preferredMode === 'MODE_A' ? ' (Default)' : ''}`}
               </span>
             </button>
 
             <button
               type="button"
-              disabled={launching !== null || props.accountStatus === 'PAUSED'}
+              disabled={launching !== null || props.accountStatus === 'PAUSED' || (reviewMode && reviewFlags.length === 0)}
               onClick={() => void launchWorkout('MODE_B')}
               className="qmma-btn-secondary gap-2"
             >
@@ -743,9 +885,11 @@ export default function TodayDashboardClient(props: TodayDashboardProps) {
               <span>
                 {launching === 'MODE_B'
                   ? 'Building Workout...'
-                  : workoutType === 'LESSON'
-                    ? `Open Workout #${selectedLessonNumber} (Workout Card)`
-                    : `Open Mode B: Scrollable Card${props.preferredMode === 'MODE_B' ? ' (Default)' : ''}`}
+                  : reviewMode
+                    ? `Open Review Card (${reviewFlags.length})`
+                    : workoutType === 'LESSON'
+                      ? `Open Workout #${selectedLessonNumber} (Workout Card)`
+                      : `Open Mode B: Scrollable Card${props.preferredMode === 'MODE_B' ? ' (Default)' : ''}`}
               </span>
             </button>
           </div>

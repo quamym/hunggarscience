@@ -827,7 +827,7 @@ export const TECHNIQUE_COACHING: Record<string, TechniqueCoachingSpec> = {
       { fault: 'Exceeding 48 cycles or training consecutive days.', fix: 'Cap strictly at 2×24 = 48 cycles with ≥ 48h recovery between bone days.' },
     ],
     soloAdaptation: 'SOLO SAFETY BLOCK: Never strike walls, doorframes, wooden poles, or hard objects solo. When training without a partner, swap automatically to NS-35A wrist-column planks / Fu Jow crushes (within Baar 600s cap) plus zero-impact mechanics shadow drills.',
-    minorAdjustment: 'Youth / Open Growth Plates (ages 7–13, under-18): replace partner bone-on-bone strikes with light 15%–20% pool-noodle or open-palm taps on muscular bellies ONLY (partner supervised).',
+    minorAdjustment: 'Youth / Open Growth Plates (<18): zero bone-on-bone limb clashes (5-Star WS-42: 15–30 cm air-gap mirror at 60 BPM). Replace supervised partner Da Sam Sing strikes with light 15%–20% pool-noodle or open-palm taps on muscular bellies ONLY.',
     safetyNote: 'Rubin Hard Cap: <= 48 cycles/session, <= 3x/wk, >= 48h spacing, muscular forearm bellies ONLY. Partner required—never hit walls/poles.',
     requiresPartnerByDefault: true,
   },
@@ -855,7 +855,7 @@ export const TECHNIQUE_COACHING: Record<string, TechniqueCoachingSpec> = {
     ],
     soloAdaptation: 'No heavy bag? Run crisp empty-air Double-Peak snap rounds focusing on zero heel lift, razor-straight wrist alignment, and brisk Chau Sau recoil—or use gentle 30% open-palm wall taps only if cleared.',
     orthopaedicRegression: 'Wrist sensitivity: substitute open-palm Fu Jow heel strikes (NS-13) instead of closed-fist strikes on heavy bags.',
-    minorAdjustment: 'Under-18 students: emphasize clean root alignment and crisp speed at controlled 50%–70% power with properly wrapped/padded wrists.',
+    minorAdjustment: 'Ages 13–17: wrapped & gloved Heavy Bag at <= 50% technique rounds ONLY (no bare Heavy Bag). Under 13 (children’s class): no Heavy Bag needed — focus mitts / shields only.',
     requiresHeavyBagByDefault: true,
   },
   'NS-35': {

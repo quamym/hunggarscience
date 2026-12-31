@@ -69,6 +69,7 @@ function scoreCandidate(
   loopCursor: number,
   lastEngine: EngineType | null,
   nowMs: number,
+  reviewCodes?: ReadonlySet<string>,
 ): number {
   const daysSince = entry?.lastPracticedAtUtc
     ? Math.min(30, Math.max(0, (nowMs - Date.parse(entry.lastPracticedAtUtc)) / 86_400_000))
@@ -77,6 +78,7 @@ function scoreCandidate(
   // Merzenich 21-day spiral decay: unpracticed or stale drills rank higher
   const stalenessScore = Math.min(21, daysSince) * 2;
   const underExposedBonus = (entry?.exposuresLast21d ?? 0) < 3 ? 10 : 0;
+  const reviewBonus = reviewCodes?.has(item.techniqueId.toUpperCase()) ? 100 : 0;
 
   let trackBonus = 0;
   if (item.trackId === 'VOL_1_NO_SASH') {
@@ -96,7 +98,136 @@ function scoreCandidate(
       ? -25
       : 0;
 
-  return stalenessScore + underExposedBonus + trackBonus + enginePenalty;
+  return stalenessScore + underExposedBonus + reviewBonus + trackBonus + enginePenalty;
+}
+
+const MINOR_PUSH_UP_RE =
+  /\b(?:\d+\s*×\s*\d+(?:–\d+)?\s*)?(?:\d+\s+)?(?:eccentric\s+)?2-Knuckle\s+Push-Ups\b/gi;
+
+export function isUnder13Minor(
+  req: Pick<WorkoutRequest, 'isMinorStudent' | 'studentAgeYears'>,
+): boolean {
+  if (!req.isMinorStudent) {
+    return false;
+  }
+  if (typeof req.studentAgeYears === 'number' && Number.isFinite(req.studentAgeYears)) {
+    return req.studentAgeYears < 13;
+  }
+  // Conservative safety fallback when <18 age/DOB is unknown: no Heavy Bag (mitts/shields only)
+  return true;
+}
+
+export interface MinorPrescriptionCapsInput {
+  techniqueId: string;
+  title: string;
+  isoAllowed: number;
+  minorHorseIsoUsed: number;
+  isMinor: boolean;
+  isUnder13: boolean;
+  cadenceNote: string;
+  requiredGear?: GearItem[];
+  dssAllowed?: number;
+  prescription: {
+    setsLabel: string;
+    repsOrHoldLabel: string;
+    restLabel: string;
+    tempoOrBreathLabel: string;
+  };
+}
+
+export interface MinorPrescriptionCapsResult {
+  isoAllowed: number;
+  minorHorseIsoDelta: number;
+  title: string;
+  cadenceNote: string;
+  prescription: {
+    setsLabel: string;
+    repsOrHoldLabel: string;
+    restLabel: string;
+    tempoOrBreathLabel: string;
+  };
+  banners: string[];
+}
+
+export function applyMinorPrescriptionCaps(
+  input: MinorPrescriptionCapsInput,
+): MinorPrescriptionCapsResult {
+  let isoAllowed = input.isoAllowed;
+  let minorHorseIsoDelta = 0;
+  let title = input.title;
+  let cadenceNote = input.cadenceNote;
+  const prescription = { ...input.prescription };
+  const banners: string[] = [];
+
+  if (!input.isMinor) {
+    return { isoAllowed, minorHorseIsoDelta, title, cadenceNote, prescription, banners };
+  }
+
+  // NS-03: Sei Ping Ma capped at <= 45s/set, <= 90s session total (shallow 45°-50°)
+  if (input.techniqueId === 'NS-03' && isoAllowed > 0) {
+    const minorRemaining = Math.max(0, 90 - input.minorHorseIsoUsed);
+    isoAllowed = Math.min(isoAllowed, 45, minorRemaining);
+    minorHorseIsoDelta = isoAllowed;
+    if (isoAllowed > 0) {
+      prescription.repsOrHoldLabel = `Youth-capped hold (${isoAllowed}s max, shallow 45°–50°)`;
+      cadenceNote = `Youth-capped Sei Ping Ma (${isoAllowed}s max, shallow 45°–50°, relaxed nasal breath).`;
+    }
+  }
+
+  // NS-35: never prescribe full-body 2-Knuckle Push-Ups to <18 students
+  if (input.techniqueId === 'NS-35') {
+    const replaced = prescription.repsOrHoldLabel.replace(
+      MINOR_PUSH_UP_RE,
+      'wall-incline or knee-plank 2-knuckle holds (5mm pinky-side gap)',
+    );
+    prescription.repsOrHoldLabel =
+      replaced !== prescription.repsOrHoldLabel
+        ? replaced
+        : /push-?up/i.test(prescription.repsOrHoldLabel)
+          ? 'Wall-incline or knee-plank 2-knuckle holds (5mm pinky-side gap)'
+          : prescription.repsOrHoldLabel;
+    cadenceNote = cadenceNote.replace(
+      MINOR_PUSH_UP_RE,
+      'wall-incline or knee-plank 2-knuckle holds (5mm pinky-side gap)',
+    );
+  }
+
+  // NS-33: <18 zero bone-on-bone limb clashes (5-Star air-gap mirror at 60 BPM)
+  if (input.techniqueId === 'NS-33' && (input.dssAllowed ?? 0) > 0) {
+    prescription.repsOrHoldLabel = `${Math.min(input.dssAllowed ?? 24, 48)} light taps (15–20% pool noodle / open palm; zero limb clashes)`;
+    prescription.tempoOrBreathLabel =
+      'Partner-supervised muscular belly ONLY (5-Star: 15–30 cm air-gap mirror at 60 BPM)';
+  }
+
+  // NS-34 / Heavy Bag tiered youth rule (2026-12-31 live ruling):
+  //   - Ages 13–17: wrapped & gloved Heavy Bag <= 50% (no bare Heavy Bag)
+  //   - Under 13: no Heavy Bag — focus mitts / shields only
+  const isHeavyBagDrill =
+    input.techniqueId === 'NS-34' || Boolean(input.requiredGear?.includes('HEAVY_BAG'));
+  if (isHeavyBagDrill) {
+    if (input.isUnder13) {
+      title = title.replace(/Heavy Bag/gi, 'Focus Mitts / Shields');
+      prescription.repsOrHoldLabel =
+        'Focus mitts / shields or shadow rounds (no heavy bag <13)';
+      prescription.tempoOrBreathLabel = 'Crisp root & snap — mitts/shields only (<13)';
+      cadenceNote =
+        'Under 13: no Heavy Bag needed — focus mitts / shields or empty-air snap rounds only.';
+      banners.push(
+        'Under-13 youth rule: Heavy Bag replaced with focus mitts / shields or shadow rounds.',
+      );
+    } else {
+      prescription.repsOrHoldLabel =
+        'Wrapped & gloved Heavy Bag <= 50% technique rounds (no bare bag)';
+      prescription.tempoOrBreathLabel = 'Wrapped & gloved, <= 50% power, rooted heels';
+      cadenceNote =
+        'Ages 13–17: wrapped & gloved Heavy Bag <= 50% technique rounds only (no bare Heavy Bag).';
+      banners.push(
+        'Ages 13–17 youth rule: wrapped & gloved Heavy Bag capped at <= 50% (no bare Heavy Bag).',
+      );
+    }
+  }
+
+  return { isoAllowed, minorHorseIsoDelta, title, cadenceNote, prescription, banners };
 }
 
 function toWorkoutBlock(
@@ -427,6 +558,9 @@ function filterEligibleCatalog(
     if (item.isDaSamSing && !ceilings.allowDaSamSing) {
       return false;
     }
+    if (item.isDaSamSing && !req.environment.availableGear.includes('PARTNER')) {
+      return false;
+    }
     if (SPACE_RANK[item.minSpaceTier] > reqSpaceRank) {
       return false;
     }
@@ -483,6 +617,9 @@ function selectTrackBlocks(params: {
 
   // First pass: ensure phase diversity across available CNS phases (preserving Phase 7 vagal recovery)
   const availablePhases = Array.from(new Set(pool.map((p) => p.phaseIndex))).sort((a, b) => a - b);
+  const reviewCodes = req.reviewTechniqueCodes?.length
+    ? new Set(req.reviewTechniqueCodes.map((c) => c.trim().toUpperCase()).filter(Boolean))
+    : undefined;
 
   const pickBestFromList = (list: DrillCatalogItem[]): DrillCatalogItem | null => {
     let best: DrillCatalogItem | null = null;
@@ -504,6 +641,7 @@ function selectTrackBlocks(params: {
         req.historyContext.noSashLoopCursor,
         lastEngine,
         nowMs,
+        reviewCodes,
       );
       if (
         s > bestScore ||
@@ -829,11 +967,7 @@ export function buildWorkout(
     return a.techniqueId.localeCompare(b.techniqueId);
   });
 
-  // Compute exact final totals from blocks
-  const totalIsometricSeconds = blocks.reduce(
-    (sum, b) => sum + (b.prescription.isometricHoldSec ?? 0),
-    0,
-  );
+  // Compute exact final totals from blocks (isometric total recomputed post minor-caps)
   const totalDaSamSingCycles = blocks.reduce(
     (sum, b) => sum + (b.prescription.daSamSingCycles ?? 0),
     0,
@@ -880,16 +1014,68 @@ export function buildWorkout(
   const hasPartner = req.environment.availableGear.includes('PARTNER');
   const hasHeavyBag = req.environment.availableGear.includes('HEAVY_BAG');
   const isMinor = Boolean(req.isMinorStudent);
+  const under13 = isUnder13Minor(req);
+  let minorHorseIsoUsed = 0;
 
-  const enrichedBlocks = blocks.map((blk) => ({
-    ...blk,
-    coaching: buildCoachingForBlock(blk, {
+  const catalogByCode = new Map<string, DrillCatalogItem>();
+  for (const item of catalog) {
+    if (!catalogByCode.has(item.techniqueId)) {
+      catalogByCode.set(item.techniqueId, item);
+    }
+  }
+
+  const spiralBannerDedup = new Set<string>(ceilings.safetyBanners);
+  const enrichedBlocks = blocks.map((blk) => {
+    const baseCoaching = buildCoachingForBlock(blk, {
       durationMinutes: req.durationMinutes,
       hasPartner,
       hasHeavyBag,
       isMinor,
-    }),
-  }));
+    });
+    const capped = applyMinorPrescriptionCaps({
+      techniqueId: blk.techniqueId,
+      title: blk.title,
+      isoAllowed: blk.prescription.isometricHoldSec ?? 0,
+      minorHorseIsoUsed,
+      isMinor,
+      isUnder13: under13,
+      cadenceNote: blk.prescription.cadenceNote,
+      requiredGear: catalogByCode.get(blk.techniqueId)?.requiredGear,
+      dssAllowed: blk.prescription.daSamSingCycles ?? 0,
+      prescription: {
+        setsLabel: baseCoaching.setsLabel,
+        repsOrHoldLabel: baseCoaching.repsOrHoldLabel,
+        restLabel: baseCoaching.restLabel,
+        tempoOrBreathLabel: baseCoaching.tempoOrBreathLabel,
+      },
+    });
+    minorHorseIsoUsed += capped.minorHorseIsoDelta;
+    for (const msg of capped.banners) {
+      if (!spiralBannerDedup.has(msg)) {
+        spiralBannerDedup.add(msg);
+        ceilings.safetyBanners.push(msg);
+      }
+    }
+    return {
+      ...blk,
+      title: capped.title,
+      prescription: {
+        ...blk.prescription,
+        isometricHoldSec: capped.isoAllowed > 0 ? capped.isoAllowed : undefined,
+        cadenceNote: capped.cadenceNote,
+      },
+      coaching: {
+        ...baseCoaching,
+        ...capped.prescription,
+      },
+    };
+  });
+
+  const finalIso = enrichedBlocks.reduce(
+    (sum, b) => sum + (b.prescription.isometricHoldSec ?? 0),
+    0,
+  );
+  const isReviewSession = Boolean(req.reviewTechniqueCodes && req.reviewTechniqueCodes.length > 0);
 
   const spiralWorkout: GeneratedWorkout = {
     workoutId: makeDeterministicId('wkt', salt),
@@ -897,13 +1083,15 @@ export function buildWorkout(
     fallbackMode,
     safetyBanners: ceilings.safetyBanners,
     blocks: enrichedBlocks,
-    totalIsometricSeconds,
+    totalIsometricSeconds: finalIso,
     totalDaSamSingCycles,
     nextNoSashLoopCursor,
   };
   spiralWorkout.briefing = buildDefaultSpiralBriefing(spiralWorkout, {
     hasPartner,
     isMinor,
+    isReviewSession,
+    reviewCount: req.reviewTechniqueCodes?.length,
   });
   return spiralWorkout;
 }
@@ -924,6 +1112,7 @@ export function buildLessonWorkout(
   const hasPartner = req.environment.availableGear.includes('PARTNER');
   const hasHeavyBag = req.environment.availableGear.includes('HEAVY_BAG');
   const isMinor = Boolean(req.isMinorStudent);
+  const under13 = isUnder13Minor(req);
   const durationKey = `d${req.durationMinutes}` as const;
 
   const catalogByCode = new Map<string, DrillCatalogItem>();
@@ -957,7 +1146,11 @@ export function buildLessonWorkout(
   };
 
   if (isMinor) {
-    pushBanner('Youth-safe mode active (<18): Sei Ping Ma capped at <=45s/set; adult-supervised topical Dit Da only; food-first nutrition.');
+    pushBanner(
+      under13
+        ? 'Youth-safe mode active (<13): Sei Ping Ma <=45s/set (<=90s total); wall/knee 2-knuckle holds; zero wall-bag/5-Star clashes; no Heavy Bag (mitts/shields only); adult-supervised topical Dit Da only; food-first nutrition.'
+        : 'Youth-safe mode active (13–17): Sei Ping Ma <=45s/set (<=90s total); wall/knee 2-knuckle holds; zero wall-bag/5-Star clashes; wrapped & gloved Heavy Bag <=50% (no bare bag); adult-supervised topical Dit Da only; food-first nutrition.',
+    );
   }
 
   let minorHorseIsoTotal = 0;
@@ -1014,12 +1207,6 @@ export function buildLessonWorkout(
         pushBanner(
           'Solo training active: Da Sam Sing (NS-33) swapped safely to Wrist-Column Isometrics (NS-35A) — never strike walls/poles solo.',
         );
-      } else if (isMinor) {
-        overridePrescription = {
-          ...overridePrescription,
-          repsOrHoldLabel: `${Math.min(effectiveDssRequested || 24, 48)} light taps (15–20% pool noodle / open palm)`,
-          tempoOrBreathLabel: 'Partner-supervised muscular belly ONLY',
-        };
       }
     }
 
@@ -1066,29 +1253,68 @@ export function buildLessonWorkout(
       }
     }
 
-    // 3. Enforce Baar <= 600s isometric cap (+ minor NS-03 cap <= 45s/set, <= 90s total)
-    let isoAllowed = effectiveIsoRequested > 0 ? Math.min(effectiveIsoRequested, remainingIsoHeadroom()) : 0;
-    if (isMinor && targetItem.techniqueId === 'NS-03' && isoAllowed > 0) {
-      const minorRemaining = Math.max(0, 90 - minorHorseIsoTotal);
-      isoAllowed = Math.min(isoAllowed, 45, minorRemaining);
-      minorHorseIsoTotal += isoAllowed;
-      if (overridePrescription && isoAllowed > 0) {
-        overridePrescription = {
-          ...overridePrescription,
-          repsOrHoldLabel: `Youth-capped hold (${isoAllowed}s max, shallow 45°–50°)`,
-        };
-      }
-    }
-    consumeIso(isoAllowed);
-
-    // 4. Enforce Rubin <= 48 Da Sam Sing cap
+    // 3. Enforce Baar <= 600s isometric cap & Rubin <= 48 Da Sam Sing cap
+    const preCapIso =
+      effectiveIsoRequested > 0 ? Math.min(effectiveIsoRequested, remainingIsoHeadroom()) : 0;
     const dssAllowed =
       targetItem.isDaSamSing && ceilings.allowDaSamSing && hasPartner
         ? Math.min(effectiveDssRequested || targetItem.defaultDaSamSingCycles, remainingDssHeadroom())
         : 0;
+
+    // 4. Shared minor (<18 / <13) caps covering NS-03, NS-35 (incl. NS-33 solo fallback), NS-33, and tiered Heavy Bag
+    const tempBaseCoaching = buildCoachingForBlock(
+      {
+        techniqueId: targetItem.techniqueId,
+        phaseIndex: targetItem.phaseIndex,
+        cueSummary: targetItem.cueSummary,
+        prescription: {
+          isometricHoldSec: preCapIso > 0 ? preCapIso : undefined,
+          daSamSingCycles: dssAllowed > 0 ? dssAllowed : undefined,
+          cadenceNote: overridePrescription?.tempoOrBreathLabel ?? targetItem.cueSummary[0] ?? 'Calm nasal focus.',
+        },
+        targetSeconds: dosage.targetSeconds,
+      },
+      {
+        durationMinutes: req.durationMinutes,
+        hasPartner,
+        hasHeavyBag,
+        isMinor,
+        isNewConcept: spec.isNewConcept,
+        isFlowRound: spec.isFlowRound,
+        soloNoteOverride: overrideSoloNote,
+        watchOutOverride: spec.watchOutOverride,
+        prescriptionOverride: overridePrescription,
+      },
+    );
+
+    const minorCapped = applyMinorPrescriptionCaps({
+      techniqueId: targetItem.techniqueId,
+      title: overrideTitle ?? targetItem.title,
+      isoAllowed: preCapIso,
+      minorHorseIsoUsed: minorHorseIsoTotal,
+      isMinor,
+      isUnder13: under13,
+      cadenceNote:
+        overridePrescription?.tempoOrBreathLabel ?? targetItem.cueSummary[0] ?? 'Calm nasal focus.',
+      requiredGear: targetItem.requiredGear,
+      dssAllowed,
+      prescription: {
+        setsLabel: tempBaseCoaching.setsLabel,
+        repsOrHoldLabel: tempBaseCoaching.repsOrHoldLabel,
+        restLabel: tempBaseCoaching.restLabel,
+        tempoOrBreathLabel: tempBaseCoaching.tempoOrBreathLabel,
+      },
+    });
+    const isoAllowed = minorCapped.isoAllowed;
+    minorHorseIsoTotal += minorCapped.minorHorseIsoDelta;
+    for (const b of minorCapped.banners) {
+      pushBanner(b);
+    }
+    consumeIso(isoAllowed);
     consumeDss(dssAllowed);
 
-    const baseItem = overrideTitle ? { ...targetItem, title: overrideTitle } : targetItem;
+    const baseItem =
+      minorCapped.title !== targetItem.title ? { ...targetItem, title: minorCapped.title } : targetItem;
     const scaledDur = Math.max(
       45,
       Math.round(
@@ -1103,21 +1329,14 @@ export function buildLessonWorkout(
       scaledDur,
       isoAllowed,
       dssAllowed,
-      overridePrescription?.tempoOrBreathLabel ?? targetItem.cueSummary[0] ?? 'Calm nasal focus.',
+      minorCapped.cadenceNote,
     );
 
     // Tag coaching detail faithfully for both Solo & Partner modes
-    const coaching: BlockCoachingDetail = buildCoachingForBlock(blk, {
-      durationMinutes: req.durationMinutes,
-      hasPartner,
-      hasHeavyBag,
-      isMinor,
-      isNewConcept: spec.isNewConcept,
-      isFlowRound: spec.isFlowRound,
-      soloNoteOverride: overrideSoloNote,
-      watchOutOverride: spec.watchOutOverride,
-      prescriptionOverride: overridePrescription,
-    });
+    const coaching: BlockCoachingDetail = {
+      ...tempBaseCoaching,
+      ...minorCapped.prescription,
+    };
     if (spec.requiresPartner && !hasPartner) {
       coaching.partnerDrillMode = 'SOLO_ADAPTED';
     } else if (spec.requiresHeavyBag && !hasHeavyBag) {
@@ -1335,25 +1554,65 @@ export function resolveDrillSwap(
     return null;
   }
 
-  const isoHold =
+  const rawIsoHold =
     best.isometricSeconds > 0 ? Math.min(best.isometricSeconds, remainingIso) : 0;
   const dssCycles = best.isDaSamSing
     ? Math.min(best.defaultDaSamSingCycles, remainingDss)
     : 0;
 
-  const swapBlock = toWorkoutBlock(
+  const isMinor = Boolean(req.isMinorStudent);
+  const under13 = isUnder13Minor(req);
+  const otherMinorHorseIso = workout.blocks.reduce(
+    (sum, b) =>
+      b.blockId === targetBlockId || b.techniqueId !== 'NS-03'
+        ? sum
+        : sum + (b.prescription.isometricHoldSec ?? 0),
+    0,
+  );
+
+  const prelimBlock = toWorkoutBlock(
     best,
     makeDeterministicId('blk-swap', `${targetBlockId}-${best.techniqueId}`),
     targetBlock.targetSeconds,
-    isoHold,
+    rawIsoHold,
     dssCycles,
     best.cueSummary[0] ?? 'Maintain 7-Phase CNS alignment.',
   );
-  swapBlock.coaching = buildCoachingForBlock(swapBlock, {
+  const baseCoaching = buildCoachingForBlock(prelimBlock, {
     durationMinutes: workout.effectiveDurationMinutes,
     hasPartner: req.environment.availableGear.includes('PARTNER'),
     hasHeavyBag: req.environment.availableGear.includes('HEAVY_BAG'),
-    isMinor: Boolean(req.isMinorStudent),
+    isMinor,
   });
+  const capped = applyMinorPrescriptionCaps({
+    techniqueId: best.techniqueId,
+    title: best.title,
+    isoAllowed: rawIsoHold,
+    minorHorseIsoUsed: otherMinorHorseIso,
+    isMinor,
+    isUnder13: under13,
+    cadenceNote: best.cueSummary[0] ?? 'Maintain 7-Phase CNS alignment.',
+    requiredGear: best.requiredGear,
+    dssAllowed: dssCycles,
+    prescription: {
+      setsLabel: baseCoaching.setsLabel,
+      repsOrHoldLabel: baseCoaching.repsOrHoldLabel,
+      restLabel: baseCoaching.restLabel,
+      tempoOrBreathLabel: baseCoaching.tempoOrBreathLabel,
+    },
+  });
+
+  const swapBlock = toWorkoutBlock(
+    capped.title !== best.title ? { ...best, title: capped.title } : best,
+    prelimBlock.blockId,
+    targetBlock.targetSeconds,
+    capped.isoAllowed,
+    dssCycles,
+    capped.cadenceNote,
+  );
+  swapBlock.coaching = {
+    ...baseCoaching,
+    ...capped.prescription,
+  };
   return swapBlock;
 }

@@ -19,7 +19,13 @@ import {
   WORKOUT_SECTIONS,
   enrichWorkoutForDisplay,
 } from '../src/lib/workouts/workoutEnricher.ts';
-import { buildLessonWorkout, buildWorkout } from '../src/engine/workoutBuilder.ts';
+import {
+  applyMinorPrescriptionCaps,
+  buildLessonWorkout,
+  buildWorkout,
+  isUnder13Minor,
+  resolveDrillSwap,
+} from '../src/engine/workoutBuilder.ts';
 import { loadVol1SeedBundle } from '../src/lib/seedLoader.ts';
 import type { DurationMinutes, GeneratedWorkout, WorkoutRequest } from '../src/engine/types.ts';
 
@@ -390,4 +396,179 @@ test('Cantonese-only copy, zero safety overclaims, SOP-08 airgap, and client-saf
       assert.doesNotMatch(src, pattern, `SOP-08 airgap violation in ${rel}: ${pattern}`);
     }
   }
+});
+
+test('Spec 9f9de4ee: shared minor caps cover resolveDrillSwap NS-03, NS-35 push-ups, solo NS-33 guard & tiered 13-17 vs <13 Heavy Bag rule', () => {
+  const nowUtc = '2026-12-31T01:00:00Z';
+
+  // 1. resolveDrillSwap enforces NS-03 <=45s/set and <=90s total for minors
+  const highIsoNs03Catalog = VOL1_CATALOG.map((item) =>
+    item.techniqueId === 'NS-03' ? { ...item, isometricSeconds: 180 } : item,
+  );
+  const wktForSwap = buildWorkout(
+    makeBaseReq({
+      durationMinutes: 60,
+      isMinorStudent: true,
+      studentAgeYears: 15,
+    }),
+    highIsoNs03Catalog,
+    nowUtc,
+  );
+  const phase2Target = wktForSwap.blocks.find(
+    (b) => b.phaseIndex === 2 && b.swapEligible && b.techniqueId !== 'NS-03',
+  )!;
+  const workoutWithoutNs03 = {
+    ...wktForSwap,
+    blocks: wktForSwap.blocks.filter((b) => b.techniqueId !== 'NS-03'),
+  };
+  const swapReq = makeBaseReq({
+    durationMinutes: 60,
+    isMinorStudent: true,
+    studentAgeYears: 15,
+    historyContext: {
+      lastDaSamSingAtUtc: null,
+      noSashLoopCursor: 2,
+      spiralState: {
+        'NS-03': {
+          techniqueId: 'NS-03',
+          trackId: 'VOL_1_NO_SASH',
+          lastPracticedAtUtc: '2026-12-01T00:00:00Z',
+          exposuresLast21d: 0,
+          masteryTier: 'NEW',
+          sequenceOrder: 3,
+        },
+      },
+    },
+  });
+  const swappedNs03 = resolveDrillSwap(
+    workoutWithoutNs03,
+    phase2Target.blockId,
+    swapReq,
+    highIsoNs03Catalog.filter((d) => d.phaseIndex !== 2 || d.techniqueId === 'NS-03' || d.techniqueId === phase2Target.techniqueId),
+    nowUtc,
+  );
+  assert.ok(swappedNs03, 'Expected NS-03 swap candidate');
+  assert.equal(swappedNs03.techniqueId, 'NS-03');
+  assert.ok((swappedNs03.prescription.isometricHoldSec ?? 0) <= 45, 'Minor swap NS-03 must stay <=45s');
+
+  // If another NS-03 block already consumed 70s, swap cap leaves <=20s to obey <=90s total
+  const withExisting70s = {
+    ...workoutWithoutNs03,
+    blocks: [
+      ...workoutWithoutNs03.blocks,
+      {
+        ...phase2Target,
+        blockId: 'existing-ns03-fake-id',
+        techniqueId: 'NS-03',
+        prescription: { isometricHoldSec: 70, cadenceNote: 'hold' },
+      },
+    ],
+  };
+  const capDirect = applyMinorPrescriptionCaps({
+    techniqueId: 'NS-03',
+    title: 'Sei Ping Ma',
+    isoAllowed: 45,
+    minorHorseIsoUsed: 70,
+    isMinor: true,
+    isUnder13: false,
+    cadenceNote: 'hold',
+    prescription: {
+      setsLabel: '2 sets',
+      repsOrHoldLabel: '60s hold',
+      restLabel: '60s',
+      tempoOrBreathLabel: 'nasal',
+    },
+  });
+  assert.equal(capDirect.isoAllowed, 20);
+  assert.ok(withExisting70s.blocks.some((b) => b.techniqueId === 'NS-03'));
+
+  // 2. buildLessonWorkout scales NS-35 full-body 2-Knuckle Push-Ups to wall/knee holds for <18
+  for (const lessonNum of [13, 15, 18, 19, 21, 26]) {
+    const plan = getLessonWorkout(lessonNum)!;
+    const minorWkt = buildLessonWorkout(
+      makeBaseReq({
+        lessonNumber: lessonNum,
+        durationMinutes: 60,
+        isMinorStudent: true,
+        studentAgeYears: 14,
+      }),
+      plan,
+      VOL1_CATALOG,
+      nowUtc,
+    );
+    for (const blk of minorWkt.blocks) {
+      assert.doesNotMatch(
+        `${blk.coaching?.repsOrHoldLabel ?? ''} ${blk.prescription.cadenceNote}`,
+        /2-Knuckle Push-Ups/i,
+        `Minor L${lessonNum} (${blk.techniqueId}) must not prescribe 2-Knuckle Push-Ups`,
+      );
+    }
+  }
+
+  // 3. Explicit solo NS-33 guard in filterEligibleCatalog (even if catalog omits requiredGear PARTNER)
+  const looseNs33Catalog = VOL1_CATALOG.map((item) =>
+    item.techniqueId === 'NS-33' ? { ...item, requiredGear: ['NONE' as const] } : item,
+  );
+  const soloWkt = buildWorkout(
+    makeBaseReq({
+      durationMinutes: 90,
+      environment: { spaceTier: 'STANDARD', availableGear: ['NONE', 'WALL'], audioOnly: false },
+    }),
+    looseNs33Catalog,
+    nowUtc,
+  );
+  assert.equal(
+    soloWkt.blocks.some((b) => b.techniqueId === 'NS-33'),
+    false,
+    'Explicit isDaSamSing guard must block NS-33 without PARTNER even if requiredGear lacks PARTNER',
+  );
+
+  // 4. Tiered Heavy Bag rule: 13–17 wrapped & gloved <=50%, <13 (and unknown-age minor) no Heavy Bag / mitts-shields only
+  assert.equal(isUnder13Minor({ isMinorStudent: true, studentAgeYears: 12 }), true);
+  assert.equal(isUnder13Minor({ isMinorStudent: true, studentAgeYears: undefined }), true);
+  assert.equal(isUnder13Minor({ isMinorStudent: true, studentAgeYears: 13 }), false);
+  assert.equal(isUnder13Minor({ isMinorStudent: true, studentAgeYears: 17 }), false);
+  assert.equal(isUnder13Minor({ isMinorStudent: false, studentAgeYears: 10 }), false);
+
+  const plan22 = getLessonWorkout(22)!;
+  const teenWkt = buildLessonWorkout(
+    makeBaseReq({
+      lessonNumber: 22,
+      isMinorStudent: true,
+      studentAgeYears: 15,
+      environment: { spaceTier: 'STANDARD', availableGear: ['NONE', 'WALL', 'HEAVY_BAG'], audioOnly: false },
+    }),
+    plan22,
+    VOL1_CATALOG,
+    nowUtc,
+  );
+  const teenBag = teenWkt.blocks.find((b) => b.techniqueId === 'NS-34');
+  assert.ok(teenBag);
+  assert.match(teenBag.coaching?.repsOrHoldLabel ?? '', /Wrapped & gloved.*<= 50%/i);
+  assert.match(teenBag.coaching?.repsOrHoldLabel ?? '', /no bare bag/i);
+
+  const kidWkt = buildLessonWorkout(
+    makeBaseReq({
+      lessonNumber: 22,
+      isMinorStudent: true,
+      studentAgeYears: 11,
+      environment: { spaceTier: 'STANDARD', availableGear: ['NONE', 'WALL', 'HEAVY_BAG'], audioOnly: false },
+    }),
+    plan22,
+    VOL1_CATALOG,
+    nowUtc,
+  );
+  const kidBag = kidWkt.blocks.find((b) => b.techniqueId === 'NS-34');
+  assert.ok(kidBag);
+  assert.match(kidBag.coaching?.repsOrHoldLabel ?? '', /Focus mitts \/ shields/i);
+  assert.match(kidBag.coaching?.repsOrHoldLabel ?? '', /no heavy bag <13/i);
+  assert.doesNotMatch(kidBag.title, /Heavy Bag/i);
+
+  // NS-34 & NS-33 coaching specs reflect live tiered ruling (never old 50%–70%)
+  const ns34 = getTechniqueCoaching('NS-34')!;
+  assert.doesNotMatch(ns34.minorAdjustment ?? '', /50%–70%/);
+  assert.match(ns34.minorAdjustment ?? '', /13–17.*wrapped & gloved.*<= 50%/i);
+  assert.match(ns34.minorAdjustment ?? '', /Under 13.*no Heavy Bag.*mitts \/ shields/i);
+  const ns33 = getTechniqueCoaching('NS-33')!;
+  assert.match(ns33.minorAdjustment ?? '', /15–30 cm air-gap mirror/i);
 });

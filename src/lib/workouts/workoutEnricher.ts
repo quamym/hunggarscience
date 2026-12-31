@@ -77,8 +77,39 @@ function stripWulfPrefix(text: string): string {
   return text.replace(/^Wulf Cue:\s*/i, '').trim();
 }
 
+function buildExplicitFallbackPrescription(
+  block: Pick<WorkoutBlock, 'phaseIndex' | 'prescription'> & { targetSeconds?: number },
+) {
+  const totalSec = Math.max(60, block.targetSeconds ?? 180);
+  const roundSec = Math.max(30, Math.min(120, Math.round(totalSec / 2 / 15) * 15));
+  const phaseTempo: Record<number, string> = {
+    1: 'Unrushed nasal 3s in / 4s out',
+    2: 'Slow root lock, 4s in / 6s out',
+    3: 'Crisp snap, full recoil, nasal reset',
+    4: 'Steady rhythm, soft jaw, nasal exhale',
+    5: 'Deliberate continuous pace, clear pauses',
+    6: 'Anti-Valsalva "Tss—tss" brace, zero rush',
+    7: '4s nasal in / 8s slow relaxed exhale',
+  };
+  return {
+    setsLabel: '2 sets',
+    repsOrHoldLabel: block.prescription.daSamSingCycles
+      ? `${block.prescription.daSamSingCycles} controlled cycles`
+      : block.prescription.isometricHoldSec
+        ? `<= ${block.prescription.isometricHoldSec}s controlled hold`
+        : `${roundSec}s/set controlled reps (no sprint)`,
+    restLabel: block.phaseIndex >= 6 ? '45s rest between sets' : '30s reset between sets',
+    tempoOrBreathLabel:
+      block.prescription.cadenceNote?.trim() ||
+      phaseTempo[block.phaseIndex] ||
+      'Calm nasal breathing, controlled tempo',
+  };
+}
+
 export function buildCoachingForBlock(
-  block: Pick<WorkoutBlock, 'techniqueId' | 'phaseIndex' | 'cueSummary' | 'prescription'>,
+  block: Pick<WorkoutBlock, 'techniqueId' | 'phaseIndex' | 'cueSummary' | 'prescription'> & {
+    targetSeconds?: number;
+  },
   opts: BuildCoachingOptions,
 ): BlockCoachingDetail {
   const spec = getTechniqueCoaching(block.techniqueId);
@@ -90,16 +121,10 @@ export function buildCoachingForBlock(
     .filter(Boolean);
   const fallbackWulf = block.cueSummary.find((c) => c.trim().startsWith('Wulf Cue:'));
 
-  const basePrescription = opts.prescriptionOverride ?? spec?.defaultPrescription[durationKey] ?? {
-    setsLabel: '2 sets',
-    repsOrHoldLabel: block.prescription.daSamSingCycles
-      ? `${block.prescription.daSamSingCycles} cycles`
-      : block.prescription.isometricHoldSec
-        ? `<= ${block.prescription.isometricHoldSec}s hold`
-        : 'Timed round',
-    restLabel: '30s rest',
-    tempoOrBreathLabel: block.prescription.cadenceNote || 'Calm nasal breathing',
-  };
+  const basePrescription =
+    opts.prescriptionOverride ??
+    spec?.defaultPrescription[durationKey] ??
+    buildExplicitFallbackPrescription(block);
 
   const isFlowRound =
     opts.isFlowRound !== undefined ? opts.isFlowRound : block.phaseIndex === 4 || block.phaseIndex === 5;
@@ -157,26 +182,36 @@ export function buildCoachingForBlock(
 
 export function buildDefaultSpiralBriefing(
   workout: GeneratedWorkout,
-  opts: { hasPartner: boolean; isMinor: boolean },
+  opts: { hasPartner: boolean; isMinor: boolean; isReviewSession?: boolean; reviewCount?: number },
 ): WorkoutBriefing {
   const isRecovery = workout.fallbackMode === 'STACKED_SAFE_RECOVERY';
+  const isReview = Boolean(opts.isReviewSession && !isRecovery);
   return {
     workoutType: 'DYNAMIC_SPIRAL',
+    isReviewSession: isReview || undefined,
     workoutTitle: isRecovery
       ? 'Safe Recovery & Vagal Reset Session'
-      : `Dynamic 21-Day Spiral Session (${workout.effectiveDurationMinutes}m)`,
+      : isReview
+        ? `Review Session — Flagged Techniques (${workout.effectiveDurationMinutes}m)`
+        : `Dynamic 21-Day Spiral Session (${workout.effectiveDurationMinutes}m)`,
     workoutSubtitle: isRecovery
       ? 'Stacked safety guardrails switched this session to gentle zero-impact recovery (counts 100% toward weekly streak at >= 75%).'
-      : 'Adaptive full-gradient session prioritizing stale and under-exposed drills before retention fades.',
+      : isReview
+        ? `Prioritizes ${opts.reviewCount ?? 'your'} flagged technique(s) in CNS order with full sets, reps, rest, and tempo cues — does not advance your lesson number.`
+        : 'Adaptive full-gradient session prioritizing stale and under-exposed drills before retention fades — does not advance your lesson number.',
     isMinorStudent: opts.isMinor,
     trainingWithPartner: opts.hasPartner,
     newConceptCodes: [],
     knowledgeHeading: isRecovery
       ? 'Why Recovery Today Keeps Progress Moving'
-      : 'How Your Dynamic Spiral Mix Works',
+      : isReview
+        ? 'Focused Mastery Review (No Lesson Skip)'
+        : 'How Your Dynamic Spiral Mix Works',
     knowledgeSummary: isRecovery
       ? 'Active sleep debt, soreness, or stacked safety limits suppressed heavy loads today. Gentle nasal centering and mobility keep your habit alive safely.'
-      : 'Every block is ordered from fresh-CNS skill precision (Warm-Up & Core) to conditioning and warm PNF recovery—never tiring you out before technical reps.',
+      : isReview
+        ? 'Every flagged drill runs with explicit sets, reps/holds, rest intervals, and breath cues while respecting all sleep, injury, and youth safety caps. Clear a flag once it feels crisp.'
+        : 'Every block is ordered from fresh-CNS skill precision (Warm-Up & Core) to conditioning and warm PNF recovery—never tiring you out before technical reps.',
     whyItMatters:
       'Rotating drills inside a 21-day Merzenich spiral reinforces earlier neural pathways so your fundamentals stay razor sharp alongside new lessons.',
     positiveIdentityCue: 'One calm rep, one clear external cue—leave better than you arrived.',
@@ -203,7 +238,13 @@ export function enrichWorkoutForDisplay(
   const isMinor = opts?.isMinor ?? workout.briefing?.isMinorStudent ?? false;
 
   const blocks = (workout.blocks ?? []).map((block) => {
-    if (block.coaching) {
+    if (
+      block.coaching &&
+      block.coaching.repsOrHoldLabel.trim().toLowerCase() !== 'timed round' &&
+      block.coaching.setsLabel.trim().length > 0 &&
+      block.coaching.restLabel.trim().length > 0 &&
+      block.coaching.tempoOrBreathLabel.trim().length > 0
+    ) {
       return block;
     }
     return {

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { requireActiveStudent } from '@/lib/guards';
+import { calculateAgeFromDob, requireActiveStudent } from '@/lib/guards';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { loadPublishedCatalog } from '@/lib/catalog';
 import { buildLessonWorkout, buildWorkout } from '@/engine/workoutBuilder';
@@ -24,11 +24,12 @@ const generateWorkoutSchema = z.object({
     .array(z.enum(['NONE', 'WALL', 'HEAVY_BAG', 'WOODEN_DUMMY', 'PARTNER', 'TIMER_ONLY']))
     .default(['NONE', 'WALL', 'TIMER_ONLY']),
   audioOnly: z.boolean().default(false),
-  sleepHours: z.number().min(0).max(24).default(7.5),
-  activeInjuries: z
-    .array(z.enum(['KNEE', 'SHOULDER', 'WRIST', 'LOWER_BACK', 'ANKLE', 'ELBOW']))
-    .default([]),
-  readinessTier: z.enum(['GREEN', 'AMBER', 'RED', 'UNSET']).default('UNSET'),
+  sleepHours: z.number().min(0).max(24),
+  activeInjuries: z.array(
+    z.enum(['KNEE', 'SHOULDER', 'WRIST', 'LOWER_BACK', 'ANKLE', 'ELBOW'])
+  ),
+  readinessTier: z.enum(['GREEN', 'AMBER', 'RED', 'UNSET']),
+  reviewTechniqueCodes: z.array(z.string().min(1).max(32)).max(60).optional(),
 });
 
 export async function POST(req: NextRequest) {
@@ -88,6 +89,19 @@ export async function POST(req: NextRequest) {
     const catalog = await loadPublishedCatalog(admin, unlockedTracks);
     const nowUtc = new Date().toISOString();
 
+    let studentAgeYears: number | undefined;
+    if (user.date_of_birth) {
+      try {
+        studentAgeYears = calculateAgeFromDob(user.date_of_birth);
+      } catch {
+        studentAgeYears = undefined;
+      }
+    }
+
+    const reviewTechniqueCodes = parsed.data.reviewTechniqueCodes
+      ?.map((c) => c.trim().toUpperCase())
+      .filter(Boolean);
+
     const workoutReq: WorkoutRequest = {
       studentId: user.id,
       durationMinutes: parsed.data.durationMinutes,
@@ -96,6 +110,11 @@ export async function POST(req: NextRequest) {
       workoutType: parsed.data.workoutType,
       lessonNumber: parsed.data.lessonNumber,
       isMinorStudent: user.is_minor,
+      studentAgeYears,
+      reviewTechniqueCodes:
+        parsed.data.workoutType === 'DYNAMIC_SPIRAL' && reviewTechniqueCodes?.length
+          ? reviewTechniqueCodes
+          : undefined,
       environment: {
         spaceTier: parsed.data.spaceTier,
         availableGear: parsed.data.availableGear,
@@ -157,6 +176,8 @@ export async function POST(req: NextRequest) {
             readinessTier: parsed.data.readinessTier,
             unlockedTracks,
             isMinorStudent: user.is_minor,
+            studentAgeYears,
+            reviewTechniqueCodes: workoutReq.reviewTechniqueCodes,
             workoutType: parsed.data.workoutType,
             lessonNumber: generated.briefing?.lessonNumber,
           },

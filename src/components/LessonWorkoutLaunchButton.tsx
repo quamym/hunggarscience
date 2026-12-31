@@ -1,8 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Play } from 'lucide-react';
+import {
+  DEFAULT_CHECK_IN_STATE,
+  loadSavedCheckIn,
+  toAvailableGear,
+  type WorkoutCheckInState,
+} from '@/lib/workouts/checkInStorage';
 import type { DurationMinutes } from '@/engine/types';
 
 interface LessonWorkoutLaunchButtonProps {
@@ -20,12 +27,19 @@ export default function LessonWorkoutLaunchButton({
 }: LessonWorkoutLaunchButtonProps) {
   const router = useRouter();
   const [duration, setDuration] = useState<DurationMinutes>(60);
+  const [checkIn, setCheckIn] = useState<WorkoutCheckInState>(DEFAULT_CHECK_IN_STATE);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    setCheckIn(loadSavedCheckIn());
+  }, []);
 
   async function handleLaunch() {
     setErrorMsg(null);
     setLoading(true);
+    const liveCheckIn = loadSavedCheckIn();
+    setCheckIn(liveCheckIn);
     try {
       const res = await fetch('/api/workouts/generate', {
         method: 'POST',
@@ -35,10 +49,11 @@ export default function LessonWorkoutLaunchButton({
           workoutType: 'LESSON',
           lessonNumber,
           chosenMode: preferredMode,
-          spaceTier: 'STANDARD',
-          availableGear: ['NONE', 'WALL', 'TIMER_ONLY'],
-          sleepHours: 7.5,
-          activeInjuries: [],
+          spaceTier: liveCheckIn.spaceTier,
+          availableGear: toAvailableGear(liveCheckIn),
+          sleepHours: liveCheckIn.sleepHours,
+          activeInjuries: liveCheckIn.activeInjuries,
+          readinessTier: liveCheckIn.readinessTier,
         }),
       });
       const data = (await res.json()) as { sessionId?: string; error?: string };
@@ -54,14 +69,38 @@ export default function LessonWorkoutLaunchButton({
     }
   }
 
+  const peekTone =
+    checkIn.readinessTier === 'RED' || checkIn.sleepHours < 6
+      ? 'text-cinnabar'
+      : checkIn.readinessTier === 'AMBER' || checkIn.activeInjuries.length > 0
+        ? 'text-brass'
+        : 'text-sumi-muted';
+
   return (
     <div className="mt-3 border-t border-inkborder pt-2.5">
+      <p className={`mb-2 text-[10px] font-medium ${peekTone}`}>
+        Check-in: <strong className="uppercase">{checkIn.readinessTier}</strong> •{' '}
+        {checkIn.sleepHours}h sleep
+        {checkIn.activeInjuries.length > 0
+          ? ` • ${checkIn.activeInjuries.length} joint flag${checkIn.activeInjuries.length === 1 ? '' : 's'}`
+          : ''}{' '}
+        ·{' '}
+        <Link href="/app/today" className="underline hover:text-sumi">
+          Edit
+        </Link>
+      </p>
+
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="inline-flex rounded-md border border-inkborder bg-xuan p-0.5 text-[11px] font-semibold">
+        <div
+          role="group"
+          aria-label="Workout duration"
+          className="inline-flex rounded-md border border-inkborder bg-xuan p-0.5 text-[11px] font-semibold"
+        >
           {([30, 60, 90] as DurationMinutes[]).map((min) => (
             <button
               key={min}
               type="button"
+              aria-pressed={duration === min}
               onClick={() => setDuration(min)}
               className={`rounded px-2 py-0.5 transition ${
                 duration === min

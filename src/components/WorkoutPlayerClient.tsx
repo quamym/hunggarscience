@@ -38,6 +38,11 @@ import {
   toggleBlockCompletion,
   togglePhaseCompletion,
 } from '@/lib/workouts/technique-progress';
+import {
+  loadReviewFlags,
+  saveReviewFlags,
+  toggleReviewFlagInList,
+} from '@/lib/workouts/reviewFlags';
 import type { GeneratedWorkout, WorkoutBlock } from '@/engine/types';
 
 interface WorkoutPlayerProps {
@@ -120,6 +125,7 @@ export default function WorkoutPlayerClient({
   const [breathPacerOn, setBreathPacerOn] = useState(true);
   const [timerChimeOn, setTimerChimeOn] = useState(true);
   const [briefingOpen, setBriefingOpen] = useState(true);
+  const [reviewFlags, setReviewFlags] = useState<string[]>([]);
   const [winLockSec, setWinLockSec] = useState<number | null>(null);
   const [winLockDone, setWinLockDone] = useState(false);
   const hydratedStorageKeyRef = useRef<string | null>(null);
@@ -214,6 +220,7 @@ export default function WorkoutPlayerClient({
         setActiveIndex(saved.activeIndex);
         setSecondsLeft(nextSec);
         prevSecondsLeftRef.current = nextSec;
+        if (saved.activeIndex > 0) setBriefingOpen(false);
       }
       const migratedBlocks = migrateSavedWorkoutCompletionState(blocks, saved);
       if (migratedBlocks.length > 0) {
@@ -229,6 +236,18 @@ export default function WorkoutPlayerClient({
       // Ignore corrupt local state
     }
   }, [storageKey, blocks]);
+
+  useEffect(() => {
+    setReviewFlags(loadReviewFlags());
+  }, []);
+
+  function handleToggleReviewFlag(code: string) {
+    setReviewFlags((prev) => {
+      const next = toggleReviewFlagInList(prev, code);
+      saveReviewFlags(next);
+      return next;
+    });
+  }
 
   // Persist local state on interaction/ticks
   useEffect(() => {
@@ -848,6 +867,10 @@ export default function WorkoutPlayerClient({
                 darkSurface
                 isMinor={isMinor}
                 isFlowTimerRunning={running}
+                needsReview={reviewFlags.includes(currentBlock.techniqueId.toUpperCase())}
+                onToggleReview={() => handleToggleReviewFlag(currentBlock.techniqueId)}
+                showWarmupCheckIn={activeIndex === 0}
+                warmupDefaultOpen={briefingOpen || (completedBlockIds.length === 0 && totalElapsedSec === 0)}
               />
             )}
 
@@ -1170,6 +1193,10 @@ export default function WorkoutPlayerClient({
                             sectionShortTitle={sec.shortTitle}
                             coaching={block.coaching}
                             isMinor={isMinor}
+                            needsReview={reviewFlags.includes(block.techniqueId.toUpperCase())}
+                            onToggleReview={() => handleToggleReviewFlag(block.techniqueId)}
+                            showWarmupCheckIn={idx === 0}
+                            warmupDefaultOpen={briefingOpen || (completedBlockIds.length === 0 && totalElapsedSec === 0)}
                           />
                         )}
                       </div>

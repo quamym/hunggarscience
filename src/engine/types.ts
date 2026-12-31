@@ -115,6 +115,7 @@ export interface WorkoutBriefing {
   gateAuditCheck?: string;
   bookTabId?: string;
   audioRef?: AudioReference;
+  isReviewSession?: boolean;
   closingRitual: {
     hansonWinPrompt: string;
     vagalBreathCue: string;
@@ -132,6 +133,8 @@ export interface WorkoutRequest {
   workoutType?: WorkoutType;
   lessonNumber?: number;
   isMinorStudent?: boolean;
+  studentAgeYears?: number;
+  reviewTechniqueCodes?: string[];
   environment: {
     spaceTier: SpaceTier;
     availableGear: GearItem[];

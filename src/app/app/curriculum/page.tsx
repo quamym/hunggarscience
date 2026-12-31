@@ -10,6 +10,7 @@ import { getGateCapLesson, getLessonWorkout } from '@/data/lessonWorkouts';
 import { requireStudentPageAccess } from '@/lib/studentPageGuard';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { AUDIO_OVERVIEW_COUNT, HELP_BUBBLES } from '@/lib/tutorialCopy';
+import type { GeneratedWorkout } from '@/engine/types';
 
 export const dynamic = 'force-dynamic';
 
@@ -60,11 +61,31 @@ export default async function CurriculumPage() {
         ])
       : [{ data: [] }, { data: [] }, { data: [] }];
 
-  const { data: gateSubs } = await admin
-    .from('gate_submissions')
-    .select('gate_id, status')
-    .eq('user_id', user.id)
-    .order('submitted_at', { ascending: false });
+  const [{ data: gateSubs }, { data: completedSessionRows }] = await Promise.all([
+    admin
+      .from('gate_submissions')
+      .select('gate_id, status')
+      .eq('user_id', user.id)
+      .order('submitted_at', { ascending: false }),
+    admin
+      .from('workout_sessions')
+      .select('generated_blocks_json')
+      .eq('user_id', user.id)
+      .eq('credit_status', 'STREAK_ELIGIBLE')
+      .order('completed_at', { ascending: false })
+      .limit(120),
+  ]);
+
+  const completedLessonSet = new Set<number>();
+  for (const row of completedSessionRows ?? []) {
+    const payload = row.generated_blocks_json as GeneratedWorkout | null;
+    if (
+      payload?.briefing?.workoutType === 'LESSON' &&
+      typeof payload.briefing.lessonNumber === 'number'
+    ) {
+      completedLessonSet.add(payload.briefing.lessonNumber);
+    }
+  }
 
   const gateStatusMap = new Map<string, string>();
   for (const sub of gateSubs ?? []) {
@@ -182,7 +203,7 @@ export default async function CurriculumPage() {
                               ? 30
                               : getGateCapLesson(currentGateNum);
                           const isUpNext = lesson.lesson_number === currentLessonNum;
-                          const isCompleted = lesson.lesson_number < currentLessonNum;
+                          const isCompleted = completedLessonSet.has(lesson.lesson_number);
                           const isUnlocked =
                             user.role === 'ADMIN_SHIFU' ||
                             lesson.lesson_number <= gateCapLesson;
