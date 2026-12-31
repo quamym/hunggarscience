@@ -141,7 +141,7 @@ export const HELP_BUBBLES = {
     weeklyStreak:
       'Tracks your active weekly streak and completed sessions toward your weekly goal. Weeks roll over Sunday at 11:59 PM in your local timezone.',
     todaysDynamicWorkout:
-      'Builds a custom 7-phase Hung Gar session in three taps using your duration, space, sleep, and soreness filters.',
+      'Start your next guided Lesson Workout (with Warm-Up, new knowledge, sets/reps, watch-out-for fixes, and Closing Ritual) or switch to a 21-day Spiral Mix.',
     sessionDuration:
       'Pick 30, 60, or 90 minutes. Every duration scales warm-up, stances, strikes, conditioning, and recovery cleanly to your clock.',
     activeTrackFocus: (hasWhiteSash: boolean): string =>
@@ -167,7 +167,7 @@ export const HELP_BUBBLES = {
     safetyBanners:
       'Explains automatic safety adjustments applied to this workout based on your sleep, sore joints, or 48-hour conditioning cooldown.',
     formExecutionCues:
-      'Key mechanical cues to focus on during this drill, plus a shortcut to jump straight to the matching chapter audio guide.',
+      'Step-by-step execution instructions paired with sets/reps, your one-line external Focus Cue, and Watch-Out-For fixes (hidden during active Flow rounds).',
     breathingPacer:
       'Guides a 1:2 parasympathetic rhythm (4-second inhale, 8-second exhale) to steady heart rate and reinforce relaxed power.',
     swapDrill:

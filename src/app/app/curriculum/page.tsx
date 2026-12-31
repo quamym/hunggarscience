@@ -5,6 +5,8 @@ import NavShell from '@/components/NavShell';
 import TechniqueBiomechButton from '@/components/TechniqueBiomechButton';
 import TechniqueVisualAidButton from '@/components/TechniqueVisualAidButton';
 import CurriculumMediaBar from '@/components/CurriculumMediaBar';
+import LessonWorkoutLaunchButton from '@/components/LessonWorkoutLaunchButton';
+import { getGateCapLesson, getLessonWorkout } from '@/data/lessonWorkouts';
 import { requireStudentPageAccess } from '@/lib/studentPageGuard';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { AUDIO_OVERVIEW_COUNT, HELP_BUBBLES } from '@/lib/tutorialCopy';
@@ -174,18 +176,61 @@ export default async function CurriculumPage() {
                           const lessonTechs = (techniques ?? []).filter(
                             (t) => t.lesson_id === lesson.id
                           );
+                          const currentLessonNum = enrollment?.current_lesson_number ?? 1;
+                          const gateCapLesson =
+                            user.role === 'ADMIN_SHIFU'
+                              ? 30
+                              : getGateCapLesson(currentGateNum);
+                          const isUpNext = lesson.lesson_number === currentLessonNum;
+                          const isCompleted = lesson.lesson_number < currentLessonNum;
+                          const isUnlocked =
+                            user.role === 'ADMIN_SHIFU' ||
+                            lesson.lesson_number <= gateCapLesson;
+                          const lessonPlan = getLessonWorkout(lesson.lesson_number);
                           return (
                             <div
                               key={lesson.id}
-                              className="rounded-lg border border-inkborder bg-white p-3.5"
+                              className={`flex flex-col rounded-lg border p-3.5 transition ${
+                                isUpNext
+                                  ? 'border-cinnabar bg-cinnabar/[0.03] shadow-sm'
+                                  : isCompleted
+                                    ? 'border-jade/30 bg-white'
+                                    : 'border-inkborder bg-white'
+                              }`}
                             >
-                              <p className="text-xs font-semibold text-sumi-muted">
-                                Lesson {lesson.lesson_number}
-                              </p>
-                              <p className="font-serif text-sm font-bold text-sumi">
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <p className="text-xs font-semibold text-sumi-muted">
+                                  Workout {lesson.lesson_number} of 30
+                                </p>
+                                {isUpNext ? (
+                                  <span className="rounded-full bg-cinnabar px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-xuan-card">
+                                    ● Up Next
+                                  </span>
+                                ) : isCompleted ? (
+                                  <span className="rounded-full bg-jade/15 px-2 py-0.5 text-[10px] font-semibold text-jade">
+                                    ✓ Completed
+                                  </span>
+                                ) : !isUnlocked ? (
+                                  <span className="inline-flex items-center gap-1 rounded-full bg-xuan px-2 py-0.5 text-[10px] font-semibold text-sumi-muted">
+                                    <Lock className="h-2.5 w-2.5" />
+                                    Gate {gate.gate_number}
+                                  </span>
+                                ) : null}
+                              </div>
+                              <p className="mt-1 font-serif text-sm font-bold text-sumi">
                                 {lesson.title}
                               </p>
-                              <ul className="mt-2 space-y-1.5 text-xs text-sumi-muted">
+                              {lessonPlan && (
+                                <p className="mt-1 text-[11px] leading-snug text-sumi-muted">
+                                  <strong className="text-sumi">
+                                    {lessonPlan.newConceptCodes.length > 0
+                                      ? `New (${lessonPlan.newConceptCodes.join(', ')}): `
+                                      : 'Consolidation: '}
+                                  </strong>
+                                  {lessonPlan.knowledgeToIntroduce.headline}
+                                </p>
+                              )}
+                              <ul className="mt-2 flex-1 space-y-1.5 text-xs text-sumi-muted">
                                 {lessonTechs.map((t) => (
                                   <li key={t.id} className="flex flex-wrap items-center justify-between gap-1">
                                     <span>
@@ -202,6 +247,19 @@ export default async function CurriculumPage() {
                                   </li>
                                 ))}
                               </ul>
+
+                              {isUnlocked ? (
+                                <LessonWorkoutLaunchButton
+                                  lessonNumber={lesson.lesson_number}
+                                  isUpNext={isUpNext}
+                                  preferredMode={user.preferred_workout_mode}
+                                  disabled={user.account_status === 'PAUSED'}
+                                />
+                              ) : (
+                                <p className="mt-3 border-t border-inkborder pt-2 text-[11px] text-sumi-muted">
+                                  Pass Gate {Math.max(1, gate.gate_number - 1)} to unlock this workout.
+                                </p>
+                              )}
                             </div>
                           );
                         })}

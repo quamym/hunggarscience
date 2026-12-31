@@ -53,6 +53,7 @@ export default async function WorkoutSessionPage({
         initialMode={session.chosen_mode}
         initialCreditStatus={session.credit_status}
         initialWorkout={workout}
+        isMinor={user.is_minor}
       />
     </NavShell>
   );

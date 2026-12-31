@@ -1,4 +1,5 @@
 import type {
+  BlockCoachingDetail,
   DrillCatalogItem,
   EngineType,
   FallbackMode,
@@ -9,8 +10,14 @@ import type {
   SpiralHistoryEntry,
   TrackId,
   WorkoutBlock,
+  WorkoutBriefing,
   WorkoutRequest,
 } from './types.ts';
+import type { LessonWorkoutPlan } from '../data/lessonWorkouts.ts';
+import {
+  buildCoachingForBlock,
+  buildDefaultSpiralBriefing,
+} from '../lib/workouts/workoutEnricher.ts';
 
 const MAX_ISOMETRIC_SECONDS = 600; // Baar 10-minute tendon cap
 const MAX_DA_SAM_SING_CYCLES = 48; // Rubin 2x24 osteocyte saturation cap
@@ -217,7 +224,7 @@ export function buildStackedSafeRecovery(
           phaseIndex: 1,
           trackId: 'VOL_1_NO_SASH',
           techniqueId: 'NS-01',
-          title: 'Bao Quan Li — Vagal Centering & De-Escalation Breath',
+          title: 'Pou Kuen Lai — Vagal Centering & De-Escalation Breath',
           primaryEngine: 'NEURAL_SKILL',
           targetSeconds: Math.round(totalSeconds * 0.2),
           prescription: {
@@ -304,7 +311,7 @@ export function buildStackedSafeRecovery(
   allocateDurationsProportionally(blocks, totalSeconds);
   blocks.sort((a, b) => a.phaseIndex - b.phaseIndex);
 
-  return {
+  const recoveryWorkout: GeneratedWorkout = {
     workoutId: makeDeterministicId(
       'wkt-rec',
       `${req.studentId}-${req.durationMinutes}-${req.trackMode}`,
@@ -314,11 +321,24 @@ export function buildStackedSafeRecovery(
     safetyBanners: [
       'Stacked safety constraints active: switched to Safe Recovery Template (counts 100% toward weekly streak at >=75% completion).',
     ],
-    blocks,
+    blocks: blocks.map((blk) => ({
+      ...blk,
+      coaching: buildCoachingForBlock(blk, {
+        durationMinutes: req.durationMinutes,
+        hasPartner: req.environment.availableGear.includes('PARTNER'),
+        hasHeavyBag: req.environment.availableGear.includes('HEAVY_BAG'),
+        isMinor: Boolean(req.isMinorStudent),
+      }),
+    })),
     totalIsometricSeconds: 0,
     totalDaSamSingCycles: 0,
     nextNoSashLoopCursor: req.historyContext.noSashLoopCursor,
   };
+  recoveryWorkout.briefing = buildDefaultSpiralBriefing(recoveryWorkout, {
+    hasPartner: req.environment.availableGear.includes('PARTNER'),
+    isMinor: Boolean(req.isMinorStudent),
+  });
+  return recoveryWorkout;
 }
 
 interface SafetyCeilings {
@@ -857,15 +877,385 @@ export function buildWorkout(
     fallbackMode = 'COOLDOWN_CAP';
   }
 
-  return {
+  const hasPartner = req.environment.availableGear.includes('PARTNER');
+  const hasHeavyBag = req.environment.availableGear.includes('HEAVY_BAG');
+  const isMinor = Boolean(req.isMinorStudent);
+
+  const enrichedBlocks = blocks.map((blk) => ({
+    ...blk,
+    coaching: buildCoachingForBlock(blk, {
+      durationMinutes: req.durationMinutes,
+      hasPartner,
+      hasHeavyBag,
+      isMinor,
+    }),
+  }));
+
+  const spiralWorkout: GeneratedWorkout = {
     workoutId: makeDeterministicId('wkt', salt),
     effectiveDurationMinutes: req.durationMinutes,
     fallbackMode,
     safetyBanners: ceilings.safetyBanners,
-    blocks,
+    blocks: enrichedBlocks,
     totalIsometricSeconds,
     totalDaSamSingCycles,
     nextNoSashLoopCursor,
+  };
+  spiralWorkout.briefing = buildDefaultSpiralBriefing(spiralWorkout, {
+    hasPartner,
+    isMinor,
+  });
+  return spiralWorkout;
+}
+
+export function buildLessonWorkout(
+  req: WorkoutRequest,
+  lessonPlan: LessonWorkoutPlan,
+  catalog: DrillCatalogItem[],
+  nowUtc: string,
+): GeneratedWorkout {
+  const nowMs = Date.parse(nowUtc);
+  if (Number.isNaN(nowMs)) {
+    throw new Error(`Invalid nowUtc timestamp: ${nowUtc}`);
+  }
+
+  const ceilings = resolveSafetyCeilings(req, nowMs);
+  const safetyBanners = [...ceilings.safetyBanners];
+  const hasPartner = req.environment.availableGear.includes('PARTNER');
+  const hasHeavyBag = req.environment.availableGear.includes('HEAVY_BAG');
+  const isMinor = Boolean(req.isMinorStudent);
+  const durationKey = `d${req.durationMinutes}` as const;
+
+  const catalogByCode = new Map<string, DrillCatalogItem>();
+  for (const item of catalog) {
+    if (!item.spinalFlexionCrunch && !catalogByCode.has(item.techniqueId)) {
+      catalogByCode.set(item.techniqueId, item);
+    }
+  }
+
+  let runningIsoSec = 0;
+  let runningDssCycles = 0;
+  const remainingIsoHeadroom = (): number => Math.max(0, MAX_ISOMETRIC_SECONDS - runningIsoSec);
+  const consumeIso = (sec: number): void => {
+    runningIsoSec = Math.min(MAX_ISOMETRIC_SECONDS, runningIsoSec + Math.max(0, sec));
+  };
+  const remainingDssHeadroom = (): number =>
+    Math.max(0, MAX_DA_SAM_SING_CYCLES - runningDssCycles);
+  const consumeDss = (cycles: number): void => {
+    runningDssCycles = Math.min(MAX_DA_SAM_SING_CYCLES, runningDssCycles + Math.max(0, cycles));
+  };
+
+  const salt = `${req.studentId}-L${lessonPlan.lessonNumber}-${req.durationMinutes}-${nowUtc}`;
+  const built: Array<{ orderIdx: number; block: WorkoutBlock }> = [];
+  const usedSubstitutes = new Set<string>();
+  const bannerDedup = new Set<string>(safetyBanners);
+  const pushBanner = (msg: string): void => {
+    if (!bannerDedup.has(msg)) {
+      bannerDedup.add(msg);
+      safetyBanners.push(msg);
+    }
+  };
+
+  if (isMinor) {
+    pushBanner('Youth-safe mode active (<18): Sei Ping Ma capped at <=45s/set; adult-supervised topical Dit Da only; food-first nutrition.');
+  }
+
+  let minorHorseIsoTotal = 0;
+
+  for (let i = 0; i < lessonPlan.drills.length; i += 1) {
+    const spec = lessonPlan.drills[i];
+    if (ceilings.suppressedPhases.has(spec.phaseIndex)) {
+      continue;
+    }
+
+    const dosage = spec.dosage[durationKey];
+    let targetItem = catalogByCode.get(spec.techniqueId);
+    let overrideTitle = spec.titleOverride;
+    let overrideSoloNote = spec.soloNote;
+    let overridePrescription:
+      | {
+          setsLabel: string;
+          repsOrHoldLabel: string;
+          restLabel: string;
+          tempoOrBreathLabel: string;
+        }
+      | undefined = {
+      setsLabel: dosage.setsLabel,
+      repsOrHoldLabel: dosage.repsOrHoldLabel,
+      restLabel: dosage.restLabel,
+      tempoOrBreathLabel: dosage.tempoOrBreathLabel,
+    };
+    let effectiveIsoRequested = dosage.isometricSeconds ?? 0;
+    let effectiveDssRequested = dosage.daSamSingCycles ?? 0;
+
+    // 1. Handle Da Sam Sing (NS-33) cooldown, solo hard block & minor safety
+    if (spec.techniqueId === 'NS-33') {
+      if (!ceilings.allowDaSamSing) {
+        continue;
+      }
+      if (!hasPartner) {
+        const wristSub = catalogByCode.get('NS-35');
+        if (!wristSub) {
+          pushBanner('Da Sam Sing omitted (solo mode — never strike walls or hard objects).');
+          continue;
+        }
+        targetItem = wristSub;
+        overrideTitle = 'Solo Wrist-Column Isometrics (Replaces Da Sam Sing)';
+        overrideSoloNote =
+          'SOLO SAFETY BLOCK: Never strike walls, poles, or hard objects solo. Run 2-Knuckle wall/knee plank + Fu Jow tennis-ball crushes instead.';
+        overridePrescription = {
+          setsLabel: '2 sets',
+          repsOrHoldLabel: '25s 2-Knuckle Plank + 3×10s Fu Jow crush',
+          restLabel: '30s rest',
+          tempoOrBreathLabel: '5mm gap under pinky side',
+        };
+        effectiveIsoRequested = 40;
+        effectiveDssRequested = 0;
+        pushBanner(
+          'Solo training active: Da Sam Sing (NS-33) swapped safely to Wrist-Column Isometrics (NS-35A) — never strike walls/poles solo.',
+        );
+      } else if (isMinor) {
+        overridePrescription = {
+          ...overridePrescription,
+          repsOrHoldLabel: `${Math.min(effectiveDssRequested || 24, 48)} light taps (15–20% pool noodle / open palm)`,
+          tempoOrBreathLabel: 'Partner-supervised muscular belly ONLY',
+        };
+      }
+    }
+
+    if (!targetItem || targetItem.spinalFlexionCrunch) {
+      continue;
+    }
+
+    // 2. Check active injury contraindications (Phase 1/7 anchors NS-01 & NS-36 have [])
+    if (
+      hasInjuryConflict(targetItem.contraindicatedInjuries, req.dailyCheckIn.activeInjuries) &&
+      targetItem.techniqueId !== 'NS-01' &&
+      targetItem.techniqueId !== 'NS-36'
+    ) {
+      const matchedZone = req.dailyCheckIn.activeInjuries.find((z) =>
+        targetItem!.contraindicatedInjuries.includes(z),
+      );
+      const subCandidate = catalog.find(
+        (c) =>
+          !c.spinalFlexionCrunch &&
+          c.phaseIndex === spec.phaseIndex &&
+          c.techniqueId !== targetItem!.techniqueId &&
+          !usedSubstitutes.has(c.techniqueId) &&
+          !hasInjuryConflict(c.contraindicatedInjuries, req.dailyCheckIn.activeInjuries) &&
+          (!c.isDaSamSing || (ceilings.allowDaSamSing && hasPartner)) &&
+          (c.isometricSeconds === 0 || remainingIsoHeadroom() > 0),
+      );
+
+      if (subCandidate) {
+        pushBanner(
+          `Adapted for ${matchedZone?.replace('_', ' ') ?? 'joint'} soreness: swapped ${targetItem.techniqueId} → ${subCandidate.techniqueId}.`,
+        );
+        usedSubstitutes.add(subCandidate.techniqueId);
+        targetItem = subCandidate;
+        overrideTitle = `${subCandidate.title} (Soreness-Safe Swap)`;
+        overridePrescription = undefined;
+        overrideSoloNote = undefined;
+        effectiveIsoRequested = subCandidate.isometricSeconds;
+        effectiveDssRequested = subCandidate.isDaSamSing ? subCandidate.defaultDaSamSingCycles : 0;
+      } else {
+        pushBanner(
+          `Skipped ${targetItem.techniqueId} due to active ${matchedZone?.replace('_', ' ') ?? 'joint'} soreness.`,
+        );
+        continue;
+      }
+    }
+
+    // 3. Enforce Baar <= 600s isometric cap (+ minor NS-03 cap <= 45s/set, <= 90s total)
+    let isoAllowed = effectiveIsoRequested > 0 ? Math.min(effectiveIsoRequested, remainingIsoHeadroom()) : 0;
+    if (isMinor && targetItem.techniqueId === 'NS-03' && isoAllowed > 0) {
+      const minorRemaining = Math.max(0, 90 - minorHorseIsoTotal);
+      isoAllowed = Math.min(isoAllowed, 45, minorRemaining);
+      minorHorseIsoTotal += isoAllowed;
+      if (overridePrescription && isoAllowed > 0) {
+        overridePrescription = {
+          ...overridePrescription,
+          repsOrHoldLabel: `Youth-capped hold (${isoAllowed}s max, shallow 45°–50°)`,
+        };
+      }
+    }
+    consumeIso(isoAllowed);
+
+    // 4. Enforce Rubin <= 48 Da Sam Sing cap
+    const dssAllowed =
+      targetItem.isDaSamSing && ceilings.allowDaSamSing && hasPartner
+        ? Math.min(effectiveDssRequested || targetItem.defaultDaSamSingCycles, remainingDssHeadroom())
+        : 0;
+    consumeDss(dssAllowed);
+
+    const baseItem = overrideTitle ? { ...targetItem, title: overrideTitle } : targetItem;
+    const scaledDur = Math.max(
+      45,
+      Math.round(
+        dosage.targetSeconds *
+          (targetItem.primaryEngine === 'METABOLIC_CONDITIONING' ? ceilings.conditioningScale : 1),
+      ),
+    );
+
+    const blk = toWorkoutBlock(
+      baseItem,
+      makeDeterministicId('blk', `${salt}-${spec.id}-${targetItem.techniqueId}-${i}`),
+      scaledDur,
+      isoAllowed,
+      dssAllowed,
+      overridePrescription?.tempoOrBreathLabel ?? targetItem.cueSummary[0] ?? 'Calm nasal focus.',
+    );
+
+    // Tag coaching detail faithfully for both Solo & Partner modes
+    const coaching: BlockCoachingDetail = buildCoachingForBlock(blk, {
+      durationMinutes: req.durationMinutes,
+      hasPartner,
+      hasHeavyBag,
+      isMinor,
+      isNewConcept: spec.isNewConcept,
+      isFlowRound: spec.isFlowRound,
+      soloNoteOverride: overrideSoloNote,
+      watchOutOverride: spec.watchOutOverride,
+      prescriptionOverride: overridePrescription,
+    });
+    if (spec.requiresPartner && !hasPartner) {
+      coaching.partnerDrillMode = 'SOLO_ADAPTED';
+    } else if (spec.requiresHeavyBag && !hasHeavyBag) {
+      coaching.partnerDrillMode = 'SOLO_ADAPTED';
+    }
+    blk.coaching = coaching;
+
+    built.push({ orderIdx: i, block: blk });
+  }
+
+  // Always preserve Phase 7 closing ritual NS-36 (even under sleep/RED gates)
+  const hasNs36 = built.some((entry) => entry.block.techniqueId === 'NS-36');
+  if (!hasNs36) {
+    const ns36 = catalogByCode.get('NS-36');
+    if (ns36) {
+      const blk = toWorkoutBlock(
+        ns36,
+        makeDeterministicId('blk', `${salt}-closing-NS-36`),
+        150,
+        0,
+        0,
+        '15s Somatic Win Lock + 1:2 Physiological Sigh + Pou Kuen Lai.',
+      );
+      blk.coaching = buildCoachingForBlock(blk, {
+        durationMinutes: req.durationMinutes,
+        hasPartner,
+        hasHeavyBag,
+        isMinor,
+      });
+      built.push({ orderIdx: 999, block: blk });
+    }
+  }
+
+  // Stacked extreme exclusions fallback (< 2 core blocks in Phases 2–4)
+  const coreCount = built.filter(
+    (entry) => entry.block.phaseIndex >= 2 && entry.block.phaseIndex <= 4,
+  ).length;
+  if (coreCount < 2) {
+    const recovery = buildStackedSafeRecovery(req, catalog);
+    recovery.briefing = {
+      workoutType: 'LESSON',
+      lessonNumber: lessonPlan.lessonNumber,
+      gateNumber: lessonPlan.gateNumber,
+      gateTitle: `Gate ${lessonPlan.gateNumber}`,
+      workoutTitle: `Workout #${lessonPlan.lessonNumber}: Safe Recovery Adaptation`,
+      workoutSubtitle:
+        'Stacked safety constraints shifted today’s session to gentle recovery (counts 100% toward your streak at >= 75%).',
+      isMinorStudent: isMinor,
+      trainingWithPartner: hasPartner,
+      newConceptCodes: lessonPlan.newConceptCodes,
+      knowledgeHeading: lessonPlan.knowledgeToIntroduce.headline,
+      knowledgeSummary: lessonPlan.knowledgeToIntroduce.newConceptsSummary,
+      whyItMatters: lessonPlan.knowledgeToIntroduce.whyTodayMatters,
+      positiveIdentityCue: lessonPlan.knowledgeToIntroduce.positiveIdentityCue,
+      scientistSpotlight: lessonPlan.knowledgeToIntroduce.scientistSpotlight,
+      cantoneseTerms: lessonPlan.knowledgeToIntroduce.cantoneseTerms,
+      gateAuditCheck: lessonPlan.gateAuditNote,
+      bookTabId: lessonPlan.knowledgeToIntroduce.bookTabId,
+      audioRef: {
+        overviewId: lessonPlan.knowledgeToIntroduce.audioOverviewId,
+        startSec: lessonPlan.knowledgeToIntroduce.audioStartSec,
+        label: lessonPlan.knowledgeToIntroduce.audioLabel,
+      },
+      closingRitual: {
+        ...lessonPlan.closingChecklist,
+        homeMicroSession: lessonPlan.homeMicroSession,
+      },
+    };
+    recovery.safetyBanners = Array.from(new Set([...safetyBanners, ...recovery.safetyBanners]));
+    return recovery;
+  }
+
+  // Sort monotonically by phaseIndex while preserving authored drill sequence inside each phase
+  built.sort((a, b) => {
+    if (a.block.phaseIndex !== b.block.phaseIndex) {
+      return a.block.phaseIndex - b.block.phaseIndex;
+    }
+    return a.orderIdx - b.orderIdx;
+  });
+
+  const blocks = built.map((entry) => entry.block);
+  allocateDurationsProportionally(blocks, req.durationMinutes * 60);
+
+  const totalIsometricSeconds = blocks.reduce(
+    (sum, b) => sum + (b.prescription.isometricHoldSec ?? 0),
+    0,
+  );
+  const totalDaSamSingCycles = blocks.reduce(
+    (sum, b) => sum + (b.prescription.daSamSingCycles ?? 0),
+    0,
+  );
+
+  let fallbackMode: FallbackMode = 'NONE';
+  if (ceilings.sleepCapped) {
+    fallbackMode = 'SLEEP_CAP';
+  } else if (ceilings.cooldownCapped) {
+    fallbackMode = 'COOLDOWN_CAP';
+  }
+
+  const briefing: WorkoutBriefing = {
+    workoutType: 'LESSON',
+    lessonNumber: lessonPlan.lessonNumber,
+    gateNumber: lessonPlan.gateNumber,
+    gateTitle: `Gate ${lessonPlan.gateNumber}`,
+    workoutTitle: lessonPlan.title,
+    workoutSubtitle: lessonPlan.subtitle,
+    isMinorStudent: isMinor,
+    trainingWithPartner: hasPartner,
+    newConceptCodes: [...lessonPlan.newConceptCodes],
+    knowledgeHeading: lessonPlan.knowledgeToIntroduce.headline,
+    knowledgeSummary: lessonPlan.knowledgeToIntroduce.newConceptsSummary,
+    whyItMatters: lessonPlan.knowledgeToIntroduce.whyTodayMatters,
+    positiveIdentityCue: lessonPlan.knowledgeToIntroduce.positiveIdentityCue,
+    scientistSpotlight: lessonPlan.knowledgeToIntroduce.scientistSpotlight,
+    cantoneseTerms: [...lessonPlan.knowledgeToIntroduce.cantoneseTerms],
+    gateAuditCheck: lessonPlan.gateAuditNote,
+    bookTabId: lessonPlan.knowledgeToIntroduce.bookTabId,
+    audioRef: {
+      overviewId: lessonPlan.knowledgeToIntroduce.audioOverviewId,
+      startSec: lessonPlan.knowledgeToIntroduce.audioStartSec,
+      label: lessonPlan.knowledgeToIntroduce.audioLabel,
+    },
+    closingRitual: {
+      ...lessonPlan.closingChecklist,
+      homeMicroSession: lessonPlan.homeMicroSession,
+    },
+  };
+
+  return {
+    workoutId: makeDeterministicId('wkt-les', salt),
+    effectiveDurationMinutes: req.durationMinutes,
+    fallbackMode,
+    safetyBanners,
+    blocks,
+    totalIsometricSeconds,
+    totalDaSamSingCycles,
+    nextNoSashLoopCursor: req.historyContext.noSashLoopCursor,
+    briefing,
   };
 }
 
@@ -951,7 +1341,7 @@ export function resolveDrillSwap(
     ? Math.min(best.defaultDaSamSingCycles, remainingDss)
     : 0;
 
-  return toWorkoutBlock(
+  const swapBlock = toWorkoutBlock(
     best,
     makeDeterministicId('blk-swap', `${targetBlockId}-${best.techniqueId}`),
     targetBlock.targetSeconds,
@@ -959,4 +1349,11 @@ export function resolveDrillSwap(
     dssCycles,
     best.cueSummary[0] ?? 'Maintain 7-Phase CNS alignment.',
   );
+  swapBlock.coaching = buildCoachingForBlock(swapBlock, {
+    durationMinutes: workout.effectiveDurationMinutes,
+    hasPartner: req.environment.availableGear.includes('PARTNER'),
+    hasHeavyBag: req.environment.availableGear.includes('HEAVY_BAG'),
+    isMinor: Boolean(req.isMinorStudent),
+  });
+  return swapBlock;
 }

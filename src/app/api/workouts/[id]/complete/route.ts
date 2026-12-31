@@ -13,6 +13,7 @@ import {
   type ExistingTechniqueProgress,
   type SpiralProgressRow,
 } from '@/lib/workouts/technique-progress';
+import { buildCoachingForBlock } from '@/lib/workouts/workoutEnricher';
 import type {
   GeneratedWorkout,
   GearItem,
@@ -78,6 +79,9 @@ export async function PATCH(
         audioOnly?: boolean;
         readinessTier?: ReadinessTier;
         unlockedTracks?: TrackId[];
+        isMinorStudent?: boolean;
+        workoutType?: 'LESSON' | 'DYNAMIC_SPIRAL';
+        lessonNumber?: number;
       };
     };
 
@@ -109,6 +113,7 @@ export async function PATCH(
         durationMinutes: session.duration_minutes as 30 | 60 | 90,
         trackMode: session.track_mode as TrackMode,
         unlockedTracks,
+        isMinorStudent: storedPayload.requestContext?.isMinorStudent ?? user.is_minor,
         environment: {
           spaceTier: storedPayload.requestContext?.spaceTier ?? 'STANDARD',
           availableGear: storedPayload.requestContext?.availableGear ?? ['NONE', 'WALL', 'TIMER_ONLY'],
@@ -139,6 +144,16 @@ export async function PATCH(
           { error: 'No eligible safe swap candidate found for this phase' },
           { status: 409 }
         );
+      }
+
+      if (!replacement.coaching) {
+        const availableGear = storedPayload.requestContext?.availableGear ?? ['NONE', 'WALL', 'TIMER_ONLY'];
+        replacement.coaching = buildCoachingForBlock(replacement, {
+          durationMinutes: session.duration_minutes as 30 | 60 | 90,
+          hasPartner: availableGear.includes('PARTNER'),
+          hasHeavyBag: availableGear.includes('HEAVY_BAG'),
+          isMinor: storedPayload.requestContext?.isMinorStudent ?? user.is_minor,
+        });
       }
 
       const updatedBlocks = storedPayload.blocks.map((b) =>
@@ -245,6 +260,9 @@ export async function PATCH(
     }
 
     let techniquesUpdated = 0;
+    let nextLessonNumber: number | null = null;
+    let reachedGateBoundary = false;
+    let activeGateId: string | null = null;
 
     if (streakEligible) {
       const userUpdates: Record<string, unknown> = {
@@ -341,6 +359,7 @@ export async function PATCH(
 
         let gateCapLesson = 30;
         if (currentGate) {
+          activeGateId = currentGate.id;
           const { data: lastGateLesson } = await admin
             .from('lessons')
             .select('lesson_number')
@@ -351,15 +370,29 @@ export async function PATCH(
           gateCapLesson = lastGateLesson?.lesson_number ?? 30;
         }
 
-        if (enrollment.current_lesson_number < gateCapLesson) {
+        const completedLessonNum =
+          storedPayload.briefing?.workoutType === 'LESSON'
+            ? storedPayload.briefing?.lessonNumber
+            : undefined;
+        const shouldAdvanceLesson =
+          (completedLessonNum === undefined ||
+            completedLessonNum === enrollment.current_lesson_number) &&
+          enrollment.current_lesson_number < gateCapLesson;
+
+        if (shouldAdvanceLesson) {
+          const updatedLesson = enrollment.current_lesson_number + 1;
           const { error: enrollmentUpdateErr } = await admin
             .from('student_track_enrollments')
-            .update({ current_lesson_number: enrollment.current_lesson_number + 1 })
+            .update({ current_lesson_number: updatedLesson })
             .eq('id', enrollment.id);
           if (enrollmentUpdateErr) {
             return NextResponse.json({ error: enrollmentUpdateErr.message }, { status: 500 });
           }
+          nextLessonNumber = updatedLesson;
+        } else {
+          nextLessonNumber = enrollment.current_lesson_number;
         }
+        reachedGateBoundary = nextLessonNumber >= gateCapLesson;
       }
     }
 
@@ -370,6 +403,9 @@ export async function PATCH(
       completionPct,
       weekStartLocal,
       techniquesUpdated,
+      nextLessonNumber,
+      reachedGateBoundary,
+      activeGateId,
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Unexpected server error';

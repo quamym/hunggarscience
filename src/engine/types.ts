@@ -70,11 +70,68 @@ export interface SpiralHistoryEntry {
   sequenceOrder: number;
 }
 
+export type WorkoutType = 'LESSON' | 'DYNAMIC_SPIRAL';
+
+export interface WatchOutItem {
+  fault: string;
+  fix: string;
+}
+
+export interface BlockCoachingDetail {
+  setsLabel: string;
+  repsOrHoldLabel: string;
+  restLabel: string;
+  tempoOrBreathLabel: string;
+  wulfCue: string;
+  howToSteps: string[];
+  watchOutFor: WatchOutItem[];
+  soloAdaptation?: string;
+  orthopaedicRegression?: string;
+  minorAdjustment?: string;
+  safetyNote?: string;
+  cantoneseLabel?: string;
+  isNewConcept?: boolean;
+  isFlowRound?: boolean;
+  partnerDrillMode?: 'SOLO_ADAPTED' | 'PARTNER_READY' | 'SOLO_NATIVE';
+}
+
+export interface WorkoutBriefing {
+  workoutType: WorkoutType;
+  lessonNumber?: number;
+  gateNumber?: number;
+  gateTitle?: string;
+  workoutTitle: string;
+  workoutSubtitle: string;
+  isUpNextLesson?: boolean;
+  isMinorStudent?: boolean;
+  trainingWithPartner: boolean;
+  newConceptCodes: string[];
+  knowledgeHeading: string;
+  knowledgeSummary: string;
+  whyItMatters: string;
+  positiveIdentityCue: string;
+  scientistSpotlight?: { name: string; takeaway: string };
+  cantoneseTerms: Array<{ term: string; hanzi: string; phonetic: string; meaning: string }>;
+  gateAuditCheck?: string;
+  bookTabId?: string;
+  audioRef?: AudioReference;
+  closingRitual: {
+    hansonWinPrompt: string;
+    vagalBreathCue: string;
+    matChatNote?: string;
+    closingSaluteCue: string;
+    homeMicroSession?: string;
+  };
+}
+
 export interface WorkoutRequest {
   studentId: string;
   durationMinutes: DurationMinutes;
   trackMode: TrackMode;
   unlockedTracks: TrackId[];
+  workoutType?: WorkoutType;
+  lessonNumber?: number;
+  isMinorStudent?: boolean;
   environment: {
     spaceTier: SpaceTier;
     availableGear: GearItem[];
@@ -146,6 +203,7 @@ export interface WorkoutBlock {
   fallbackAudioRef: AudioReference;
   cueSummary: string[];
   swapEligible: boolean;
+  coaching?: BlockCoachingDetail;
 }
 
 export interface GeneratedWorkout {
@@ -157,4 +215,5 @@ export interface GeneratedWorkout {
   totalIsometricSeconds: number;
   totalDaSamSingCycles: number;
   nextNoSashLoopCursor: number;
+  briefing?: WorkoutBriefing;
 }

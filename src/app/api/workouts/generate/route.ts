@@ -3,7 +3,8 @@ import { z } from 'zod';
 import { requireActiveStudent } from '@/lib/guards';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { loadPublishedCatalog } from '@/lib/catalog';
-import { buildWorkout } from '@/engine/workoutBuilder';
+import { buildLessonWorkout, buildWorkout } from '@/engine/workoutBuilder';
+import { getGateCapLesson, getLessonWorkout } from '@/data/lessonWorkouts';
 import type { TrackId, WorkoutRequest } from '@/engine/types';
 import {
   hydrateSpiralStateFromRows,
@@ -12,6 +13,8 @@ import {
 
 const generateWorkoutSchema = z.object({
   durationMinutes: z.union([z.literal(30), z.literal(60), z.literal(90)]),
+  workoutType: z.enum(['LESSON', 'DYNAMIC_SPIRAL']).default('LESSON'),
+  lessonNumber: z.number().int().min(1).max(30).optional(),
   trackMode: z
     .enum(['SINGLE_NO_SASH', 'CONCURRENT_30_70', 'CONCURRENT_50_50', 'SINGLE_WHITE_SASH'])
     .default('SINGLE_NO_SASH'),
@@ -45,10 +48,10 @@ export async function POST(req: NextRequest) {
 
     const admin = getSupabaseAdmin();
 
-    // Load student's unlocked tracks
+    // Load student's unlocked tracks & current progress tracker position
     const { data: enrollments } = await admin
       .from('student_track_enrollments')
-      .select('track_id, sash_tracks!inner(slug)')
+      .select('track_id, track_role, current_gate_number, current_lesson_number, sash_tracks!inner(slug)')
       .eq('user_id', user.id);
 
     const unlockedTracks: TrackId[] = [];
@@ -60,6 +63,13 @@ export async function POST(req: NextRequest) {
     if (unlockedTracks.length === 0) {
       unlockedTracks.push('VOL_1_NO_SASH');
     }
+
+    const primaryEnrollment =
+      (enrollments ?? []).find((e) => e.track_role === 'PRIMARY_ADVANCE') ?? enrollments?.[0];
+    const currentGateNumber = primaryEnrollment?.current_gate_number ?? 1;
+    const currentLessonNumber = primaryEnrollment?.current_lesson_number ?? 1;
+    const gateCapLesson =
+      user.role === 'ADMIN_SHIFU' ? 30 : getGateCapLesson(currentGateNumber);
 
     // Clamp trackMode if student only has No Sash unlocked
     const effectiveTrackMode =
@@ -83,6 +93,9 @@ export async function POST(req: NextRequest) {
       durationMinutes: parsed.data.durationMinutes,
       trackMode: effectiveTrackMode,
       unlockedTracks,
+      workoutType: parsed.data.workoutType,
+      lessonNumber: parsed.data.lessonNumber,
+      isMinorStudent: user.is_minor,
       environment: {
         spaceTier: parsed.data.spaceTier,
         availableGear: parsed.data.availableGear,
@@ -100,7 +113,30 @@ export async function POST(req: NextRequest) {
       },
     };
 
-    const generated = buildWorkout(workoutReq, catalog, nowUtc);
+    let generated;
+    if (parsed.data.workoutType === 'LESSON') {
+      const targetLessonNumber = parsed.data.lessonNumber ?? currentLessonNumber;
+      if (user.role !== 'ADMIN_SHIFU' && targetLessonNumber > gateCapLesson) {
+        return NextResponse.json(
+          { error: 'Complete and pass your current Gate before unlocking this workout.' },
+          { status: 403 }
+        );
+      }
+      const lessonPlan = getLessonWorkout(targetLessonNumber);
+      if (!lessonPlan) {
+        return NextResponse.json(
+          { error: `Workout #${targetLessonNumber} not found` },
+          { status: 404 }
+        );
+      }
+      workoutReq.lessonNumber = targetLessonNumber;
+      generated = buildLessonWorkout(workoutReq, lessonPlan, catalog, nowUtc);
+      if (generated.briefing) {
+        generated.briefing.isUpNextLesson = targetLessonNumber === currentLessonNumber;
+      }
+    } else {
+      generated = buildWorkout(workoutReq, catalog, nowUtc);
+    }
 
     const { data: sessionRow, error: insertErr } = await admin
       .from('workout_sessions')
@@ -120,6 +156,9 @@ export async function POST(req: NextRequest) {
             audioOnly: parsed.data.audioOnly,
             readinessTier: parsed.data.readinessTier,
             unlockedTracks,
+            isMinorStudent: user.is_minor,
+            workoutType: parsed.data.workoutType,
+            lessonNumber: generated.briefing?.lessonNumber,
           },
         },
         total_isometric_seconds: generated.totalIsometricSeconds,

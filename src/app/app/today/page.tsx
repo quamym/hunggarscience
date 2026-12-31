@@ -6,6 +6,8 @@ import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { CURRENT_WAIVER_VERSION } from '@/lib/waivers';
 import { shouldRedirectToWelcome } from '@/lib/welcomeRouting';
 import { getLocalWeekStartIso } from '@/engine/streakRules';
+import { getGateCapLesson } from '@/data/lessonWorkouts';
+import type { GeneratedWorkout } from '@/engine/types';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,7 +29,14 @@ export default async function TodayPage() {
   const admin = getSupabaseAdmin();
   const weekStartLocal = getLocalWeekStartIso(new Date().toISOString(), user.timezone_iana);
 
-  const [{ count: weekCompletedCount }, { data: enrollments }] = await Promise.all([
+  const twelveHoursAgoIso = new Date(Date.now() - 12 * 3_600_000).toISOString();
+
+  const [
+    { count: weekCompletedCount },
+    { data: enrollments },
+    { data: inProgressRow },
+    { data: completedLessonRows },
+  ] = await Promise.all([
     admin
       .from('workout_logs')
       .select('id', { count: 'exact', head: true })
@@ -47,10 +56,63 @@ export default async function TodayPage() {
       `
       )
       .eq('user_id', user.id),
+    admin
+      .from('workout_sessions')
+      .select('id, duration_minutes, chosen_mode, started_at, generated_blocks_json')
+      .eq('user_id', user.id)
+      .eq('credit_status', 'IN_PROGRESS')
+      .gte('started_at', twelveHoursAgoIso)
+      .order('started_at', { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+    admin
+      .from('workout_sessions')
+      .select('generated_blocks_json')
+      .eq('user_id', user.id)
+      .eq('credit_status', 'STREAK_ELIGIBLE')
+      .order('completed_at', { ascending: false })
+      .limit(60),
   ]);
 
   const primaryEnrollment =
     (enrollments ?? []).find((e) => e.track_role === 'PRIMARY_ADVANCE') ?? enrollments?.[0];
+  const currentGateNumber = primaryEnrollment?.current_gate_number ?? 1;
+  const currentLessonNumber = primaryEnrollment?.current_lesson_number ?? 1;
+  const gateCapLesson =
+    user.role === 'ADMIN_SHIFU' ? 30 : getGateCapLesson(currentGateNumber);
+
+  const completedLessonSet = new Set<number>();
+  for (let n = 1; n < currentLessonNumber; n += 1) {
+    completedLessonSet.add(n);
+  }
+  for (const row of completedLessonRows ?? []) {
+    const payload = row.generated_blocks_json as GeneratedWorkout | null;
+    if (payload?.briefing?.workoutType === 'LESSON' && payload.briefing.lessonNumber) {
+      completedLessonSet.add(payload.briefing.lessonNumber);
+    }
+  }
+
+  let inProgressSession: {
+    id: string;
+    title: string;
+    durationMinutes: number;
+    chosenMode: string;
+  } | null = null;
+  if (inProgressRow) {
+    const payload = inProgressRow.generated_blocks_json as GeneratedWorkout | null;
+    const lessonNum = payload?.briefing?.lessonNumber;
+    const title = payload?.briefing?.workoutTitle
+      ? lessonNum
+        ? `Workout #${lessonNum}: ${payload.briefing.workoutTitle}`
+        : payload.briefing.workoutTitle
+      : `Hung Gar Workout (${inProgressRow.duration_minutes}m)`;
+    inProgressSession = {
+      id: inProgressRow.id,
+      title,
+      durationMinutes: inProgressRow.duration_minutes,
+      chosenMode: inProgressRow.chosen_mode,
+    };
+  }
 
   const hasWhiteSash = (enrollments ?? []).some(
     (e) => (e as unknown as { sash_tracks?: { slug?: string } }).sash_tracks?.slug === 'white-sash'
@@ -124,7 +186,13 @@ export default async function TodayPage() {
         weeklyStreak={user.weekly_streak_count}
         timezoneIana={user.timezone_iana}
         hasWhiteSash={hasWhiteSash}
-        currentLessonNumber={primaryEnrollment?.current_lesson_number ?? 1}
+        currentGateNumber={currentGateNumber}
+        currentLessonNumber={currentLessonNumber}
+        gateCapLesson={gateCapLesson}
+        completedLessonNumbers={Array.from(completedLessonSet).sort((a, b) => a - b)}
+        isMinor={user.is_minor}
+        isAdminShifu={user.role === 'ADMIN_SHIFU'}
+        inProgressSession={inProgressSession}
         activeGate={activeGateInfo}
       />
     </NavShell>
