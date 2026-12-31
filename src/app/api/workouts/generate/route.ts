@@ -5,7 +5,7 @@ import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { loadPublishedCatalog } from '@/lib/catalog';
 import { buildLessonWorkout, buildWorkout } from '@/engine/workoutBuilder';
 import { getGateCapLesson, getLessonWorkout } from '@/data/lessonWorkouts';
-import type { TrackId, WorkoutRequest } from '@/engine/types';
+import type { GeneratedWorkout, TrackId, WorkoutRequest } from '@/engine/types';
 import {
   hydrateSpiralStateFromRows,
   type SpiralProgressRow,
@@ -113,7 +113,7 @@ export async function POST(req: NextRequest) {
       },
     };
 
-    let generated;
+    let generated: GeneratedWorkout;
     if (parsed.data.workoutType === 'LESSON') {
       const targetLessonNumber = parsed.data.lessonNumber ?? currentLessonNumber;
       if (user.role !== 'ADMIN_SHIFU' && targetLessonNumber > gateCapLesson) {

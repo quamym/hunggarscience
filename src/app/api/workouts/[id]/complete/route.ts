@@ -370,29 +370,31 @@ export async function PATCH(
           gateCapLesson = lastGateLesson?.lesson_number ?? 30;
         }
 
+        const currentLessonNum = Number(enrollment.current_lesson_number ?? 1);
         const completedLessonNum =
           storedPayload.briefing?.workoutType === 'LESSON'
             ? storedPayload.briefing?.lessonNumber
             : undefined;
         const shouldAdvanceLesson =
           (completedLessonNum === undefined ||
-            completedLessonNum === enrollment.current_lesson_number) &&
-          enrollment.current_lesson_number < gateCapLesson;
+            completedLessonNum === currentLessonNum) &&
+          currentLessonNum < gateCapLesson;
+
+        const resolvedNextLesson = shouldAdvanceLesson
+          ? currentLessonNum + 1
+          : currentLessonNum;
 
         if (shouldAdvanceLesson) {
-          const updatedLesson = enrollment.current_lesson_number + 1;
           const { error: enrollmentUpdateErr } = await admin
             .from('student_track_enrollments')
-            .update({ current_lesson_number: updatedLesson })
+            .update({ current_lesson_number: resolvedNextLesson })
             .eq('id', enrollment.id);
           if (enrollmentUpdateErr) {
             return NextResponse.json({ error: enrollmentUpdateErr.message }, { status: 500 });
           }
-          nextLessonNumber = updatedLesson;
-        } else {
-          nextLessonNumber = enrollment.current_lesson_number;
         }
-        reachedGateBoundary = nextLessonNumber >= gateCapLesson;
+        nextLessonNumber = resolvedNextLesson;
+        reachedGateBoundary = resolvedNextLesson >= gateCapLesson;
       }
     }
 
