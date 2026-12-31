@@ -104,3 +104,29 @@ test('resolveProtectedMediaFile safely resolves .webp/.html assets and blocks tr
   assert.match(routeSrc, /noindex, nofollow/);
   assert.match(routeSrc, /frame-ancestors 'self'/);
 });
+
+test('next.config.ts uses valid picomatch catch-all globs for outputFileTracingIncludes', () => {
+  const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+  const nextConfigSrc = readFileSync(resolve(repoRoot, 'next.config.ts'), 'utf8');
+
+  assert.equal(
+    nextConfigSrc.includes("'/book/[...slug]'"),
+    false,
+    'next.config.ts must not use unescaped /book/[...slug] character-class glob'
+  );
+  assert.equal(
+    nextConfigSrc.includes("'/diagrams/[...slug]'"),
+    false,
+    'next.config.ts must not use unescaped /diagrams/[...slug] character-class glob'
+  );
+  assert.match(
+    nextConfigSrc,
+    /'\/book\/\*\*'\s*:\s*\['\.\/protected_media\/book\/\*\*\/\*'\]/,
+    'next.config.ts must trace ./protected_media/book/**/* under /book/**'
+  );
+  assert.match(
+    nextConfigSrc,
+    /'\/diagrams\/\*\*'\s*:\s*\['\.\/protected_media\/diagrams\/\*\*\/\*'\]/,
+    'next.config.ts must trace ./protected_media/diagrams/**/* under /diagrams/**'
+  );
+});

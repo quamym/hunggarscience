@@ -12,8 +12,10 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   outputFileTracingIncludes: {
-    '/diagrams/[...slug]': ['./protected_media/diagrams/**'],
-    '/book/[...slug]': ['./protected_media/book/**'],
+    '/diagrams/*': ['./protected_media/diagrams/**/*'],
+    '/diagrams/**': ['./protected_media/diagrams/**/*'],
+    '/book/*': ['./protected_media/book/**/*'],
+    '/book/**': ['./protected_media/book/**/*'],
   },
   async headers() {
     return [

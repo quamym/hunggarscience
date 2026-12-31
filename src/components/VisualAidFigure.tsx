@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { BookOpen, Maximize2, X } from 'lucide-react';
 import { useModalA11y } from '@/components/useModalA11y';
@@ -25,7 +25,41 @@ export default function VisualAidFigure({
   darkSurface = false,
 }: VisualAidFigureProps) {
   const [open, setOpen] = useState(false);
+  const [retryCount, setRetryCount] = useState<0 | 1>(0);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const retryTimerRef = useRef<number | null>(null);
   const { closeButtonRef } = useModalA11y(open, () => setOpen(false));
+
+  useEffect(() => {
+    if (retryTimerRef.current !== null) {
+      window.clearTimeout(retryTimerRef.current);
+      retryTimerRef.current = null;
+    }
+    setRetryCount(0);
+    setLoadFailed(false);
+    return () => {
+      if (retryTimerRef.current !== null) {
+        window.clearTimeout(retryTimerRef.current);
+        retryTimerRef.current = null;
+      }
+    };
+  }, [src]);
+
+  const imgSrc = retryCount > 0 ? `${src}${src.includes('?') ? '&' : '?'}retry=${retryCount}` : src;
+
+  function handleImgError() {
+    if (retryCount < 1) {
+      if (retryTimerRef.current !== null) {
+        window.clearTimeout(retryTimerRef.current);
+      }
+      retryTimerRef.current = window.setTimeout(() => {
+        retryTimerRef.current = null;
+        setRetryCount(1);
+      }, 650);
+    } else {
+      setLoadFailed(true);
+    }
+  }
 
   return (
     <>
@@ -55,15 +89,27 @@ export default function VisualAidFigure({
           )}
 
           <span className="relative block bg-xuan p-1.5">
-            <img
-              src={src}
-              alt={alt}
-              loading="lazy"
-              className={`mx-auto w-full rounded-lg object-contain transition group-hover:opacity-95 ${
-                compact ? 'max-h-40 sm:max-h-44' : 'max-h-60 sm:max-h-72'
-              }`}
-            />
-            {!badge && (
+            {loadFailed ? (
+              <span
+                className={`flex items-center justify-center rounded-lg border border-dashed border-inkborder bg-white/70 px-3 py-6 text-center text-[11px] font-medium text-sumi-muted ${
+                  compact ? 'min-h-[6rem]' : 'min-h-[8rem]'
+                }`}
+              >
+                Visual aid temporarily unavailable — tap Open Book Section or refresh
+              </span>
+            ) : (
+              <img
+                src={imgSrc}
+                alt={alt}
+                loading="lazy"
+                onLoad={() => setLoadFailed(false)}
+                onError={handleImgError}
+                className={`mx-auto w-full rounded-lg object-contain transition group-hover:opacity-95 ${
+                  compact ? 'max-h-40 sm:max-h-44' : 'max-h-60 sm:max-h-72'
+                }`}
+              />
+            )}
+            {!badge && !loadFailed && (
               <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full border border-inkborder bg-xuan-card/90 px-2 py-0.5 text-[10px] font-semibold text-sumi shadow-sm">
                 <Maximize2 className="h-2.5 w-2.5 text-cinnabar" />
                 Zoom
@@ -128,8 +174,9 @@ export default function VisualAidFigure({
             </div>
             <div className="overflow-auto rounded-lg bg-xuan p-2">
               <img
-                src={src}
+                src={imgSrc}
                 alt={alt}
+                onError={handleImgError}
                 className="mx-auto max-h-[78vh] w-auto object-contain"
               />
             </div>

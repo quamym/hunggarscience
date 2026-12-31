@@ -37,8 +37,9 @@ export async function serveProtectedMedia(
   }
 
   if (
-    (user.account_status !== 'ACTIVE' && user.account_status !== 'PAUSED') ||
-    user.signed_waiver_version !== CURRENT_WAIVER_VERSION
+    user.role !== 'ADMIN_SHIFU' &&
+    ((user.account_status !== 'ACTIVE' && user.account_status !== 'PAUSED') ||
+      user.signed_waiver_version !== CURRENT_WAIVER_VERSION)
   ) {
     return deniedJson({ error: 'Onboarding waivers required' }, 403);
   }
@@ -65,7 +66,13 @@ export async function serveProtectedMedia(
       status: 200,
       headers,
     });
-  } catch {
+  } catch (err) {
+    console.error(
+      '[protectedMedia] readFile failed:',
+      kind,
+      resolved.relativePath,
+      err instanceof Error ? err.message : 'unknown'
+    );
     return deniedJson({ error: 'Not found' }, 404);
   }
 }
