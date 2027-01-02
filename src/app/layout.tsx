@@ -33,6 +33,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: '/brand/hung-gar-crest.png',
+        width: 840,
+        height: 428,
         alt: 'QMMA Hung Gar Crest',
       },
     ],
